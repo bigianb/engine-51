@@ -3,9 +3,10 @@
 #include "../objects/Object.h"
 #include "../objectManager/ObjectManager.h"
 #include "../xfiles/x_time.h"
+#include "../navigation/ngConnection2.h"
 //#include "AStar.hpp"
 //#include "Characters\AlertPackage.hpp"
-//#include "Navigation\ng_connection2.hpp"
+
 //#include "TriggerEX\Actions\action_music_intensity.hpp"
 
 
@@ -49,7 +50,7 @@ public:
 
     int     GetMaterial             ( ) const override;
     BBox    GetLocalBBox            ( ) const override;
-/*
+
             bool   RequestPathWithEdges    ( Object*               pRequestObject, 
                                               const Vector3&        vDestination, 
                                               path_find_struct&     rPathStruct, 
@@ -63,7 +64,7 @@ public:
                                               path_find_struct&     rPathStruct, 
                                               int                   nMaxEdgeListSize,
                                               const pathing_hints*  pPathingHints = nullptr );
- */           
+            
             int     PlayAlertSound          ( const char* pObjectName, const char* pAction, int State, guid ObjGuid,
                                               short ZoneID, Vector3& Pos );
 

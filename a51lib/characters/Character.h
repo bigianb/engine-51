@@ -1,13 +1,16 @@
 #pragma once
 
 #include "../math/Vector3.h"
+#include "../math/CommonMath.h"
 #include "CharacterState.h"
 
-// #include "navigation\ng_connection2.hpp"
-// #include "objects\actor\actor.hpp"
-// #include "BaseStates\Character_Trigger_State.hpp"
-// #include "BaseStates\Character_Follow_State.hpp"
-// #include "Objects\Event.hpp"
+#include "../navigation/ngConnection2.h"
+#include "../navigation/ngNode2.h"
+#include "../objects/Actor.h"
+#include "../objects/Event.h"
+#include "../objects/triggerEx/actions/action_ai_base.h"
+#include "baseStates/CharacterTriggerState.h"
+#include "baseStates/CharacterFollowState.h"
 
 enum eNPCName
 {
@@ -81,7 +84,7 @@ class character : public actor
 {
 // Real time type information
 public:
-    CREATE_RTTI( character, actor, object )
+    CREATE_RTTI( character, actor, Object )
 
 //=========================================================================
 // Friends of the family
@@ -219,7 +222,7 @@ public:
         char                m_AnimGroup[64];
         char                m_DialogName[64];    
         guid                m_TargetGuid;
-        radian              m_FOV;
+        Radian              m_FOV;
         float                 m_AnimPlayTime ;        
         float                 m_DesiredDist;
         float                 m_DialogAnimBlendOutTime;
@@ -240,7 +243,7 @@ public:
 // Class functions
 //=========================================================================
 public:
-                        character       ();
+                        character(ObjectManager* pObjectManager, ResourceManager* rm);
     virtual             ~character() ;
 
 
@@ -248,40 +251,40 @@ public:
 // Inherited virtual functions from base class
 //=========================================================================
 public:
-    virtual void        OnInit                  ();
-    virtual void        OnKill                  ();   
-    virtual void        OnAdvanceLogic          ( float DeltaTime );      
-    virtual void        OnRender                ();
+    virtual void        OnInit                  () override;
+    virtual void        OnKill                  () override;
+    virtual void        OnAdvanceLogic          ( float DeltaTime ) override;      
+    virtual void        OnRender                () override;
             
-    virtual void        InitLoco                ();
+    virtual void        InitLoco                () override;
             void        InitTweaks              ();
 
 
-    virtual void        OnRenderTransparent     ();
-    virtual int         GetMaterial             () const ;
-    virtual bbox        GetLocalBBox            () const;
-    virtual void        OnEvent                 ( const event& Event );
-    virtual void        OnEnumProp              ( prop_enum&    List ) ;
-    virtual bool       OnProperty              ( prop_query&   I    ) ;
-    virtual float         GetYaw                  ();
+    virtual void        OnRenderTransparent     () override;
+    virtual int         GetMaterial             () const  override;
+    virtual BBox        GetLocalBBox            () const override;
+    virtual void        OnEvent                 ( const event& Event ) override;
+    virtual void        OnEnumProp              ( prop_enum&    List ) override;
+    virtual bool       OnProperty              ( prop_query&   I    ) override;
+    virtual float         GetYaw                  () override;
 
-inline virtual bool    IsCharacter             ();
+inline virtual bool    IsCharacter             () override;
     
-    virtual void        OnKilledEnemy           ( guid deadEnemy );
-    virtual void        OnKilledAlly            ( guid deadAlly );
-    virtual void        OnDamagedEnemy          ( guid damagedEnemy );
-    virtual const char* GetLogicalName          ();
+    virtual void        OnKilledEnemy           ( guid deadEnemy ) override;
+    virtual void        OnKilledAlly            ( guid deadAlly ) override;
+    virtual void        OnDamagedEnemy          ( guid damagedEnemy ) override;
+    virtual std::string GetLogicalName          () override;
 
 //=========================================================================
 // Virtual functions
 //=========================================================================
 public:
-    virtual void        OnHitByFriendly         ( guid ShooterID  );
-    virtual bool       OnPlayFullBodyImpactAnim( loco::anim_type AnimType, float BlendTime, uint32_t Flags );
+    virtual void        OnHitByFriendly         ( guid ShooterID  ) override;
+    virtual bool       OnPlayFullBodyImpactAnim( loco::anim_type AnimType, float BlendTime, uint32_t Flags ) override;
     virtual bool       GetHasDrainableCorpse   ()            { return false; }
 
     // Navigation helper functions
-    virtual void        HandleNavMapUpdate      ( nav_map::update_info& Update );
+    virtual void        HandleNavMapUpdate      ( update_info& Update );
     virtual bool       AlwaysAllowMoveBackwards()            { return false; }
             int         GetSubtype              ()            { return m_Subtype; }    
             void        SetSubtype              ( int newSubtype)   { m_Subtype = newSubtype; }    
@@ -324,14 +327,14 @@ public:
     
 
     // Event functions
-    virtual bool       OnAnimEvent( const anim_event& Event, const Vector3& WorldPos );
+    virtual bool       OnAnimEvent( const anim_event& Event, const Vector3& WorldPos ) override;
 
     // Alert functions                          
     virtual void        OnAlert                 ( alert_package& Package );
 
     // Pain/damage functions
-    virtual void        OnPain                  ( const pain& Pain );
-    virtual bool       TakeDamage              ( const pain& Pain );
+    virtual void        OnPain                  ( const pain& Pain ) override;
+    virtual bool       TakeDamage              ( const pain& Pain ) override;
     virtual void        KillMe                  ();
             void        DropWeapon              ();
             void        DropAmmoForWeapon       ( inven_item weaponItem );
@@ -341,12 +344,12 @@ public:
 
     // On event or state functions.
     virtual void        OnThink                 () ;    
-    virtual void        OnBeingShotAt           ( object::type ProjectileType , guid ShooterID );
-    virtual void        OnHitFriendly           ( guid FriendlyID );
+    virtual void        OnBeingShotAt           ( Object::type ProjectileType , guid ShooterID ) override;
+    virtual void        OnHitFriendly           ( guid FriendlyID ) override;
     virtual void        OnGrenadeAlert          ( alert_package& Package );
-    virtual void        OnActivate              ( bool Flag );
-    virtual void        OnDeath                 ();
-    virtual void        OnSpawn                 ();
+    virtual void        OnActivate              ( bool Flag ) override;
+    virtual void        OnDeath                 () override;
+    virtual void        OnSpawn                 () override;
     virtual void        OnContagionDOT          ();
 
     // Trigger state functions
@@ -361,8 +364,8 @@ public:
             void        SetPostTriggerTarget    ( guid target );
 
     // Dialog functions
-    virtual bool       PlayDialog              ( eDialogType dialogType, const char* dialogName = NULL, bool hotVoice = false, const char* animName = NULL, const char* animPkg = NULL, uint32_t Flags = 0, uint8_t DialogFlags = 0, float BlendOutTime = 0.25f );
-    virtual const char* GetDialogPrefix         ();
+    virtual bool       PlayDialog              ( eDialogType dialogType, const char* dialogName = NULL, bool hotVoice = false, const char* animName = NULL, const char* animPkg = NULL, uint32_t Flags = 0, uint8_t DialogFlags = 0, float BlendOutTime = 0.25f ) override;
+    virtual std::string GetDialogPrefix         ();
     virtual int         GetNumberVoiceActors    () = 0;
     inline  int         GetVoiceID              ();
     inline  void        SetVoiceID              ( int ID );
@@ -396,12 +399,12 @@ public:
             character_state::states GetStateFromAwareness();
 
     // cloak functions
-    virtual void        UpdateCloak             ( float DeltaTime );
-    virtual void        Cloak                   ();
-    virtual void        Decloak                 ();
+    virtual void        UpdateCloak             ( float DeltaTime ) override;
+    virtual void        Cloak                   () override;
+    virtual void        Decloak                 () override;
 
     // Rendering functions
-    inline  anim_group::handle& GetAnimGroupHandle();
+    inline  AnimGroup::handle& GetAnimGroupHandle();
 
     // Target functions
             void        UpdateTarget            () ;
@@ -418,15 +421,15 @@ public:
             // aiming
     inline  bool       CanSeeTarget            ();
     inline  bool       CanShootAtTarget        ();
-    inline  radian      GetAimToTargetYaw       ();
-            bool       IsTargetInFiringCone    ( const Vector3& Target );//, Vector3& FiringPoint, Vector3& AimPoint, radian Threshold = R_20 );
+    inline  Radian      GetAimToTargetYaw       ();
+            bool       IsTargetInFiringCone    ( const Vector3& Target );//, Vector3& FiringPoint, Vector3& AimPoint, Radian Threshold = R_20 );
             
-            bool       IsFacingTarget          ( const Vector3& TargetPos, radian SightFOV ) ;
-            bool       IsFacingTarget          ( radian SightFOV );
-            bool       IsTargetFacingUs        ( radian SightFOV );
+            bool       IsFacingTarget          ( const Vector3& TargetPos, Radian SightFOV ) ;
+            bool       IsFacingTarget          ( Radian SightFOV );
+            bool       IsTargetFacingUs        ( Radian SightFOV );
 
-            bool       IsTargetInSightCone     ( float SightRadius, radian SightFOV );   // Uses m_SightDist and m_FOV
-            bool       IsTargetInSightCone     ( const Vector3& TargetPos, float SightRadius, radian SightFOV ) ;
+            bool       IsTargetInSightCone     ( float SightRadius, Radian SightFOV );   // Uses m_SightDist and m_FOV
+            bool       IsTargetInSightCone     ( const Vector3& TargetPos, float SightRadius, Radian SightFOV ) ;
             bool       IsTargetInSightCone     ( const Vector3& TargetPos, uint8_t brightness ) ;   // Uses m_SightDist and m_FOV
             bool       IsTargetInSightCone     () ;                             // Uses m_SightDist and m_FOV and current target
         // navigation
@@ -455,7 +458,7 @@ public:
             void        AllowShootingNow        ();
             bool       HasFullClip             ();
             void        CreateWeaponObject      ();
-            void        InitInventory           ();
+            void        InitInventory           () override;
     inline  bool       GetFriendlyBlocksTarget ();
             bool       WeaponReady             ();
             inven_item  GetWeaponItem           ()    { return m_WeaponItem; }
@@ -519,7 +522,7 @@ public:
     inline  cover_node* GetCurrentCoverNodePtr  ();
     inline  bool       GetCoverChanged         ();
     inline  bool       GetIsCoverHopper        ();
-            anim_group::handle GetCoverAnimGroupHandle ();
+            AnimGroup::handle GetCoverAnimGroupHandle ();
             ng_node2&   GetClosestNode          ();
             void        SetCurrentCover         ( guid CoverNode );
             void        UpdateCoverNode         ();
@@ -549,10 +552,10 @@ public:
 
             void        ClearGoalData           ();
             void        SetIdleGoal             ();
-            void        SetTurnToTargetGoal     ( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), radian sightFOV = 0.0f, bool turnExact = false );
-            void        SetTurnToLocationGoal   ( const Vector3& location, radian sightFOV = 0.0f, bool turnExact = false );
-            void        SetLookAtTargetGoal     ( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), float distance = 0.0f, radian sightFOV = 0.0f, bool lookatHead = false );
-            void        SetLookAtLocationGoal   ( const Vector3& location, float distance = 0.0f, radian sightFOV = 0.0f );
+            void        SetTurnToTargetGoal     ( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), Radian sightFOV = 0.0f, bool turnExact = false );
+            void        SetTurnToLocationGoal   ( const Vector3& location, Radian sightFOV = 0.0f, bool turnExact = false );
+            void        SetLookAtTargetGoal     ( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), float distance = 0.0f, Radian sightFOV = 0.0f, bool lookatHead = false );
+            void        SetLookAtLocationGoal   ( const Vector3& location, float distance = 0.0f, Radian sightFOV = 0.0f );
             void        SetGotoTargetGoal       ( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), loco::move_style moveStyle = loco::MOVE_STYLE_NULL, float arriveDist = 25.0f, bool gotoExact = false );
             void        SetGotoLocationGoal     ( const Vector3& location, loco::move_style moveStyle = loco::MOVE_STYLE_NULL, float arriveDist = 25.0f, bool gotoExact = false );
             void        SetRetreatFromTargetGoal( guid target, const Vector3& offset = Vector3(0.0f,0.0f,0.0f), loco::move_style moveStyle = loco::MOVE_STYLE_NULL, float minDistance = 100.0f, bool faceTargetOnRetreat = true );
@@ -570,7 +573,7 @@ inline virtual bool       GetLogStateChanges   ();
 
             void        SetAnimRate             ( float animRate );
             float         GetAnimRate             ();
-            void        SetAnimYawDelta         ( radian yawDelta )     { m_AnimYawDelta = yawDelta; }
+            void        SetAnimYawDelta         ( Radian yawDelta )     { m_AnimYawDelta = yawDelta; }
 
     // State functions
     virtual void        AdvanceState            ( float DeltaTime );
@@ -585,8 +588,8 @@ inline virtual bool       GetLogStateChanges   ();
             character_state::states GetCurrentStateType();
             bool       IgnoreAttacks           ();
 inline virtual bool    AlertDetected           ( float ThreatLevel, const Vector3& ThreatPos );
-    virtual void        SetYawFacingTarget      ( radian TargetYaw, radian MaxDeltaYaw );
-    virtual radian      GetCurrentFacingYaw     ();
+    virtual void        SetYawFacingTarget      ( Radian TargetYaw, Radian MaxDeltaYaw );
+    virtual Radian      GetCurrentFacingYaw     ();
             bool       IsMeleeingPlayer        ();
 
             void        SetProjectileAttached   ()    { m_bProjectileAttached = true; }
@@ -601,7 +604,7 @@ inline virtual bool    AlertDetected           ( float ThreatLevel, const Vector
 inline virtual void     ControlUpperBody        ( bool bControl, float BlendTime = DEFAULT_BLEND_TIME );
         // lookat
     inline  eLookatModes GetLookatMode          ();
-    inline  void        SetHeadLookat           ( guid lookatGuid, float lookatTime = -1.0f , float lookatDistance = 400.0f, radian lookatAngle = R_60 );
+    inline  void        SetHeadLookat           ( guid lookatGuid, float lookatTime = -1.0f , float lookatDistance = 400.0f, Radian lookatAngle = R_60 );
     inline  void        SetOverrideLookatMode   ( eLookatModes newMode );
     inline  void        SetOverrideLookatInterest( guid newInterest );
     inline  bool       GetRootWhenIdle         ();
@@ -627,7 +630,7 @@ inline virtual void     ControlUpperBody        ( bool bControl, float BlendTime
 
     // scanner stuff
             eNPCName    NameToEnum              ( const char* pName );
-            xstring     GetEnumStringNPCs       ();
+            std::string     GetEnumStringNPCs       ();
             const char* EnumToName              ( eNPCName NPC );
             const char* GetScanIdentifier       ();
             bool       WasRecentlyInCombat     ();
@@ -686,12 +689,12 @@ protected:
             void        UpdateCurrentConnection ();
             void        UpdateAimToTarget       ();
 inline virtual bool    SetupShoulderLight      ();
-inline virtual void     UpdateFellFromAltitude  ();
-inline virtual void     TakeFallPain            ();
-       virtual bool    IgnorePain              ( const pain& Pain );
-       virtual bool    IgnoreFlinches          ();
-       virtual bool    IgnoreFullBodyFlinches  ();
-       virtual actor::eHitType OverrideFlinchType( actor::eHitType hitType );
+inline virtual void     UpdateFellFromAltitude  () override;
+inline virtual void     TakeFallPain            () override;
+       virtual bool    IgnorePain              ( const pain& Pain ) override;
+       virtual bool    IgnoreFlinches          () override;
+       virtual bool    IgnoreFullBodyFlinches  () override;
+       virtual actor::eHitType OverrideFlinchType( actor::eHitType hitType ) override;
 
 
 //=========================================================================
@@ -798,8 +801,8 @@ static  enum_table<eDialogActors>m_DialogActorsEnum;        // Enumeration of th
         xtick               m_LastListenTime;       // The last time the character listened for sound.
         xtick               m_LastAlertTime;        // The last time the character listened for alerts.
         xtick               m_LastAlertSentTime;    // Last time we sent out an alert;
-        radian              m_IdleSightFOV ;        // Sight field of view
-        radian              m_AlertSightFOV ;       // Sight field of view
+        Radian              m_IdleSightFOV ;        // Sight field of view
+        Radian              m_AlertSightFOV ;       // Sight field of view
         float                 m_LightSightRadius ;    // Distance that can be seen
         float                 m_DarkSightRadius ;     // Distance that can be seen
         float                 m_TargetSightedTimer;
@@ -845,8 +848,8 @@ static  enum_table<eDialogActors>m_DialogActorsEnum;        // Enumeration of th
         Vector3             m_GrenadeThrowStart;
         xtick               m_LastGrenadeThrowTime; // last time we threw a grenade.
         guid                m_NotifyOnDeath;        // Guid of an object to notify when this object is killed.
-        radian              m_WeaponFireAngle;
-        radian3             m_GrenadeTrajectory ;                   // Trajectory of the grenade
+        Radian              m_WeaponFireAngle;
+        Radian3             m_GrenadeTrajectory ;                   // Trajectory of the grenade
         float                 m_SinceLastShot;        // time since last shot.
         float                 m_ShootDelay;           // min time between shots.
         float                 m_ShortMeleeRange;      // range of our short melee attack 
@@ -885,8 +888,8 @@ static  enum_table<eDialogActors>m_DialogActorsEnum;        // Enumeration of th
         float                 m_MinFallHeight;        // min height till we start taking damage
         float                 m_MaxFallHeight;        // min height till we start taking damage
         float                 m_MinStateTime;         // min time we must remain in our current state.
-        radian              m_AimToTargetYaw;       // Difference between our aim and totarget angle
-        radian              m_AnimYawDelta;         // this is feed as the yaw delta into the next animation we play.          
+        Radian              m_AimToTargetYaw;       // Difference between our aim and totarget angle
+        Radian              m_AnimYawDelta;         // this is feed as the yaw delta into the next animation we play.          
         character_state::states m_InitialState;     // Startup state of character
         character_state::states m_LastState;
         character_state::states m_DesiredState;     // the state we wish to change to.
@@ -901,7 +904,7 @@ static  enum_table<eDialogActors>m_DialogActorsEnum;        // Enumeration of th
                             m_bWasPlayingFullBodyLipSync:1;    // should we log AI state and phase changes?
 
     // Misc data 
-        bbox                m_BBox;                 // Rendering BBox
+        BBox                m_BBox;                 // Rendering BBox
         object_affecter     m_FollowTargetAffector;
         guid                m_PendingTaskListGuid;         // the guid of our task list.       
 //        guid                m_TriggerGuid;          // the guid of our triggerEX.       
@@ -917,9 +920,9 @@ static  enum_table<eDialogActors>m_DialogActorsEnum;        // Enumeration of th
         float                 m_HeadLookatTimer;      // we will look at the object this long, negative means never turn off.
         float                 m_OutofLookatTimer;     // this gets incremented when we are outside the lookat area... 
         float                 m_HeadLookatDistance;   // distance we must be within in order to look at the thinghy. 
-        radian              m_HeadLookatAngle;      // max angle we will look around to see the object. 
+        Radian              m_HeadLookatAngle;      // max angle we will look around to see the object. 
 
-//        anim_group::handle  m_CoverAnimGroupHandle; // the animgrouphandle for our current cover.
+//        AnimGroup::handle  m_CoverAnimGroupHandle; // the animgrouphandle for our current cover.
         float                 m_TimeActive;
         float                 m_TimeSinceLastCoverCheck;
         float                 m_DamageInCover;
@@ -1216,7 +1219,7 @@ inline bool character::CanShootAtTarget()
 
 //=========================================================================
 
-inline radian character::GetAimToTargetYaw()        
+inline Radian character::GetAimToTargetYaw()        
 { 
     return m_AimToTargetYaw; 
 }                            
@@ -1402,7 +1405,7 @@ inline bool character::GetIsCoverHopper()
 
 //=========================================================================
 
-/*inline anim_group::handle character::GetCoverAnimGroupHandle()
+/*inline AnimGroup::handle character::GetCoverAnimGroupHandle()
 {
     return m_CoverAnimGroupHandle;
 }*/
@@ -1419,7 +1422,7 @@ inline guid character::GetCurrentCover()
 inline
 cover_node* character::GetCurrentCoverNodePtr()
 {
-    cover_node* pCoverNode = (cover_node*)g_ObjMgr.GetObjectByGuid( m_CurrentCover );
+    cover_node* pCoverNode = (cover_node*)objectManager->GetObjectByGuid( m_CurrentCover );
     return pCoverNode;
 }
 
@@ -1504,7 +1507,7 @@ inline void character::SetOverrideLookatMode( eLookatModes newMode )
 
 //=========================================================================
 
-inline void character::SetHeadLookat( guid lookatGuid, float lookatTime, float lookatDistance , radian lookatAngle )
+inline void character::SetHeadLookat( guid lookatGuid, float lookatTime, float lookatDistance , Radian lookatAngle )
 {
     m_HeadLookat = lookatGuid;
     m_HeadLookatTimer = lookatTime;

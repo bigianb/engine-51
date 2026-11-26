@@ -799,7 +799,7 @@ bool new_weapon::FireGhostPrimary(int iFirePoint, bool bUseFireAt, Vector3& Fire
     }
 
     // Create bullet
-    pain_handle PainHandle(xfs("PLAYER_%s", GetLogicalName()));
+    pain_handle PainHandle(xfs("PLAYER_%s", GetLogicalName().c_str()));
 
     if (s_bDegradeAim) {
         Vector3 Dir(0, 0, 1);
@@ -817,7 +817,7 @@ bool new_weapon::FireGhostPrimary(int iFirePoint, bool bUseFireAt, Vector3& Fire
         s_bDegradeAim = false;
     }
 
-    CreateBullet(GetLogicalName(), InitPos, InitRot, s_ZeroVec, m_ParentGuid, PainHandle, AMMO_PRIMARY, true, iFirePoint);
+    CreateBullet(GetLogicalName().c_str(), InitPos, InitRot, s_ZeroVec, m_ParentGuid, PainHandle, AMMO_PRIMARY, true, iFirePoint);
 
     // add a muzzle light where the bullet was fired from (will fade out really quickly)
     // IJB g_LightMgr.AddFadingLight( InitPos, Colour( 76, 76, 38 ), 200.0f, 3.0f, 0.1f );

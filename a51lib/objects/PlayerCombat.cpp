@@ -1726,7 +1726,7 @@ void player::EmitMeleePain(void)
     // Build pain
     pain Pain(objectManager);
 
-    Pain.Setup(xfs("%s_MELEE_%d", GetLogicalName(), m_ComboCount), GetGuid(), HitPosition);
+    Pain.Setup(xfs("%s_MELEE_%d", GetLogicalName().c_str(), m_ComboCount), GetGuid(), HitPosition);
     Pain.SetDirection(GetView().GetViewZ());
     Pain.SetDirectHitGuid(DirectHitGuid);
     Pain.SetCollisionInfo(g_CollisionMgr.m_Collisions[0]);

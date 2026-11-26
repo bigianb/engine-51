@@ -1,9 +1,10 @@
 #pragma once
 
 //#include "Navigation\Nav_Map.hpp"
-//#include "AlertPackage.hpp"
-//#include "Conversation_Packet.hpp"
-#include "../loco/loco.h"
+#include "AlertPackage.h"
+#include "ConversationPacket.h"
+#include "../Guid.h"
+#include "../loco/Loco.h"
 
 
 #define PATCHVARIANT(type,label) type& m_##label
@@ -13,7 +14,7 @@
 // CLASSES
 //=========================================================================
 
-const f32 k_MinAngleToMeleeFace = R_45;
+const float k_MinAngleToMeleeFace = R_45;
 
 //=========================================================================
 
@@ -75,13 +76,13 @@ public:
     struct character_state_info
     {
         // Data
-        vector3             m_TargetPos;     // User position
+        Vector3             m_TargetPos;     // User position
         guid                m_Guid;          // User guid
         loco::anim_type     m_AnimType;      // Use animation
         loco::move_style    m_MoveStyle;   // Move style
         states              m_NextState;     // User state1
-        u8                  m_bOverride:1,
-                            m_bValid:1;    // TRUE if info is valid
+        uint8_t             m_bOverride:1,
+                            m_bValid:1;    // true if info is valid
 
         // Functions
         character_state_info()
@@ -92,13 +93,13 @@ public:
         void Clear()
         {
             // Clear everything
-            m_bValid    = FALSE;
+            m_bValid    = false;
             m_NextState = STATE_NULL;
             m_TargetPos.Zero();
             m_Guid      = 0;
             m_AnimType  = loco::ANIM_NULL;
             m_MoveStyle = loco::MOVE_STYLE_WALK;
-            m_bOverride = FALSE;
+            m_bOverride = false;
         }
     };
 
@@ -109,73 +110,73 @@ public:
 
     virtual void    OnInit          ( void )                        { }
     virtual void    OnEnter         ( void );
-    virtual xbool   OnExit          ( void )                        { return TRUE; }
-    virtual void    OnAdvance       ( f32 DeltaTime );  
+    virtual bool   OnExit          ( void )                        { return true; }
+    virtual void    OnAdvance       ( float DeltaTime );  
     virtual void    OnThink         ( void );           
-    virtual xbool   OnPain          ( const pain& Pain );
-    virtual void    OnBeingShotAt   ( object::type Type , guid ShooterID );
+    virtual bool   OnPain          ( const pain& Pain );
+    virtual void    OnBeingShotAt   ( Object::type Type , guid ShooterID );
     virtual void    OnHitByFriendly ( guid ShooterID  );
     virtual void    OnHitFriendly   ( guid FriendlyID );
-    virtual xbool   OnPlayFullBodyImpactAnim( loco::anim_type AnimType, f32 BlendTime, u32 Flags );
+    virtual bool   OnPlayFullBodyImpactAnim( loco::anim_type AnimType, float BlendTime, uint32_t Flags );
     virtual void    OnCoverChanged  ( guid NewCover ) { (void)NewCover; }
     virtual void    AutofireRequestSent( void )         {}
-    virtual xbool   CanReload       ( void )            { return TRUE; }
-//    virtual void    OnEntityProximity ( guid* EntityGuids , s32 EntityCount ) { (void)EntityGuids; (void)EntityCount; }    
-    virtual void    OnEnumProp      ( prop_enum&    List )          { (void)List;             }
-    virtual xbool   OnProperty      ( prop_query&   I    )          { (void)I; return FALSE; }
+    virtual bool   CanReload       ( void )            { return true; }
+//    virtual void    OnEntityProximity ( guid* EntityGuids , int EntityCount ) { (void)EntityGuids; (void)EntityCount; }    
+    virtual void    OnEnumProp      ( prop_enum&    List )          {          }
+    virtual bool   OnProperty      ( prop_query&   I    )          { return false; }
     virtual void            OnGrenadeAlert  ( alert_package& Package );
-    virtual void    OnRequestCoverFire( alert_package& Package )    { (void)Package; }
+    virtual void    OnRequestCoverFire( alert_package& Package )    { }
     
     virtual const char*GetStateName ( void );
-    virtual const char*GetPhaseName ( s32 thePhase = PHASE_NONE );                        
-    virtual f32     GetAimerBlendScale( void )                      { return 1.0f; }
-    inline  s32     GetCurrentPhase ( void )                        { return m_CurrentPhase; }    
+    virtual const char*GetPhaseName ( int thePhase = PHASE_NONE );                        
+    virtual float     GetAimerBlendScale( void )                      { return 1.0f; }
+    inline  int     GetCurrentPhase ( void )                        { return m_CurrentPhase; }    
 
     // character state specific virtual functions
 
     // check if we want to be in a new phase
-    virtual s32     UpdatePhase     ( f32 DeltaTime );
+    virtual int     UpdatePhase     ( float DeltaTime );
     // change to the new phase
-    virtual void    ChangePhase     ( s32 newPhase );                
+    virtual void    ChangePhase     ( int newPhase );                
     // check if we want to be in a new state
-    virtual states  UpdateState     ( f32 DeltaTime)        { (void)DeltaTime; return STATE_NULL; }
+    virtual states  UpdateState     ( float DeltaTime)        { return STATE_NULL; }
     // get called after all updates this tick.
     virtual void    PostUpdate      ( void );
    
             states  GetStateType    ( void )                { return m_State; }    
             void    SetStateType    ( states newType )      { m_State = newType; }    
 
-    virtual xbool               IgnorePain      ( const pain& Pain ) { (void)Pain; return FALSE; }
-    virtual xbool               IgnoreAlerts    ( void )            { return FALSE; }    
-    virtual xbool               IgnoreSight     ( void )            { return FALSE; }
-    virtual xbool               IgnoreSound     ( void )            { return FALSE; }    
-    virtual xbool               IgnoreAttacks   ( void )            { return FALSE; }    
+    virtual bool               IgnorePain      ( const pain& Pain ) { return false; }
+    virtual bool               IgnoreAlerts    ( void )            { return false; }    
+    virtual bool               IgnoreSight     ( void )            { return false; }
+    virtual bool               IgnoreSound     ( void )            { return false; }    
+    virtual bool               IgnoreAttacks   ( void )            { return false; }    
 
-    virtual xbool               IgnoreFullBodyFlinches( void )            { return FALSE; }    
-    virtual xbool               IgnoreFlinches  ( void )            { return FALSE; }    
-    virtual xbool               IgnoreFalling   ( void )            { return FALSE; }
-    virtual xbool               IsMeleeingPlayer( void )            { return FALSE; }
+    virtual bool               IgnoreFullBodyFlinches( void )            { return false; }    
+    virtual bool               IgnoreFlinches  ( void )            { return false; }    
+    virtual bool               IgnoreFalling   ( void )            { return false; }
+    virtual bool               IsMeleeingPlayer( void )            { return false; }
     
-    virtual void                SetContext      ( void* pContext )  { (void)pContext; }
+    virtual void                SetContext      ( void* pContext )  { }
     
-            xbool               AllowStateSwitching( void )         { return m_AllowStateSwitching; }    
+            bool               AllowStateSwitching( void )         { return m_AllowStateSwitching; }    
 // Data
     
 public:
     character_state_info    m_Info;    // State specific user info
-    f32                     m_TimeInState;
-    f32                     m_TimeInPhase;
+    float                   m_TimeInState;
+    float                   m_TimeInPhase;
     states                  m_State;   // Type of state
     loco::move_style        m_MoveStyle; // move style for this state
     character_state*        m_pNext;   // Next in list
 protected:
 
     guid                    m_EvadeFromGuid;
-    f32                     m_EvadeDelay;
-    s32                     m_CurrentPhase;
-    s32                     m_LastPhase;
+    float                   m_EvadeDelay;
+    int                     m_CurrentPhase;
+    int                     m_LastPhase;
     character&              m_CharacterBase;    
-    u8                      m_TookPainThisTick:1,
+    uint8_t                 m_TookPainThisTick:1,
                             m_ShotAtThisTick:1,
                             m_HitFriendlyThisTick:1,
                             m_HitByFriendlyThisTick:1,

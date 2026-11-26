@@ -160,10 +160,14 @@ target_sources(a51lib PRIVATE
         Bitmap.h
         characters/ActorEffects.h
         characters/ActorEffects.cpp
+        characters/AlertPackage.h
+        characters/baseStates/CharacterTriggerState.h
+        characters/baseStates/CharacterFollowState.h
         characters/Character.cpp
         characters/Character.h
         characters/CharacterState.cpp
         characters/CharacterState.h
+        characters/ConversationPacket.h
         characters/factions.h
         characters/FloorProperties.cpp
         characters/FloorProperties.h
@@ -171,6 +175,8 @@ target_sources(a51lib PRIVATE
         characters/God.h
         characters/ResponseList.cpp
         characters/ResponseList.h
+        characters/taskSystem/CharacterTask.h
+        characters/taskSystem/CharacterTaskSet.h
         collisionMgr/CollisionMgr_Private.h
         collisionMgr/CollisionMgr.cpp
         collisionMgr/CollisionMgr.h
@@ -248,6 +254,9 @@ target_sources(a51lib PRIVATE
         math/Sphere.h
         math/Vector3.cpp
         math/Vector3.h
+        navigation/ngConnection2.cpp
+        navigation/ngConnection2.h
+        navigation/ngNode2.h
         painManager/Pain.cpp
         painManager/Pain.h
         painManager/PainMgr.cpp

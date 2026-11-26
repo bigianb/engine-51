@@ -6,8 +6,9 @@
 #include "God.h"
 #include "Character.h"
 
+inline void LOG_MESSAGE(...) {}
 
-const f32 k_MinTimeReturntoNav = 0.5f; 
+const float k_MinTimeReturntoNav = 0.5f; 
 
 //=========================================================================
 // CHARACTER_STATE
@@ -33,7 +34,7 @@ character_state::character_state( character& Character, states State ) :
     {
         // Find tail of list
         character_state* pTail = Character.m_pStateList ;
-        ASSERT(pTail) ;
+        assert(pTail) ;
         while(pTail->m_pNext)
             pTail = pTail->m_pNext ;
 
@@ -48,17 +49,17 @@ character_state::character_state( character& Character, states State ) :
 
 void character_state::OnEnter()
 {
-    m_AllowStateSwitching = TRUE;
-    m_TookPainThisTick  = FALSE;
-    m_ShotAtThisTick    = FALSE;
-    m_HitFriendlyThisTick = FALSE;
-    m_HitByFriendlyThisTick = FALSE;
+    m_AllowStateSwitching = true;
+    m_TookPainThisTick  = false;
+    m_ShotAtThisTick    = false;
+    m_HitFriendlyThisTick = false;
+    m_HitByFriendlyThisTick = false;
 
     m_CurrentPhase      = PHASE_NONE;
     m_LastPhase         = PHASE_NONE;
     m_TimeInState       = 0.0f;
     m_TimeInPhase       = 0.0f;
-    m_WantsToEvade      = FALSE;
+    m_WantsToEvade      = false;
 
     m_EvadeDelay        = 0.0f;
     m_CharacterBase.GetLocoPointer()->SetAimerBlendSpeed( GetAimerBlendScale() );
@@ -66,24 +67,24 @@ void character_state::OnEnter()
 
 //=================================================================================================
 
-xbool character_state::OnPain( const pain& Pain )
+bool character_state::OnPain( const pain& Pain )
 {
     if( IgnorePain(Pain) )
     {    
-        return FALSE;
+        return false;
     }
     else
     {
-        m_TookPainThisTick = TRUE;
-        return TRUE;
+        m_TookPainThisTick = true;
+        return true;
     }
 }
 
 //=================================================================================================
 
-void character_state::OnBeingShotAt( object::type ProjectileType, guid ShooterID )
+void character_state::OnBeingShotAt( Object::type ProjectileType, guid ShooterID )
 {
-    m_ShotAtThisTick = TRUE;
+    m_ShotAtThisTick = true;
 }
 
 //=========================================================================
@@ -91,7 +92,7 @@ void character_state::OnBeingShotAt( object::type ProjectileType, guid ShooterID
 void character_state::OnHitByFriendly( guid ShooterID )
 {
     (void)ShooterID;
-    m_HitByFriendlyThisTick = TRUE;
+    m_HitByFriendlyThisTick = true;
 }
 
 //=========================================================================
@@ -99,17 +100,17 @@ void character_state::OnHitByFriendly( guid ShooterID )
 void character_state::OnHitFriendly( guid FriendlyID )
 {
     (void)FriendlyID;
-    m_HitFriendlyThisTick = TRUE;
+    m_HitFriendlyThisTick = true;
 }
 
 //=================================================================================================
 
-xbool character_state::OnPlayFullBodyImpactAnim( loco::anim_type AnimType, f32 BlendTime, u32 Flags )
+bool character_state::OnPlayFullBodyImpactAnim( loco::anim_type AnimType, float BlendTime, uint32_t Flags )
 {
     // Lookup loco
     loco* pLoco = m_CharacterBase.GetLocoPointer();
     if( !pLoco )
-        return FALSE;
+        return false;
     
     // Try play anim
     return pLoco->PlayAnim( AnimType, BlendTime, Flags );
@@ -123,13 +124,13 @@ void character_state::OnThink( )
 
 //=================================================================================================
 
-void character_state::OnAdvance( f32 DeltaTime )
+void character_state::OnAdvance( float DeltaTime )
 {
     m_TimeInState += DeltaTime;
     m_TimeInPhase += DeltaTime;
 
     // update our current phase, returns the next phase if desired
-    s32 newPhase = UpdatePhase(DeltaTime);    
+    int newPhase = UpdatePhase(DeltaTime);    
     if( newPhase != 0 )
     {
         
@@ -158,27 +159,27 @@ void character_state::OnAdvance( f32 DeltaTime )
             }
         }
         // turn off aiming and wanting to fire by default, must turn it on in the phases that want to use it
-        m_CharacterBase.SetWantsToAim( FALSE );
-        m_CharacterBase.SetWantsToFirePrimary( FALSE );
-        m_CharacterBase.SetWantsToFireSecondary( FALSE );
+        m_CharacterBase.SetWantsToAim( false );
+        m_CharacterBase.SetWantsToFirePrimary( false );
+        m_CharacterBase.SetWantsToFireSecondary( false );
         m_CharacterBase.SetOverrideLookatMode( character::LOOKAT_NONE );
-        m_CharacterBase.SetCrazyFire(FALSE);
+        m_CharacterBase.SetCrazyFire(false);
         // Reset delta scale
-        m_CharacterBase.GetLocoPointer()->SetDeltaPosScale(vector3(1,1,1)) ;
+        m_CharacterBase.GetLocoPointer()->SetDeltaPosScale(Vector3(1,1,1)) ;
 
         if( m_CharacterBase.GetLogStateChanges() )
         {
             if( !m_CharacterBase.GetGoalCompleted() )
             {
-                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = FALSE", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase) );
+                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = false", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase) );
             }
             else if( m_CharacterBase.GetGoalSucceeded() )
             {
-                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = TRUE: Succeded = TRUE", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase) );
+                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = true: Succeded = true", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase) );
             }
             else 
             {
-                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = TRUE: Succeded = FALSE: Reason = %s", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase),m_CharacterBase.GetGoalFailedReason() );
+                LOG_MESSAGE( "Character::PhaseChange","OldPhase %s: Time In Phase %f: New Phase %s: Completed = true: Succeded = false: Reason = %s", GetPhaseName(), m_TimeInPhase,GetPhaseName(newPhase),m_CharacterBase.GetGoalFailedReason() );
             }
         }
         ChangePhase( newPhase );        
@@ -187,11 +188,11 @@ void character_state::OnAdvance( f32 DeltaTime )
 
 //=================================================================================================
 
-s32 character_state::UpdatePhase( f32 DeltaTime )
+int character_state::UpdatePhase( float DeltaTime )
 {
     (void)DeltaTime;
-    s32 newPhase = PHASE_NONE;    
-    m_AllowStateSwitching = TRUE;
+    int newPhase = PHASE_NONE;    
+    m_AllowStateSwitching = true;
     // if we are out of our connections, we want to go to them them!!!!
     switch( m_CurrentPhase )
     {
@@ -218,7 +219,7 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
         }
         break;
     case PHASE_DODGE_GRENADE_LEFT:
-        m_AllowStateSwitching = FALSE;
+        m_AllowStateSwitching = false;
         if( m_CharacterBase.GetGoalCompleted() )
         {
             m_CurrentPhase = PHASE_NONE;
@@ -226,7 +227,7 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
         }            
         break;
     case PHASE_DODGE_GRENADE_RIGHT:
-        m_AllowStateSwitching = FALSE;
+        m_AllowStateSwitching = false;
         if( m_CharacterBase.GetGoalCompleted() )
         {
             m_CurrentPhase = PHASE_NONE;
@@ -235,7 +236,7 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
         break;
     case PHASE_DODGE_GRENADE_RUN_AWAY:
         {
-            object *grenadeObject = g_ObjMgr.GetObjectByGuid(m_EvadeFromGuid);
+            Object *grenadeObject = m_CharacterBase.objectManager->GetObjectByGuid(m_EvadeFromGuid);
             if( !grenadeObject || m_CharacterBase.GetGoalCompleted() )
             {
                 m_CurrentPhase = PHASE_NONE;
@@ -292,19 +293,19 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
         else if( m_WantsToEvade && 
             m_EvadeDelay <= 0.0f )
         {
-            m_WantsToEvade = FALSE;
+            m_WantsToEvade = false;
             // we need to see if the grenade is to the left or right of us...
             // Time to run from the grenade.  Do some collision checks to see which way we want to go.
-            vector3 vCurPos = m_CharacterBase.GetPosition();
-            object *grenadeObject = g_ObjMgr.GetObjectByGuid(m_EvadeFromGuid);
+            Vector3 vCurPos = m_CharacterBase.GetPosition();
+            Object *grenadeObject = m_CharacterBase.objectManager->GetObjectByGuid(m_EvadeFromGuid);
             if( !grenadeObject )
             {
                 return PHASE_NONE;
             }
 
-            vector3 vToGrenade = grenadeObject->GetPosition() - vCurPos;
-            radian ourYaw = m_CharacterBase.GetLocoPointer()->GetYaw();
-            radian angleDiff = ABS(x_MinAngleDiff(vToGrenade.GetYaw(),ourYaw));
+            Vector3 vToGrenade = grenadeObject->GetPosition() - vCurPos;
+            Radian ourYaw = m_CharacterBase.GetLocoPointer()->GetYaw();
+            Radian angleDiff = abs(x_MinAngleDiff(vToGrenade.GetYaw(),ourYaw));
 
 
             // if the grenade is already far away, then ignore.
@@ -318,9 +319,9 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
                 return PHASE_DODGE_GRENADE_RUN_AWAY;
             }
 
-            vector3 forward(0.0f,ourYaw); 
-            vector3 left = forward.Cross(vector3(0.0f,-1.0f,0.0f) );
-            vector3 right = forward.Cross( vector3(0.0f,1.0f,0.0f) );
+            Vector3 forward(0.0f,ourYaw); 
+            Vector3 left = forward.Cross(Vector3(0.0f,-1.0f,0.0f) );
+            Vector3 right = forward.Cross( Vector3(0.0f,1.0f,0.0f) );
             if( right.Dot(vToGrenade) > left.Dot(vToGrenade) )
             {
                 // evade left
@@ -361,10 +362,10 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
             && (m_CharacterBase.GetLeashDistance()> 0)
             && (m_CharacterBase.GetGoalCompleted()))
         {
-            object* pObj = g_ObjMgr.GetObjectByGuid( m_CharacterBase.GetLeashGuid() );
+            Object* pObj = m_CharacterBase.objectManager->GetObjectByGuid( m_CharacterBase.GetLeashGuid() );
             if (pObj)
             {
-                f32 Dist = (m_CharacterBase.GetPosition() - pObj->GetPosition()).Length();
+                float Dist = (m_CharacterBase.GetPosition() - pObj->GetPosition()).Length();
                 if (Dist > m_CharacterBase.GetLeashDistance() )
                 {
                     return PHASE_GOTO_LEASH;
@@ -378,12 +379,12 @@ s32 character_state::UpdatePhase( f32 DeltaTime )
 
 //=================================================================================================
 
-void character_state::ChangePhase( s32 newPhase )
+void character_state::ChangePhase( int newPhase )
 {
     nav_connection_slot_id closestConnectionID;
     ng_connection2 closestConnection;
-    vector3 closestLocation;
-    vector3 toLocation;
+    Vector3 closestLocation;
+    Vector3 toLocation;
 
     switch( newPhase ) 
     {
@@ -393,7 +394,7 @@ void character_state::ChangePhase( s32 newPhase )
         closestLocation = g_NavMap.GetNearestPointOnConnection( closestConnectionID,m_CharacterBase.GetPosition() );
         toLocation = closestLocation - m_CharacterBase.GetPosition();
         // erase the Y value.
-        toLocation.GetY() = 0.0f;
+        toLocation.y = 0.0f;
 
         // we want to try to move 1 meter inside the connection.
         if( closestConnection.GetWidth() < 200.0f )
@@ -406,7 +407,7 @@ void character_state::ChangePhase( s32 newPhase )
         }
 
         closestLocation += toLocation;
-        m_CharacterBase.SetGotoLocationGoal( closestLocation, loco::MOVE_STYLE_NULL, 0.0f, TRUE );
+        m_CharacterBase.SetGotoLocationGoal( closestLocation, loco::MOVE_STYLE_NULL, 0.0f, true );
     	break;
     case PHASE_DODGE_GRENADE_LEFT:
         m_CharacterBase.SetPlayAnimationGoal(loco::ANIM_GRENADE_EVADE_LEFT);
@@ -417,7 +418,7 @@ void character_state::ChangePhase( s32 newPhase )
         m_CharacterBase.PlayDialog(character::DIALOG_GRENADE_SPOT);
         break;
     case PHASE_DODGE_GRENADE_RUN_AWAY:
-        m_CharacterBase.SetRetreatFromTargetGoal( m_EvadeFromGuid,vector3(0.0f,0.0f,0.0f),loco::MOVE_STYLE_NULL,1000.0f,FALSE );
+        m_CharacterBase.SetRetreatFromTargetGoal( m_EvadeFromGuid,Vector3(0.0f,0.0f,0.0f),loco::MOVE_STYLE_NULL,1000.0f,false );
         m_CharacterBase.PlayDialog( character::DIALOG_GRENADE_SPOT );
         m_CharacterBase.SetOverrideLookatMode( character::LOOKAT_NAVIGATION );
         break;
@@ -426,14 +427,14 @@ void character_state::ChangePhase( s32 newPhase )
         break;
     case PHASE_GOTO_LEASH:
         {
-            object* pObj = g_ObjMgr.GetObjectByGuid( m_CharacterBase.GetLeashGuid() );
+            Object* pObj = m_CharacterBase.objectManager->GetObjectByGuid( m_CharacterBase.GetLeashGuid() );
             if (NULL == pObj)
             {
                 m_CharacterBase.SetIdleGoal();
             }
             else
             {
-                m_CharacterBase.SetGotoLocationGoal( pObj->GetPosition(), loco::MOVE_STYLE_NULL, m_CharacterBase.GetLeashDistance() * 0.8f, FALSE );
+                m_CharacterBase.SetGotoLocationGoal( pObj->GetPosition(), loco::MOVE_STYLE_NULL, m_CharacterBase.GetLeashDistance() * 0.8f, false );
             }
         }
         break;
@@ -454,10 +455,10 @@ void character_state::ChangePhase( s32 newPhase )
 
 void character_state::PostUpdate()
 {
-    m_TookPainThisTick  = FALSE;
-    m_ShotAtThisTick    = FALSE;
-    m_HitFriendlyThisTick = FALSE;
-    m_HitByFriendlyThisTick = FALSE;
+    m_TookPainThisTick  = false;
+    m_ShotAtThisTick    = false;
+    m_HitFriendlyThisTick = false;
+    m_HitByFriendlyThisTick = false;
 }
 
 
@@ -468,9 +469,9 @@ const char* character_state::GetStateName( void )
 
 //=================================================================================================
 
-const char* character_state::GetPhaseName( s32 thePhase )
+const char* character_state::GetPhaseName( int thePhase )
 {
-    s32 namedPhase = thePhase;
+    int namedPhase = thePhase;
     if( namedPhase == PHASE_NONE )
     {
         namedPhase = m_CurrentPhase;
@@ -508,7 +509,7 @@ void character_state::OnGrenadeAlert( alert_package& Package )
 {
     // there is a grenade near us... 
     // we want to go to grenade evade!
-    m_WantsToEvade = TRUE;
+    m_WantsToEvade = true;
     m_EvadeDelay = x_frand( 0.0f,0.4f );
     m_EvadeFromGuid = Package.m_Cause;    
 }

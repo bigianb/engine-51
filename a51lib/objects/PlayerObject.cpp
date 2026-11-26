@@ -811,8 +811,8 @@ void player::OnInit()
     }
 
     // Fall damage
-    tweak_handle SafeFallTweak(xfs("%s_MinFallDistToTakeDamage", GetLogicalName()));
-    tweak_handle DeathFallTweak(xfs("%s_MaxFallDistToTakeDamage", GetLogicalName()));
+    tweak_handle SafeFallTweak(xfs("%s_MinFallDistToTakeDamage", GetLogicalName().c_str()));
+    tweak_handle DeathFallTweak(xfs("%s_MaxFallDistToTakeDamage", GetLogicalName().c_str()));
     m_SafeFallAltitude = SafeFallTweak.GetF32();
     m_DeathFallAltitude = DeathFallTweak.GetF32();
 
@@ -1177,7 +1177,7 @@ void player::OnPain(const pain& Pain)
         return;
     }
 
-    std::string StringPrefix = (const char*)xfs("%s", GetLogicalName());
+    std::string StringPrefix = (const char*)xfs("%s", GetLogicalName().c_str());
 
     // Modify damage on mutated players.
     if (m_bIsMutated) {
@@ -4406,7 +4406,7 @@ void player::OnEvent(const event& Event)
             Vector3 Velocity = Dir * SpeedTweak.GetF32();
             Velocity += m_ForwardVelocity + m_StrafeVelocity;
 
-            pain_handle PainHandle(xfs("%s_GRENADE", GetLogicalName()));
+            pain_handle PainHandle(xfs("%s_GRENADE", GetLogicalName().c_str()));
 
             // which grenade do we throw?
             /* IJB
@@ -4441,7 +4441,7 @@ void player::OnEvent(const event& Event)
                 break;
             }
 
-            pain_handle PainHandle(xfs("%s_JBEAN", GetLogicalName()));
+            pain_handle PainHandle(xfs("%s_JBEAN", GetLogicalName().c_str()));
 
             /* IJB
             // which grenade do we throw?
@@ -5580,7 +5580,7 @@ void player::TakeFallPain()
 
         // Build a pain event to describe damage and apply to player
         pain Pain(objectManager);
-        Pain.Setup(xfs("%s_FALL_DAMAGE", GetLogicalName()), 0, GetPosition());
+        Pain.Setup(xfs("%s_FALL_DAMAGE", GetLogicalName().c_str()), 0, GetPosition());
         Pain.SetCustomScalar(T);
         Pain.SetDirectHitGuid(GetGuid());
         Pain.ApplyToObject(GetGuid());

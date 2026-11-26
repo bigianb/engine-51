@@ -1,8 +1,8 @@
 #pragma once
 
 //=========================================================================
-//enum_type is the enumeration type you want to pass in, it is the same type the table uses
-//data_type is the data type of the Enum which may or may not be the same as the enum_Type
+// enum_type is the enumeration type you want to pass in, it is the same type the table uses
+// data_type is the data type of the Enum which may or may not be the same as the enum_Type
 //=========================================================================
 
 template <class data_type, class enum_type>
@@ -54,3 +54,9 @@ bool SMP_UTIL_IsExternalVar(prop_query& rPropQuery, const char* pLabel, string_t
 
     return false;
 }
+
+class God;
+God* SMP_UTIL_Get_God();
+
+class player;
+player* SMP_UTIL_GetActivePlayer();

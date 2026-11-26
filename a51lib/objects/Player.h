@@ -381,7 +381,7 @@ public:
     AnimGroup::handle* GetAnimGroupHandlePtr() override { return &m_AnimGroup; }
     Vector3            GetBonePos(int BoneIndex) override;
 
-    const char* GetLogicalName() override { return "PLAYER"; }
+    std::string GetLogicalName() override { return "PLAYER"; }
 
     //=========================================================================
     // SpottedByEnemy       -   Resets safe spot counter

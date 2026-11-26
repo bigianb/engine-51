@@ -287,7 +287,7 @@ std::string Object::GetAnimGroupName()
     return "NULL";
 }
 
-const char* Object::GetLogicalName()
+std::string Object::GetLogicalName()
 {
     return GetTypeDesc().GetTypeName();
 }

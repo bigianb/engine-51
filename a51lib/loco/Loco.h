@@ -859,8 +859,9 @@ public:
     loco_aim_controller&      GetAimController(uint32_t AnimFlags = 0);
     
     loco_mask_controller&     GetMaskController(uint32_t AnimFlags = 0);
-    /*
+    
     loco_additive_controller& GetAdditiveController(uint32_t AnimFlags = 0);
+    /* IJB
     loco_lip_sync_controller& GetLipSyncController(uint32_t AnimFlags = 0);
     loco_eye_controller&      GetEyeController(uint32_t AnimFlags = 0);
 */

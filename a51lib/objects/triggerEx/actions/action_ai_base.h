@@ -27,11 +27,11 @@ public:
 
     action_ai_base(guid ParentGuid, ObjectManager* om);
 
-    virtual bool Execute(float DeltaTime);
+    virtual bool Execute(float DeltaTime) override;
 
-    virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
-    virtual void OnActivate(bool Flag);
+    virtual void OnEnumProp(prop_enum& rList) override;
+    virtual bool OnProperty(prop_query& rPropQuery) override;
+    virtual void OnActivate(bool Flag) override;
 
     virtual ai_action_types GetAIActionType() = 0;
     inline void             ReleaseBlocking() { m_bIsBlockingAction = false; }

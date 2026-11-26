@@ -95,7 +95,7 @@ public:
     render_inst*       GetRenderInstPtr() override { return &m_PhysicsInst.GetSkinInst(); }
     AnimGroup::handle* GetAnimGroupHandlePtr() override { return &m_PhysicsInst.GetAnimGroupHandle(); }
 
-    const char* GetLogicalName() override { return "DEADBODY"; }
+    std::string GetLogicalName() override { return "DEADBODY"; }
     eCorpseName NameToEnum(const char* pName);
     std::string GetEnumStringCorpse();
     const char* EnumToName(eCorpseName theCorpse);

@@ -8,13 +8,9 @@
 
 struct Vector4
 {
-    Vector4()
-        : x(0.0f)
-        , y(0.0f)
-        , z(0.0f)
-        , w(0.0f)
-    {
-    }
+    // Required for annonymous union in Matrix4 to work in C++20.
+    // use Vector4 v{}; where we need zero initialisation.
+    Vector4() = default;
 
     Vector4(const Vector3& v3)
         : x(v3.x)

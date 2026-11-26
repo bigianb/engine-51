@@ -360,7 +360,7 @@ public:
 
     virtual bool        GetColDetails(int Key, detail_tri& Tri) { return false; }
     virtual void        OnPolyCacheGather(void) {}
-    virtual const char* GetLogicalName(void);
+    virtual std::string GetLogicalName(void);
 
     virtual void OnAddedToGroup(guid gGroup) {}
 

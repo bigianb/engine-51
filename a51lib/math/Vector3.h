@@ -39,6 +39,12 @@ struct Vector3;
 struct Vector3p
 {
     Vector3p() {}
+    Vector3p(float xx, float yy, float zz)
+        : x(xx)
+        , y(yy)
+        , z(zz)
+    {
+    }
     Vector3p(const Vector3& v);
     float x, y, z;
 };

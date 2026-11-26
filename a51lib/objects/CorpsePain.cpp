@@ -90,7 +90,7 @@ void corpse_pain::Setup(const pain& Pain, corpse& Corpse)
     }
 
     // Compute damage and force that this pain does
-    health_handle HealthHandle(Corpse.GetLogicalName());
+    health_handle HealthHandle(Corpse.GetLogicalName().c_str());
     CorpsePain.ComputeDamageAndForce(HealthHandle, Corpse.GetGuid(), Corpse.GetPosition());
 
     // Lookup max force

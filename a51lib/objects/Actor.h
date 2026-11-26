@@ -25,6 +25,8 @@ class pain_queue;
 class corpse;
 class check_point_mgr;
 
+typedef int voice_id;
+
 class actor_health
 {
 protected:
@@ -395,7 +397,7 @@ public:
 
     virtual void MoveWeapon(bool UpdateWeaponRenderState);
     void         UpdateWeapon(float DeltaTime);
-    //bool         HasWeaponEquiped() { return GetCurrentWeaponPtr() != nullptr; }
+    bool         HasWeaponEquiped() { return GetCurrentWeaponPtr() != nullptr; }
     virtual bool EquipWeapon2(inven_item WeaponItem);
     virtual void UnequipCurrentWeapon();
     virtual int  GetWeaponRenderState();
@@ -529,7 +531,7 @@ public:
     AnimGroup::handle* GetAnimGroupHandlePtr() override { return &m_hAnimGroup; }
     virtual Vector3    GetBonePos(int BoneIndex);
 
-    const char* GetLogicalName() override { return "ACTOR"; }
+    std::string GetLogicalName() override { return "ACTOR"; }
 
     actor_effects* GetActorEffects(bool bCreate = false);
 
@@ -614,13 +616,13 @@ protected:
 
     // Conversation/audio properties
     ResourceHandle<char> m_hAudioPackage; // Audio resource for this Object.
-                                          // voice_id      m_VoiceID;            // The voice id used for dialog, pain grunts etc.
+    voice_id      m_VoiceID;            // The voice id used for dialog, pain grunts etc.
     int   m_PreferedVoiceActor;           // 0-3 the voice that says our dialog a,b,c,d
     float m_PainSfxInterval;              // Time to wait before playing another pain grunt
     float m_PainSfxDelay;                 // Delay time before playing impact sound ( 0 = none queued )
 
     // cloaking properties
-    //  voice_id    m_CloakVoiceID;         // voice id for cloaking transition sound
+    voice_id    m_CloakVoiceID;         // voice id for cloaking transition sound
     float       m_CloakShieldPainTimer; // time just after taking pain where the cloak shield is messed up
     float       m_CloakTransitionTime;  // how long we have been in a transition state (going into or out of cloak)
     cloak_state m_CloakState;           // are we cloaked, uncloaked, or transitioning between the two?
@@ -716,9 +718,9 @@ protected:
 inline Vector3 actor::GetVelocity() const
 {
     // Use loco physics?
-    //if (m_pLoco) {
-    //    return m_pLoco->m_Physics.GetVelocity();
-    // }
+    if (m_pLoco) {
+        return m_pLoco->m_Physics.GetVelocity();
+    }
 
     // Just use base class
     return Object::GetVelocity();

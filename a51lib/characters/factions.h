@@ -1,5 +1,8 @@
 #pragma once
 
+#include "../Property.h"
+#include "../PropertyEnum.h"
+
 #undef BIT
 #define BIT(x) ( 1<<(x) )
 
@@ -33,7 +36,7 @@ enum factions
 
 #undef BIT
 
-/*
+
 class factions_manager
 {
 public:
@@ -43,15 +46,14 @@ public:
     static enum_table<factions>    s_FactionList; 
     
     static         void        OnEnumProp( prop_enum& rList );
-    static         bool       OnProperty( prop_query& rPropQuery, factions& Faction, u32& Friends );
+    static         bool       OnProperty( prop_query& rPropQuery, factions& Faction, uint32_t& Friends );
 
     static         void        OnEnumFaction( prop_enum& rList );
     static         void        OnEnumFriends( prop_enum& rList );
 
     static         bool       OnPropertyFaction( prop_query& rPropQuery, factions& rFaction );
-    static         bool       OnPropertyFriends( prop_query& rPropQuery, u32& rFriends );
+    static         bool       OnPropertyFriends( prop_query& rPropQuery, uint32_t& rFriends );
 
     static          int        GetFactionBitIndex( const factions& rFaction );
 };
   
-*/
