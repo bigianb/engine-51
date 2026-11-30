@@ -83,12 +83,30 @@ set(OBJECTS_SOURCES
         objects/render/VirtualTextureMask.h
         objects/sound/EventSoundEmitter.cpp
         objects/sound/EventSoundEmitter.h
+        objects/triggerEx/actions/action_ai_base.cpp
+        objects/triggerEx/actions/action_ai_base.h
+        objects/triggerEx/actions/action_object_activation.cpp
+        objects/triggerEx/actions/action_object_activation.h
         objects/triggerEx/affecters/ConditionalAffecter.cpp
         objects/triggerEx/affecters/ConditionalAffecter.h
         objects/triggerEx/affecters/ObjectAffecter.cpp
         objects/triggerEx/affecters/ObjectAffecter.h
         objects/triggerEx/conditions/ConditionObjectExists.cpp
         objects/triggerEx/conditions/ConditionObjectExists.h
+        objects/triggerEx/meta/trigger_meta_base.cpp
+        objects/triggerEx/meta/trigger_meta_base.h
+        objects/triggerEx/meta/trigger_meta_block.cpp
+        objects/triggerEx/meta/trigger_meta_block.h
+        objects/triggerEx/meta/trigger_meta_breakpoint.cpp
+        objects/triggerEx/meta/trigger_meta_breakpoint.h
+        objects/triggerEx/meta/trigger_meta_cinema_block.cpp
+        objects/triggerEx/meta/trigger_meta_cinema_block.h
+        objects/triggerEx/meta/trigger_meta_delay.cpp
+        objects/triggerEx/meta/trigger_meta_delay.h
+        objects/triggerEx/meta/trigger_meta_goto.cpp
+        objects/triggerEx/meta/trigger_meta_goto.h
+        objects/triggerEx/meta/trigger_meta_label.cpp
+        objects/triggerEx/meta/trigger_meta_label.h
         objects/triggerEx/TriggerExActions.cpp
         objects/triggerEx/TriggerExActions.h
         objects/triggerEx/TriggerExConditionals.cpp

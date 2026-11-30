@@ -3203,7 +3203,7 @@ loco::move_style_anim loco::GetCurrentMoveStyleAnim(void)
     int iAnim = m_Player.GetCurrAnim().GetAnimTypeIndex();
 
     // Using main package or override?
-    int16_t* AnimIndices = &m_AnimLookupTable.m_Index[m_MoveStyle * MOVE_STYLE_ANIM_COUNT];
+    int16_t* AnimIndices = &m_AnimLookupTable.m_Index[m_MoveStyle * (int)MOVE_STYLE_ANIM_COUNT];
     if (m_Player.GetCurrAnim().GetAnimGroupHandle().getPointer() == m_MoveStyleInfoDefault[m_MoveStyle].m_hAnimGroup.getPointer()) {
         AnimIndices = &m_MoveStyleInfoDefault[m_MoveStyle].m_iAnims[0];
     }
@@ -3233,7 +3233,7 @@ int loco::GetMoveStyleAnimIndex(move_style Style, move_style_anim Anim)
     // Using main package or override?
     assert(Style > MOVE_STYLE_NULL);
     assert(Style < MOVE_STYLE_COUNT);
-    int16_t* AnimIndices = &m_AnimLookupTable.m_Index[Style * MOVE_STYLE_ANIM_COUNT];
+    int16_t* AnimIndices = &m_AnimLookupTable.m_Index[Style * (int)MOVE_STYLE_ANIM_COUNT];
     if (m_Player.GetCurrAnim().GetAnimGroupHandle().getPointer() == m_MoveStyleInfoDefault[Style].m_hAnimGroup.getPointer()) {
         AnimIndices = &m_MoveStyleInfoDefault[Style].m_iAnims[0];
     }
@@ -3264,7 +3264,7 @@ bool loco::IsValidMoveStyle(move_style Style)
         AnimIndices = &Info.m_iAnims[0];
     } else {
         // Use global anim package
-        AnimIndices = &m_AnimLookupTable.m_Index[Style * MOVE_STYLE_ANIM_COUNT];
+        AnimIndices = &m_AnimLookupTable.m_Index[Style * (int)MOVE_STYLE_ANIM_COUNT];
     }
 
     // Only valid if all of these animations are present
@@ -3492,7 +3492,7 @@ void loco::SetMoveStyle(loco::move_style InputStyle)
     m_bFrameMatchMoveAnim = (Style != m_MoveStyle) && (GetState() == loco::STATE_MOVE) && (m_Motion >= MOTION_FRONT) && (m_Motion <= MOTION_RIGHT);
 
     // Set default anim group and animation indices
-    int16_t* pIndices = &m_AnimLookupTable.m_Index[Style * MOVE_STYLE_ANIM_COUNT];
+    int16_t* pIndices = &m_AnimLookupTable.m_Index[Style * (int)MOVE_STYLE_ANIM_COUNT];
     m_MoveStyleInfo.m_hAnimGroup = m_hAnimGroup;
     assert(sizeof(m_MoveStyleInfo.m_iAnims[0]) == sizeof(m_AnimLookupTable.m_Index[0]));
     memcpy(m_MoveStyleInfo.m_iAnims, pIndices, sizeof(m_MoveStyleInfo.m_iAnims));

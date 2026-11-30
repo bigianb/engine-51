@@ -474,6 +474,12 @@ void prop_query::SetVarString(const char* pData, int MaxStrLen)
     strsavecpy((char*)m_pData, pData, MaxStrLen);
     m_MaxStringLength = MaxStrLen;
 }
+void prop_query::SetVarString(const std::string& pData, int MaxStrLen)
+{
+    assert(PROP_TYPE_STRING == GetQueryType());
+    strsavecpy((char*)m_pData, pData.c_str(), MaxStrLen);
+    m_MaxStringLength = MaxStrLen;
+}
 void prop_query::SetVarButton(const char* pData)
 {
     assert(PROP_TYPE_BUTTON == GetQueryType());
@@ -486,6 +492,13 @@ void prop_query::SetVarEnum(const char* pData)
     strsavecpy((char*)m_pData, pData, 256);
     m_MaxStringLength = 256;
 }
+void prop_query::SetVarEnum(const std::string& pData)
+{
+    assert(PROP_TYPE_ENUM == GetQueryType());
+    strsavecpy((char*)m_pData, pData.c_str(), 256);
+    m_MaxStringLength = 256;
+}
+
 void prop_query::SetVarExternal(const char* pData, int MaxStrLen)
 {
     assert(PROP_TYPE_EXTERNAL == GetQueryType());

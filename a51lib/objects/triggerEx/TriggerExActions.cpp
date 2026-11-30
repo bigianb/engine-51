@@ -6,6 +6,13 @@
 //#include "..\Support\Characters\Character.hpp"
 //#include "..\Support\Characters\TaskSystem\character_task.hpp"
 #include "../../objectManager/ObjectPtr.h"
+#include "actions/action_object_activation.h"
+#include "meta/trigger_meta_block.h"
+#include "meta/trigger_meta_breakpoint.h"
+#include "meta/trigger_meta_cinema_block.h"
+#include "meta/trigger_meta_delay.h"
+#include "meta/trigger_meta_goto.h"
+#include "meta/trigger_meta_label.h"
 
 static const Colour s_ActivateColor         (0,255,0);
 static const Colour s_DeactivateColor       (255,0,0);
@@ -163,7 +170,9 @@ action_ex_create_function*  actions_ex_base::m_CreateHead = nullptr;
 automatic_action_ex_registeration <action_set_property>          Register_action_set_property;
 automatic_action_ex_registeration <action_object_destroy>        Register_action_object_destroy;
 automatic_action_ex_registeration <action_object_damage>         Register_action_object_damage;
+*/
 automatic_action_ex_registeration <action_object_activation>     Register_action_object_activation;
+/*
 automatic_action_ex_registeration <action_portal_activate>       Register_action_portal_activation;
 automatic_action_ex_registeration <action_object_move>           Register_action_object_move;
 automatic_action_ex_registeration <action_object_move_relative>  Register_action_object_move_relative;
@@ -198,6 +207,7 @@ automatic_action_ex_registeration <action_ai_inventory>          Register_action
 automatic_action_ex_registeration <action_ai_nav_activation>     Register_action_ai_nav_activation;
 automatic_action_ex_registeration <action_ai_death>              Register_action_ai_death;
 
+*/
 //metas
 automatic_action_ex_registeration <trigger_meta_label>           Register_trigger_meta_label;
 automatic_action_ex_registeration <trigger_meta_delay>           Register_trigger_meta_delay;
@@ -206,21 +216,21 @@ automatic_action_ex_registeration <trigger_meta_breakpoint>      Register_trigge
 automatic_action_ex_registeration <trigger_meta_goto>            Register_trigger_meta_goto;
 automatic_action_ex_registeration <trigger_meta_cinema_block>    Register_trigger_meta_cinema_block;
 
-*/
-
 //=========================================================================
 // STATIC FUNCTIONS
 //=========================================================================
 
 //Using the automatic registeration, walk through the action list..
 
-actions_ex_base* actions_ex_base::CreateAction ( const action_ex_types& rType , const guid& rParentGuid )
+actions_ex_base* actions_ex_base::CreateAction ( const action_ex_types& rType , const guid& rParentGuid, ObjectManager* om )
 {
     if ( rType ==  actions_ex_base::INVALID_ACTION_TYPES )
         return nullptr;
         
-    if (actions_ex_base::m_CreateHead == nullptr)
+    if (actions_ex_base::m_CreateHead == nullptr){
+        assert(false);
         return nullptr;
+    }
     
     actions_ex_base* pNewAction = nullptr;
 
@@ -244,7 +254,7 @@ actions_ex_base* actions_ex_base::CreateAction ( const action_ex_types& rType , 
         return nullptr;
     }
 
-    pNewAction = pMatched->m_pCreateAction( rParentGuid );
+    pNewAction = pMatched->m_pCreateAction( rParentGuid, om );
     
     return pNewAction;
 }

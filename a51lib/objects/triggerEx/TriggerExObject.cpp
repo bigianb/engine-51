@@ -1,4 +1,6 @@
 #include "TriggerExObject.h"
+#include "actions/action_ai_base.h"
+#include "../../characters/Character.h"
 #include "../../GlobalVariablesManager.h"
 #include "../../GlobalDictionary.h"
 #include "../../math/Sphere.h"
@@ -161,9 +163,8 @@ trigger_ex_object::trigger_ex_object(ObjectManager* om, collision_mgr* cm)
     , m_DrawActivationIcon(0)
     , m_DrawError(false)
     , m_CurrentColor(s_TriggerColor_Sleep)
-    ,
-    m_ConditionAffecter(om, true, 0),
-    m_TriggerType(TRIGGER_TYPE_SIMPLE)
+    , m_ConditionAffecter(om, true, 0)
+    , m_TriggerType(TRIGGER_TYPE_SIMPLE)
     , m_UpdateRate(1.0f)
     , m_RecoveryRate(0.0f)
     , m_DelayRate(0.0f)
@@ -283,22 +284,15 @@ void trigger_ex_object::ReleaseBlocking()
     if (m_iCurrentActionIndex == -1) {
         return;
     }
-    /* IJB
-        if (m_CurrentActionStatus == ACTION_RUN_IF)
-        {
-            if (m_IfActions[m_iCurrentActionIndex] && m_IfActions[m_iCurrentActionIndex]->IsKindOf(action_ai_base::GetRTTI()))
-            {
-                ((action_ai_base *)m_IfActions[m_iCurrentActionIndex])->ReleaseBlocking();
-            }
+    if (m_CurrentActionStatus == ACTION_RUN_IF) {
+        if (m_IfActions[m_iCurrentActionIndex] && m_IfActions[m_iCurrentActionIndex]->IsKindOf(action_ai_base::GetRTTI())) {
+            ((action_ai_base*)m_IfActions[m_iCurrentActionIndex])->ReleaseBlocking();
         }
-        else if (m_CurrentActionStatus == ACTION_RUN_ELSE)
-        {
-            if (m_ElseActions[m_iCurrentActionIndex] && m_ElseActions[m_iCurrentActionIndex]->IsKindOf(action_ai_base::GetRTTI()))
-            {
-                ((action_ai_base *)m_ElseActions[m_iCurrentActionIndex])->ReleaseBlocking();
-            }
+    } else if (m_CurrentActionStatus == ACTION_RUN_ELSE) {
+        if (m_ElseActions[m_iCurrentActionIndex] && m_ElseActions[m_iCurrentActionIndex]->IsKindOf(action_ai_base::GetRTTI())) {
+            ((action_ai_base*)m_ElseActions[m_iCurrentActionIndex])->ReleaseBlocking();
         }
-            */
+    }
 }
 
 //=========================================================================
@@ -391,83 +385,83 @@ void trigger_ex_object::OnColNotify(Object& Object)
                 bCollide = true;
             }
         } break;
-        /* IJB
+
         case SPATIAL_ACTIVATE_ON_NPC:
         {
             if (Object.IsKindOf(character::GetRTTI()) == true) {
                 bCollide = true;
             }
         } break;
-         */
-/* IJB
-        case SPATIAL_ACTIVATE_ON_BULLET:
-        {
-            if (Object.IsKindOf(base_projectile::GetRTTI()) || Object.IsKindOf(net_proj::GetRTTI())) {
-                if (m_ActivationBulletType != SPATIAL_ACTIVATE_BULLET_TYPES_ALL) {
-                    switch (m_ActivationBulletType) {
-                    case SPATIAL_ACTIVATE_BULLET_TYPES_BULLET:
-                    {
-                        if (Object.GetTypeDesc().GetType() == Object::TYPE_BULLET_PROJECTILE) {
-                            bCollide = true;
-                        }
-                    } break;
 
-                    case SPATIAL_ACTIVATE_BULLET_TYPES_MES_ALT_FIRE:
+            /* IJB
+                    case SPATIAL_ACTIVATE_ON_BULLET:
                     {
-                        if (Object.GetTypeDesc().GetType() == Object::TYPE_MESONSEEKER_PROJECTILE) {
-                            bCollide = true;
-                        }
-                    } break;
+                        if (Object.IsKindOf(base_projectile::GetRTTI()) || Object.IsKindOf(net_proj::GetRTTI())) {
+                            if (m_ActivationBulletType != SPATIAL_ACTIVATE_BULLET_TYPES_ALL) {
+                                switch (m_ActivationBulletType) {
+                                case SPATIAL_ACTIVATE_BULLET_TYPES_BULLET:
+                                {
+                                    if (Object.GetTypeDesc().GetType() == Object::TYPE_BULLET_PROJECTILE) {
+                                        bCollide = true;
+                                    }
+                                } break;
 
-                    case SPATIAL_ACTIVATE_BULLET_TYPES_NPC_BULLET:
-                    {
-                        if (Object.IsKindOf(base_projectile::GetRTTI())) {
-                            base_projectile& projectile = base_projectile::GetSafeType(Object);
-                            Object*          parentObject = objectManager->GetObjectByGuid(projectile.GetOwnerID());
-                            if (parentObject && parentObject->IsKindOf(character::GetRTTI())) {
+                                case SPATIAL_ACTIVATE_BULLET_TYPES_MES_ALT_FIRE:
+                                {
+                                    if (Object.GetTypeDesc().GetType() == Object::TYPE_MESONSEEKER_PROJECTILE) {
+                                        bCollide = true;
+                                    }
+                                } break;
+
+                                case SPATIAL_ACTIVATE_BULLET_TYPES_NPC_BULLET:
+                                {
+                                    if (Object.IsKindOf(base_projectile::GetRTTI())) {
+                                        base_projectile& projectile = base_projectile::GetSafeType(Object);
+                                        Object*          parentObject = objectManager->GetObjectByGuid(projectile.GetOwnerID());
+                                        if (parentObject && parentObject->IsKindOf(character::GetRTTI())) {
+                                            bCollide = true;
+                                        }
+                                    } else if (Object.IsKindOf(net_proj::GetRTTI())) {
+                                        net_proj& projectile = net_proj::GetSafeType(Object);
+                                        Object*   parentObject = objectManager->GetObjectByGuid(projectile.GetOriginGuid());
+                                        if (parentObject && parentObject->IsKindOf(character::GetRTTI())) {
+                                            bCollide = true;
+                                        }
+                                    }
+                                } break;
+
+                                case SPATIAL_ACTIVATE_BULLET_TYPES_PLAYER_BULLET:
+                                {
+                                    if (Object.IsKindOf(base_projectile::GetRTTI())) {
+                                        base_projectile& projectile = base_projectile::GetSafeType(Object);
+                                        Object*          parentObject = objectManager->GetObjectByGuid(projectile.GetOwnerID());
+                                        if (parentObject && parentObject->IsKindOf(player::GetRTTI())) {
+                                            bCollide = true;
+                                        }
+                                    } else if (Object.IsKindOf(net_proj::GetRTTI())) {
+                                        net_proj& projectile = net_proj::GetSafeType(Object);
+                                        Object*   parentObject = objectManager->GetObjectByGuid(projectile.GetOriginGuid());
+                                        if (parentObject && parentObject->IsKindOf(player::GetRTTI())) {
+                                            bCollide = true;
+                                        }
+                                    }
+                                } break;
+
+                                default:
+                                {
+                                    bCollide = false;
+                                } break;
+                                }
+                            } else {
+                                // All bullet types collide with this trigger
                                 bCollide = true;
                             }
-                        } else if (Object.IsKindOf(net_proj::GetRTTI())) {
-                            net_proj& projectile = net_proj::GetSafeType(Object);
-                            Object*   parentObject = objectManager->GetObjectByGuid(projectile.GetOriginGuid());
-                            if (parentObject && parentObject->IsKindOf(character::GetRTTI())) {
-                                bCollide = true;
-                            }
                         }
                     } break;
-
-                    case SPATIAL_ACTIVATE_BULLET_TYPES_PLAYER_BULLET:
-                    {
-                        if (Object.IsKindOf(base_projectile::GetRTTI())) {
-                            base_projectile& projectile = base_projectile::GetSafeType(Object);
-                            Object*          parentObject = objectManager->GetObjectByGuid(projectile.GetOwnerID());
-                            if (parentObject && parentObject->IsKindOf(player::GetRTTI())) {
-                                bCollide = true;
-                            }
-                        } else if (Object.IsKindOf(net_proj::GetRTTI())) {
-                            net_proj& projectile = net_proj::GetSafeType(Object);
-                            Object*   parentObject = objectManager->GetObjectByGuid(projectile.GetOriginGuid());
-                            if (parentObject && parentObject->IsKindOf(player::GetRTTI())) {
-                                bCollide = true;
-                            }
-                        }
-                    } break;
-
-                    default:
-                    {
-                        bCollide = false;
-                    } break;
-                    }
-                } else {
-                    // All bullet types collide with this trigger
-                    bCollide = true;
-                }
-            }
-        } break;
-    */
+                */
         case SPATIAL_ACTIVATE_ON_NPC_OR_PLAYER:
         {
-            if (/* IJB Object.IsKindOf(character::GetRTTI()) == true || */
+            if (Object.IsKindOf(character::GetRTTI()) ||
                 Object.IsKindOf(player::GetRTTI())) {
                 bCollide = true;
             }
@@ -566,7 +560,6 @@ void trigger_ex_object::OnEnumProp(prop_enum& rPropList)
     rPropList.PropEnumInt("Trigger Object\\NumElseActions", "", PROP_TYPE_DONT_SHOW);
     m_ConditionAffecter.EnumPropConditionData(rPropList);
 
-    
     // enum actual conditions and actions
     m_ConditionAffecter.EnumPropConditions(rPropList);
     EnumPropActions(rPropList);
@@ -702,7 +695,6 @@ bool trigger_ex_object::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    
     if (m_ConditionAffecter.OnPropertyConditionData(rPropQuery)) {
         return true;
     }
@@ -1343,7 +1335,7 @@ void trigger_ex_object::ExecuteDelaying(float DeltaTime)
 //=============================================================================
 
 bool trigger_ex_object::AddAction(actions_ex_base::action_ex_types ActionType, int Number, bool bAsElse)
-{   
+{
     if (Number >= 0 && Number < MAX_ACTION_ARRAY_SIZE) {
         if (!bAsElse) {
             if (m_IfActions[Number]) {
@@ -1351,7 +1343,7 @@ bool trigger_ex_object::AddAction(actions_ex_base::action_ex_types ActionType, i
                 m_IfActions[Number] = nullptr;
             }
 
-            m_IfActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid());
+            m_IfActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager);
             assert(m_IfActions[Number]);
             m_IfActions[Number]->SetElse(false);
         } else {
@@ -1360,7 +1352,7 @@ bool trigger_ex_object::AddAction(actions_ex_base::action_ex_types ActionType, i
                 m_ElseActions[Number] = nullptr;
             }
 
-            m_ElseActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid());
+            m_ElseActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager);
             assert(m_ElseActions[Number]);
             m_ElseActions[Number]->SetElse(true);
         }
@@ -1403,33 +1395,29 @@ void trigger_ex_object::EnumPropActions(prop_enum& rPropList)
 
 void trigger_ex_object::EnumPropElseActions(prop_enum& rPropList)
 {
-    /* IJB
+
     if (GetElseActionCount() > 0) {
         // we have at least 1 else action
-        sml_string HeaderName;
+        const char* HeaderName;
         if (m_ConditionAffecter.GetElseConditionCount() > 0) {
-            HeaderName.Set("Then Do");
+            HeaderName = "Then Do";
         } else {
-            HeaderName.Set("Else Do");
+            HeaderName = "Else Do";
         }
-        rPropList.PropEnumHeader(HeaderName.Get(), "All the else Actions for this Trigger.", PROP_TYPE_HEADER);
+        rPropList.PropEnumHeader(HeaderName, "All the else Actions for this Trigger.", PROP_TYPE_HEADER);
 
         for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
             if (m_ElseActions[i]) {
-                assert(m_ElseActions[i]->GetElse() == true);
-
-                rPropList.PropEnumString(xfs("%s\\Else Action[%d]", HeaderName.Get(), i),
+                assert(m_ElseActions[i]->GetElse());
+                rPropList.PropEnumString(xfs("%s\\Else Action[%d]", HeaderName, i),
                                          m_ElseActions[i]->GetTypeInfo(), PROP_TYPE_HEADER);
 
-                int iHeader = rPropList.PushPath(xfs("%s\\Else Action[%d]\\", HeaderName.Get(), i));
-
+                int iHeader = rPropList.PushPath(xfs("%s\\Else Action[%d]\\", HeaderName, i));
                 m_ElseActions[i]->OnEnumProp(rPropList);
-
                 rPropList.PopPath(iHeader);
             }
         }
     }
-        */
 }
 
 //=============================================================================
@@ -1590,39 +1578,39 @@ bool trigger_ex_object::HasDialogLine()
 bool trigger_ex_object::SetTriggerActionIndexToLabel(const char* pName)
 {
     assert(m_iCurrentActionIndex != -1);
-/* IJB
-    if (m_CurrentActionStatus == ACTION_RUN_IF) {
-        for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
-            if (!m_IfActions[i]) {
-                break;
-            }
+    /* IJB
+        if (m_CurrentActionStatus == ACTION_RUN_IF) {
+            for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
+                if (!m_IfActions[i]) {
+                    break;
+                }
 
-            if (m_IfActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
-                trigger_meta_label* pLabel = (trigger_meta_label*)m_IfActions[i];
-                if (x_strcmp(pLabel->GetLabel(), pName) == 0) {
-                    m_iCurrentActionIndex = i;
-                    return true;
+                if (m_IfActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
+                    trigger_meta_label* pLabel = (trigger_meta_label*)m_IfActions[i];
+                    if (x_strcmp(pLabel->GetLabel(), pName) == 0) {
+                        m_iCurrentActionIndex = i;
+                        return true;
+                    }
                 }
             }
-        }
-    } else if (m_CurrentActionStatus == ACTION_RUN_ELSE) {
-        for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
-            if (!m_ElseActions[i]) {
-                break;
-            }
+        } else if (m_CurrentActionStatus == ACTION_RUN_ELSE) {
+            for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
+                if (!m_ElseActions[i]) {
+                    break;
+                }
 
-            if (m_ElseActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
-                trigger_meta_label* pLabel = (trigger_meta_label*)m_ElseActions[i];
-                if (x_strcmp(pLabel->GetLabel(), pName) == 0) {
-                    m_iCurrentActionIndex = i;
-                    return true;
+                if (m_ElseActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
+                    trigger_meta_label* pLabel = (trigger_meta_label*)m_ElseActions[i];
+                    if (x_strcmp(pLabel->GetLabel(), pName) == 0) {
+                        m_iCurrentActionIndex = i;
+                        return true;
+                    }
                 }
             }
+        } else {
+            assert(false);
         }
-    } else {
-        assert(false);
-    }
-*/
+    */
     return false;
 }
 
@@ -1632,47 +1620,47 @@ void trigger_ex_object::GetValidLabels(bool bElseAction, char* pLabels)
 {
     int MaxStrLen = 255;
     int CurrentIndex = 0;
-/* IJB
-    if (!bElseAction) {
-        // if labels
-        for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
-            if (!m_IfActions[i]) {
-                break;
-            }
+    /* IJB
+        if (!bElseAction) {
+            // if labels
+            for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
+                if (!m_IfActions[i]) {
+                    break;
+                }
 
-            if (m_IfActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
-                trigger_meta_label* pLabel = (trigger_meta_label*)m_IfActions[i];
-                if (strlen(pLabel->GetLabel()) > 0) {
-                    if (CurrentIndex < MaxStrLen) {
-                        strcpy((char*)&pLabels[CurrentIndex], pLabel->GetLabel());
-                        CurrentIndex += strlen(pLabel->GetLabel());
-                        pLabels[CurrentIndex] = 0;
-                        CurrentIndex++;
+                if (m_IfActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
+                    trigger_meta_label* pLabel = (trigger_meta_label*)m_IfActions[i];
+                    if (strlen(pLabel->GetLabel()) > 0) {
+                        if (CurrentIndex < MaxStrLen) {
+                            strcpy((char*)&pLabels[CurrentIndex], pLabel->GetLabel());
+                            CurrentIndex += strlen(pLabel->GetLabel());
+                            pLabels[CurrentIndex] = 0;
+                            CurrentIndex++;
+                        }
+                    }
+                }
+            }
+        } else {
+            // else labels
+            for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
+                if (!m_ElseActions[i]) {
+                    break;
+                }
+
+                if (m_ElseActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
+                    trigger_meta_label* pLabel = (trigger_meta_label*)m_ElseActions[i];
+                    if (strlen(pLabel->GetLabel()) > 0) {
+                        if (CurrentIndex < MaxStrLen) {
+                            strcpy((char*)&pLabels[CurrentIndex], pLabel->GetLabel());
+                            CurrentIndex += strlen(pLabel->GetLabel());
+                            pLabels[CurrentIndex] = 0;
+                            CurrentIndex++;
+                        }
                     }
                 }
             }
         }
-    } else {
-        // else labels
-        for (int i = 0; i < MAX_ACTION_ARRAY_SIZE; i++) {
-            if (!m_ElseActions[i]) {
-                break;
-            }
-
-            if (m_ElseActions[i]->IsKindOf(trigger_meta_label::GetRTTI())) {
-                trigger_meta_label* pLabel = (trigger_meta_label*)m_ElseActions[i];
-                if (strlen(pLabel->GetLabel()) > 0) {
-                    if (CurrentIndex < MaxStrLen) {
-                        strcpy((char*)&pLabels[CurrentIndex], pLabel->GetLabel());
-                        CurrentIndex += strlen(pLabel->GetLabel());
-                        pLabels[CurrentIndex] = 0;
-                        CurrentIndex++;
-                    }
-                }
-            }
-        }
-    }
-*/
+    */
     pLabels[CurrentIndex] = 0;
     pLabels[CurrentIndex + 1] = 0;
 }
@@ -2070,7 +2058,6 @@ void trigger_ex_object::OnAdvanceLogic(float DeltaTime)
     //   not sure what action status it should fall under.
     //   Nick - I'm leaving it up to you to relocate it.
 
-
     if (m_bRequiresLineOfSight && !m_bLOSVerified) {
         bool bViewable = false;
 
@@ -2180,22 +2167,22 @@ bool trigger_ex_object::ExecuteIndividualAction(actions_ex_base* pAction, int Ac
 
         return false;
     }
-/* IJB
-    if (pAction->IsKindOf(trigger_meta_base::GetRTTI())) {
-        if (pAction->IsKindOf(trigger_meta_breakpoint::GetRTTI())) {
-            // this is a breakpoint, don't stop on the PS2
-            return true;
-        }
+    /* IJB
+        if (pAction->IsKindOf(trigger_meta_base::GetRTTI())) {
+            if (pAction->IsKindOf(trigger_meta_breakpoint::GetRTTI())) {
+                // this is a breakpoint, don't stop on the PS2
+                return true;
+            }
 
-        if (pAction->IsKindOf(trigger_meta_label::GetRTTI())) {
-            // this is a label, this should not stop the advance
-            return true;
-        }
+            if (pAction->IsKindOf(trigger_meta_label::GetRTTI())) {
+                // this is a label, this should not stop the advance
+                return true;
+            }
 
-        // stop execution every time we encounter a meta not handled above
-        return false;
-    }
-*/
+            // stop execution every time we encounter a meta not handled above
+            return false;
+        }
+    */
     return true;
 }
 

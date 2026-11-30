@@ -60,3 +60,18 @@ God* SMP_UTIL_Get_God();
 
 class player;
 player* SMP_UTIL_GetActivePlayer();
+
+inline bool SMP_UTIL_IsGuidOfType(ObjectManager* om, Object** ppObject, const guid& rGuid, const rtti& rRunTimeInfo)
+{
+    if (ppObject == nullptr || rGuid == NULL_GUID) {
+        return false;
+    }
+
+    *ppObject = om->GetObjectByGuid(rGuid);
+
+    if (*ppObject == nullptr || (*ppObject)->IsKindOf(rRunTimeInfo) == false) {
+        return false;
+    }
+
+    return true;
+}

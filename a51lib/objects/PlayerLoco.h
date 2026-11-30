@@ -119,7 +119,7 @@ private:
     // Private data
 protected:
     // Animation vars
-    int16_t               m_MPAnimIndex[MP_WEAPON_COUNT * MP_ANIM_COUNT]; // Anim indices for each weapon anims
+    int16_t               m_MPAnimIndex[(int)MP_WEAPON_COUNT * (int)MP_ANIM_COUNT]; // Anim indices for each weapon anims
     player_loco_play_anim m_PlayAnim;                                     // Play anim state
     player_loco_idle      m_Idle;                                         // Idle anim state
     player_loco_move      m_Move;                                         // Move anim state

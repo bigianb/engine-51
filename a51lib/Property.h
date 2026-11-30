@@ -153,7 +153,9 @@ public:
     void SetVarColor(Colour Data);
     void SetVarFileName(const char* Data, int MaxStrLen);
     void SetVarString(const char* Data, int MaxStrLen);
+    void SetVarString(const std::string&, int);
     void SetVarEnum(const char* Data);
+    void SetVarEnum(const std::string& Data);
     void SetVarExternal(const char* Data, int MaxStrLen);
     void SetVarExternal(const std::string& pData);
     void SetVarButton(const char* Data);

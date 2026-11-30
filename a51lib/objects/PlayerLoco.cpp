@@ -811,11 +811,11 @@ bool player_loco::SetWeapon(inven_item InvenWeapon)
 
     // Lookup loco and weapon anim indices
     int16_t* LocoAnims = &m_AnimLookupTable.m_Index[0];
-    int16_t* WeaponAnims = &m_MPAnimIndex[Weapon * MP_ANIM_COUNT];
+    int16_t* WeaponAnims = &m_MPAnimIndex[Weapon * (int)MP_ANIM_COUNT];
 
     // If anims are not present, default to rifle anims (which should always be present)
     if (WeaponAnims[MP_ANIM_WALK_IDLE] == -1) {
-        WeaponAnims = &m_MPAnimIndex[MP_WEAPON_RFL * MP_ANIM_COUNT];
+        WeaponAnims = &m_MPAnimIndex[(int)MP_WEAPON_RFL * (int)MP_ANIM_COUNT];
     }
 
     // Skip if no anims present

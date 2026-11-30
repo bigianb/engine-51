@@ -238,12 +238,7 @@ static npc_table_entry s_NPCTable[] =
 
 #define NUM_NPC_TABLE_ENTRIES ((int)(sizeof(s_NPCTable) / sizeof(npc_table_entry)))
 
-#if defined(ksaffel)
-bool g_LogNPCs = true;
-#define NPC_LOGGING g_LogNPCs
-#else
 #define NPC_LOGGING 0
-#endif
 
 //=========================================================================
 // EXTERNALS
