@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <string>
 
 typedef uint64_t guid;
 
@@ -8,6 +9,8 @@ typedef uint64_t guid;
 guid guid_New();
 void guid_Init();
 void guid_Kill();
+
+std::string guid_ToString(guid GUID);
 
 class GuidLookup
 {

@@ -29,7 +29,7 @@ bool trigger_meta_cinema_block::Execute ( float DeltaTime )
 
 void trigger_meta_cinema_block::OnEnumProp( prop_enum& I )
 {
-    char *pEnumString = "\0";
+    const char *pEnumString = "\0";
 
     I.PropEnumGuid( "Cinema GUID", "GUID of the cinema to block on", PROP_TYPE_MUST_ENUM );
     I.PropEnumEnum( "Blocking Marker", pEnumString, "Name of blocking marker", PROP_TYPE_MUST_ENUM );

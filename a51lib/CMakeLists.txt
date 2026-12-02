@@ -87,6 +87,8 @@ set(OBJECTS_SOURCES
         objects/triggerEx/actions/action_ai_base.h
         objects/triggerEx/actions/action_object_activation.cpp
         objects/triggerEx/actions/action_object_activation.h
+        objects/triggerEx/actions/action_set_property.cpp
+        objects/triggerEx/actions/action_set_property.h
         objects/triggerEx/affecters/ConditionalAffecter.cpp
         objects/triggerEx/affecters/ConditionalAffecter.h
         objects/triggerEx/affecters/ObjectAffecter.cpp
@@ -123,6 +125,8 @@ set(OBJECTS_SOURCES
         objects/CorpsePain.cpp
         objects/CorpsePain.h
         objects/Event.h
+        objects/Group.cpp
+        objects/Group.h
         objects/HudObject.cpp
         objects/HudObject.h
         objects/NewWeapon.cpp

@@ -170,6 +170,11 @@ void ObjectManager::Kill()
     //Clear();
 }
 
+guid ObjectManager::CreateObject(const std::string& objectTypeName)
+{
+    return CreateObject(objectTypeName.c_str());
+}
+
 guid ObjectManager::CreateObject(const char* objectTypeName)
 {
     if (objectTypeName != nullptr) {

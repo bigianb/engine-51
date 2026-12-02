@@ -171,6 +171,7 @@ protected:
 public:
     void ReserveGuid(guid Guid);
     guid CreateObject(const char* objectTypeName);
+    guid CreateObject(const std::string& objectTypeName);
     void CreateObject(const char* objectTypeName, guid Guid);
     guid CreateObject(const object_desc& desc);
     void CreateObject(const object_desc& desc, guid Guid);

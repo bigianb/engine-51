@@ -547,3 +547,12 @@ guid guid_New()
 
     return s_Sequence++;
 }
+
+std::string guid_ToString( guid GUID )
+{
+    char buffer[32];
+    snprintf(buffer, sizeof(buffer), "%08X:%08X",
+             (uint32_t)((GUID >> 32) & 0xFFFFFFFF),
+             (uint32_t)((GUID >> 0) & 0xFFFFFFFF));
+	return std::string(buffer);
+}
