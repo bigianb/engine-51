@@ -85,6 +85,8 @@ set(OBJECTS_SOURCES
         objects/sound/EventSoundEmitter.h
         objects/triggerEx/actions/action_ai_base.cpp
         objects/triggerEx/actions/action_ai_base.h
+        objects/triggerEx/actions/action_door_logic.cpp
+        objects/triggerEx/actions/action_door_logic.h
         objects/triggerEx/actions/action_object_activation.cpp
         objects/triggerEx/actions/action_object_activation.h
         objects/triggerEx/actions/action_set_property.cpp
@@ -120,10 +122,14 @@ set(OBJECTS_SOURCES
         objects/Actor.cpp
         objects/Actor.h
         objects/AnimSurface.h
+        objects/Circuit.cpp
+        objects/Circuit.h
         objects/Corpse.cpp
         objects/Corpse.h
         objects/CorpsePain.cpp
         objects/CorpsePain.h
+        objects/Door.cpp
+        objects/Door.h
         objects/Event.h
         objects/Group.cpp
         objects/Group.h
