@@ -1,4 +1,5 @@
 #include "Door.h"
+#include "Portal.h"
 #include "../xfiles/x_plus.h"
 
 #define DOOR_DATA_VERSION 100
@@ -10,7 +11,7 @@
 
 static struct door_desc : public object_desc
 {
-    door_desc(void)
+    door_desc()
         : object_desc(
               Object::TYPE_DOOR,
               "Door",
@@ -36,9 +37,8 @@ static struct door_desc : public object_desc
     {
     }
 
-    //-------------------------------------------------------------------------
+    virtual Object* Create(ObjectManager* om, collision_mgr*, ResourceManager* rm) { return new door(om, rm); }
 
-    virtual Object* Create() { return new door; }
 
     //-------------------------------------------------------------------------
 
@@ -68,7 +68,8 @@ const object_desc& door::GetObjectType()
     return s_Door_Desc;
 }
 
-door::door()
+door::door(ObjectManager* om, ResourceManager* rm) : anim_surface(om, rm)
+    , m_hAudioPackage(rm)
 {
     m_CurrentState = CLOSED;
     m_InitialState = CLOSED;
@@ -113,10 +114,11 @@ void door::OnInit()
 
 void door::SetAnimIndex()
 {
+    /* IJB
     if (!m_hAnimGroup.IsLoaded()) {
         return;
     }
-
+*/
     for (int i = 0; i < m_AnimPlayer.GetAnimGroup()->GetNAnims(); i++) {
         const char* pAnimName = m_AnimPlayer.GetAnimGroup()->GetAnimInfo(i).GetName();
 
@@ -515,7 +517,7 @@ bool door::OnProperty(prop_query& rPropQuery)
         if (rPropQuery.IsVar("RenderInst\\Anim")) {
             if (rPropQuery.IsRead() == false) {
                 // Set the intial state.
-                if (m_hAnimGroup.IsLoaded()) {
+                // IJB assume loaded if (m_hAnimGroup.IsLoaded()) {
                     // We don't always get an animation for the state to we can use the last state index since it leads up
                     // to the current animation.
                     int State = m_InitialState;
@@ -539,7 +541,7 @@ bool door::OnProperty(prop_query& rPropQuery)
                     m_RenderBBox = m_hAnimGroup.getPointer()->GetBBox();
 
                     SetAnimIndex();
-                }
+                // IJB }
             }
         }
 
@@ -586,7 +588,7 @@ bool door::OnProperty(prop_query& rPropQuery)
             }
 
             // Set the intial state.
-            if (m_hAnimGroup.IsLoaded()) {
+            // IJB - assume loaded if (m_hAnimGroup.IsLoaded()) {
                 // We don't always get an animation for the state to we can use the last state index since it leads up
                 // to the current animation.
                 int State = m_InitialState;
@@ -601,7 +603,7 @@ bool door::OnProperty(prop_query& rPropQuery)
                     // the previous( transition ) state.
                     m_AnimPlayer.SetFrame((State == m_InitialState) ? 1 : m_AnimPlayer.GetNFrames() - 1);
                 }
-            }
+            // IJB }
         }
 
         return true;

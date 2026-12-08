@@ -25,9 +25,7 @@ public:
         MAX_STATE = STAY_CLOSED
     };
 
-    //=========================================================================
-
-    door();
+    door(ObjectManager* om, ResourceManager* rm);
 
     void OnEnumProp(prop_enum& rList) override;
     bool OnProperty(prop_query& rPropQuery) override;

@@ -10,7 +10,7 @@ class anim_surface : public play_surface
 public:
     CREATE_RTTI(anim_surface, play_surface, Object)
 
-    anim_surface();
+    anim_surface(ObjectManager* om, ResourceManager* rm);
     ~anim_surface();
 
     void OnEnumProp(prop_enum& List) override;

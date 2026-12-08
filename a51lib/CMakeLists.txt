@@ -155,6 +155,8 @@ set(OBJECTS_SOURCES
         objects/PlayerState.cpp
         objects/PlaySurface.cpp
         objects/PlaySurface.h
+        objects/Portal.cpp
+        objects/Portal.h
         objects/Projector.cpp
         objects/Projector.h
         objects/ThirdPersonCamera.cpp
