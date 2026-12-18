@@ -9,16 +9,19 @@
 
 void ResourceHandleBase::setName(std::string resourceName)
 {
+    assert(resourceManager);
     resourceManager->addRHandle(*this, resourceName);
 }
 
 bool ResourceHandleBase::isLoaded() const
 {
+    assert(resourceManager);
     return resourceManager->isRHandleLoaded( *this );
 }
 
 std::string ResourceHandleBase::getName() const
 {
+    assert(resourceManager);
     return resourceManager->getRHandleName(*this);
 }
 

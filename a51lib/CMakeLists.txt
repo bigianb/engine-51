@@ -138,6 +138,8 @@ set(OBJECTS_SOURCES
         objects/Group.h
         objects/HudObject.cpp
         objects/HudObject.h
+        objects/NetProjectile.cpp
+        objects/NetProjectile.h
         objects/NewWeapon.cpp
         objects/NewWeapon.h
         objects/Object.cpp

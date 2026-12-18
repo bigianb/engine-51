@@ -6081,7 +6081,7 @@ void character::DropWeapon()
             if (m_Inventory2.HasItem(Item)) {
                 Random  r(x_rand());
                 Vector3 Velocity = r.v3(-100.0f, 100.0f, 40.0f, 100.0f, -100.0f, 100.0f);
-                pickup::CreatePickup(GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition() + Vector3(0.0f, 100.0f, 0.0f), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+                pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition() + Vector3(0.0f, 100.0f, 0.0f), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
 
                 // Clear the count
                 m_Inventory2.SetAmount(Item, 0.0f);
@@ -6098,19 +6098,19 @@ void character::DropAmmoForWeapon(inven_item weaponItem)
     if (pWeapon) {
         switch (weaponItem) {
         case INVEN_WEAPON_DESERT_EAGLE:
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_AMMO_DESERT_EAGLE, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_AMMO_DESERT_EAGLE, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
             break;
         case INVEN_WEAPON_SMP:
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_AMMO_SMP, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_AMMO_SMP, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
             break;
         case INVEN_WEAPON_SHOTGUN:
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_AMMO_SHOTGUN, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_AMMO_SHOTGUN, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
             break;
         case INVEN_WEAPON_SNIPER_RIFLE:
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_AMMO_SNIPER_RIFLE, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_AMMO_SNIPER_RIFLE, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
             break;
         case INVEN_WEAPON_MESON_CANNON:
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_AMMO_MESON, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_AMMO_MESON, (float)pWeapon->GetAmmoPerClip(new_weapon::AMMO_PRIMARY), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
             break;
         default:
             break;
@@ -6194,7 +6194,7 @@ void character::DropInventory(void)
             x_irand(1, 100) <= weaponDropPercent) {
             Random  r(x_rand());
             Vector3 Velocity = r.v3(-50.0f, 50.0f, 20.0f, 50.0f, -50.0f, 50.0f);
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
 
             // Clear the count
             m_Inventory2.SetAmount(Item, 0.0f);
@@ -6205,7 +6205,7 @@ void character::DropInventory(void)
     if (x_irand(1, 100) <= grenadeDropPercent) {
         Random  r(x_rand());
         Vector3 Velocity = r.v3(-50.0f, 50.0f, 20.0f, 50.0f, -50.0f, 50.0f);
-        pickup::CreatePickup(GetGuid(), net_GetSlot(), INVEN_GRENADE_FRAG, 1, 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+        pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), INVEN_GRENADE_FRAG, 1, 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
     }
 
     // Let's iterate over the inventory and drop items
@@ -6215,7 +6215,7 @@ void character::DropInventory(void)
             x_irand(1, 100) <= inventoryDropPercent) {
             Random  r(x_rand());
             Vector3 Velocity = r.v3(-50.0f, 50.0f, 20.0f, 50.0f, -50.0f, 50.0f);
-            pickup::CreatePickup(GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
+            pickup::CreatePickup(objectManager, GetGuid(), net_GetSlot(), Item, m_Inventory2.GetAmount(Item), 30.0f, GetPosition(), Radian3(0.0f, r.frand(R_0, R_360), 0.0f), Velocity, GetZone1(), GetZone2());
 
             // Clear the count
             m_Inventory2.SetAmount(Item, 0.0f);

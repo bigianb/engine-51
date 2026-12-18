@@ -1,168 +1,134 @@
 #pragma once
 
+#include "Object.h"
+#include "../painManager/PainMgr.h"
+#include "../collisionMgr/CollisionMgr.h"
+#include "../zoneManager/ZoneManager.h"
 
-#include "Obj_Mgr\Obj_Mgr.hpp"
-#include "NetworkMgr\NetObj.hpp"
-#include "Objects\Render\RigidInst.hpp"
-#include "CollisionMgr\CollisionMgr.hpp"
-#include "ZoneMgr/ZoneMgr.hpp"
-
-//==============================================================================
-//  TYPES
-//==============================================================================
-
-class net_proj : public netobj
+class net_proj : public Object
 {
 public:
+    CREATE_RTTI(net_proj, Object, Object)
 
-    CREATE_RTTI( net_proj, object, object )
+    net_proj(ObjectManager* om);
+    ~net_proj();
 
-                                net_proj                (  );
-                               ~net_proj                (  );
+    void SetOrigin(guid OriginGuid,
+                   int  OriginNetSlot);
 
-                void            SetOrigin               ( guid OriginGuid,
-                                                          s32  OriginNetSlot );
+    virtual void SetStart(const Vector3& Position,
+                          const Radian3& Orientation,
+                          const Vector3& Velocity,
+                          int            Zone1,
+                          int            Zone2,
+                          float          Gravity = 0.0f);
 
-virtual         void            SetStart                ( const vector3& Position,
-                                                          const radian3& Orientation,
-                                                          const vector3& Velocity,
-                                                                s32      Zone1,
-                                                                s32      Zone2,
-                                                                f32      Gravity = 0.0f );
+    void SetOrientation(const Radian3& Orientation);
+    void SetPosition(const Vector3& Position,
+                     int            Zone1,
+                     int            Zone2);
 
-                void            SetOrientation          ( const radian3& Orientation );
-                void            SetPosition             ( const vector3& Position,
-                                                                s32      Zone1,
-                                                                s32      Zone2 );
+    void Setup(guid           OriginGuid,
+               int            OriginNetSlot,
+               const Vector3& Position,
+               const Radian3& Orientation,
+               const Vector3& Velocity,
+               int            Zone1,
+               int            Zone2,
+               pain_handle    PainHandle);
 
-                void            Setup                   (       guid     OriginGuid,
-                                                                s32      OriginNetSlot,
-                                                          const vector3& Position,
-                                                          const radian3& Orientation,
-                                                          const vector3& Velocity,
-                                                                s32      Zone1,
-                                                                s32      Zone2,
-                                                          pain_handle    PainHandle );
+    void SetSticky(bool IsSticky = true);
 
-                void            SetSticky               ( xbool IsSticky = TRUE );
+    const Vector3& GetStartVelocity();
+    void           ComputePosAndVelAtTimeT(float T);
 
-        const   vector3&        GetStartVelocity        ( void );
-                void            ComputePosAndVelAtTimeT ( f32 T );
+    void        SetPainHandle(pain_handle PainHandle);
+    pain_handle GetPainHandle() { return m_PainHandle; }
 
-                void            SetPainHandle           ( pain_handle    PainHandle );
-                pain_handle     GetPainHandle           ( void ) { return m_PainHandle; }
+    virtual BBox GetLocalBBox() const override;
+    virtual int  GetMaterial()  const override;
 
-virtual         bbox            GetLocalBBox            ( void ) const;
-virtual         s32             GetMaterial             ( void ) const;
+    uint32_t     GetRenderMode();
+    virtual void OnColCheck() override;
+    virtual void OnMove(const Vector3& NewPos) override;
+    void         UpdateZoneTrack();
 
-                u32             GetRenderMode           ( void );
-virtual         void            OnColCheck              ( void );
-virtual         void            OnMove                  ( const vector3& NewPos );
-                void            UpdateZoneTrack         ( void );
+    virtual void OnRender() override;
+    virtual void OnRenderTransparent() override;
+    virtual void OnAdvanceLogic(float DeltaTime) override;
 
-virtual         void            OnRender                ( void );
-virtual         void            OnRenderTransparent     ( void );
-virtual         void            OnAdvanceLogic          ( f32 DeltaTime );
+    virtual bool GetDoCollisions() { return true; }
+    virtual void OnImpact(collision_mgr::collision& Coll, Object* pTarget);
+    virtual void OnAttachToObject(collision_mgr::collision& Coll, Object* pTarget);
+    virtual void OnExplode();
 
-virtual         xbool           GetDoCollisions         ( void )        { return TRUE; }
-virtual         void            OnImpact                ( collision_mgr::collision& Coll, object* pTarget );
-virtual         void            OnAttachToObject        ( collision_mgr::collision& Coll, object* pTarget );
-virtual         void            OnExplode               ( void );
+    virtual bool CheckHitValidObject(Object* pObject);
+    virtual bool CheckHitThreatObject(Object* pObject);
 
-virtual         xbool           CheckHitValidObject     ( object *pObject );
-virtual         xbool           CheckHitThreatObject    ( object *pObject );
-
-                guid            GetOriginGuid           ( void ) { return m_OriginGuid; }
-
-//------------------------------------------------------------------------------
-#ifndef X_EDITOR
-//------------------------------------------------------------------------------
-
-virtual         void            net_Logic               ( f32 DeltaTime );
-
-virtual         void            net_Deactivate          ( void );
-                
-virtual         void            net_AcceptUpdate        ( const bitstream& BitStream );
-virtual         void            net_ProvideUpdate       (       bitstream& BitStream, 
-                                                                u32&       DirtyBits );
-
-virtual         void            net_AcceptActivate      ( const bitstream& BitStream );
-virtual         void            net_ProvideActivate     (       bitstream& BitStream );
-
-virtual         void            net_AcceptStart         ( const bitstream& BitStream );
-virtual         void            net_ProvideStart        (       bitstream& BitStream );
-
-                vector3         net_GetBlendOffset      ( void );
-
-//------------------------------------------------------------------------------
-#endif // X_EDITOR
-//------------------------------------------------------------------------------
+    guid GetOriginGuid() { return m_OriginGuid; }
 
 protected:
-                matrix4             m_RenderL2W;
+    Matrix4 m_RenderL2W;
 
-                guid                m_OriginGuid;
-                s32                 m_OriginNetSlot;
-                zone_mgr::tracker   m_ZoneTracker;
+    guid              m_OriginGuid;
+    int               m_OriginNetSlot;
+    zone_mgr::tracker m_ZoneTracker;
 
-                vector3             m_StartPos;
-                vector3             m_StartVel;                
-                f32                 m_Gravity;                  // If 0, trajectory is linear.
-                f32                 m_Age;                      // Overall age.
-                f32                 m_TimeT;                    // Time t for movement from 'start'.
+    Vector3 m_StartPos;
+    Vector3 m_StartVel;
+    float   m_Gravity; // If 0, trajectory is linear.
+    float   m_Age;     // Overall age.
+    float   m_TimeT;   // Time t for movement from 'start'.
 
-                radian3             m_Orientation;
+    Radian3 m_Orientation;
 
-    static      vector3             m_OldPos;   
-    static      vector3             m_NewPos;
-    static      vector3             m_Velocity;
-    static      f32                 m_DeltaTime;
+    static Vector3 m_OldPos;
+    static Vector3 m_NewPos;
+    static Vector3 m_Velocity;
+    static float   m_DeltaTime;
 
-                xbool               m_AtRest;
+    bool m_AtRest;
 
-                xbool               m_Exploded;                 // The projectile has exploded and is waiting to time out
-                f32                 m_ExplodedTimer;            // Cooldown timer after explode
+    bool  m_Exploded;      // The projectile has exploded and is waiting to time out
+    float m_ExplodedTimer; // Cooldown timer after explode
 
-                xbool               m_Impact;
-                s32                 m_ImpactCount;              // Number of impacts
-                vector3             m_ImpactPoint;              // Used for decal generation
-                vector3             m_ImpactNormal;             // Used for decal generation
+    bool    m_Impact;
+    int     m_ImpactCount;  // Number of impacts
+    Vector3 m_ImpactPoint;  // Used for decal generation
+    Vector3 m_ImpactNormal; // Used for decal generation
 
-                vector3             m_BlendVector;
-                f32                 m_BlendTimer;
-                f32                 m_BlendTotalTime;
+    Vector3 m_BlendVector;
+    float   m_BlendTimer;
+    float   m_BlendTotalTime;
 
-                xbool               m_Finished;                 // Object is done, wait for FX.
-                xbool               m_RenderGeom;
-                xbool               m_RenderEffect;
-                xbool               m_PlayAudio;
+    bool m_Finished; // Object is done, wait for FX.
+    bool m_RenderGeom;
+    bool m_RenderEffect;
+    bool m_PlayAudio;
 
-                pain_handle         m_PainHandle;
+    pain_handle m_PainHandle;
 
-                // Members for attaching projectiles to objects
-                xbool               m_bIsSticky;
-                xbool               m_bIsAttached;
-                s32                 m_AttachedBoneIndex;
-                vector3             m_AttachedLocalPos;
-                guid                m_AttachedObjectGuid;
+    // Members for attaching projectiles to objects
+    bool    m_bIsSticky;
+    bool    m_bIsAttached;
+    int     m_AttachedBoneIndex;
+    Vector3 m_AttachedLocalPos;
+    guid    m_AttachedObjectGuid;
 
-                xbool               m_bIsLargeProjectile;
+    bool m_bIsLargeProjectile;
 
-                f32                 m_BounceFactorRise;
-                f32                 m_BounceFactorRun;
+    float m_BounceFactorRise;
+    float m_BounceFactorRun;
 
-                xbool               m_bThroughGlass;            // does this projectile destroy glass and continue on?
-
+    bool m_bThroughGlass; // does this projectile destroy glass and continue on?
 
     enum
     {
-        DIRTY_POSITION = 0x00000001,    // Only used when at rest.
-        DIRTY_START    = 0x00000002,    // Only used when NOT at rest.
-        DIRTY_TIME_T   = 0x00000004,    // Only used when NOT at rest.
-        DIRTY_ATTACH   = 0x00000008,    // Only used when NOT at rest.
-        DIRTY_EXPLODED = 0x00000010,    // The projectile has exploded
-        DIRTY_ALL      = 0x0000001F,
-    }; 
-
+        DIRTY_POSITION = 0x00000001, // Only used when at rest.
+        DIRTY_START = 0x00000002,    // Only used when NOT at rest.
+        DIRTY_TIME_T = 0x00000004,   // Only used when NOT at rest.
+        DIRTY_ATTACH = 0x00000008,   // Only used when NOT at rest.
+        DIRTY_EXPLODED = 0x00000010, // The projectile has exploded
+        DIRTY_ALL = 0x0000001F,
+    };
 };
-

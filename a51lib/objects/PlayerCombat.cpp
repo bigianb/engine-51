@@ -45,6 +45,7 @@
 
 #include "../xfiles/xfs.h"
 #include "../xfiles/x_plus.h"
+#include "../math/MathMisc.h"
 #include <algorithm>
 
 static float        LargeReticleSpeed = 10.0f;

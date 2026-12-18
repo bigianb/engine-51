@@ -3,6 +3,7 @@
 #include "RigidBody.h"
 #include "PhysicsMgr.h"
 #include "CollisionShape.h"
+#include "../math/MathMisc.h"
 
 // Pointer to function for collider class collision function
 typedef void ( collider::* collider_coll_func )( collision_shape* pColl0, collision_shape* pColl1 );

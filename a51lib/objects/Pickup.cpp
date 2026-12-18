@@ -17,7 +17,7 @@
 
 static struct pickup_desc : public object_desc
 {
-    pickup_desc( void ) : object_desc( Object::TYPE_PICKUP, 
+    pickup_desc() : object_desc( Object::TYPE_PICKUP, 
         "Pickup",
         "PICKUPS",
         Object::ATTR_SPACIAL_ENTRY      |
@@ -33,7 +33,7 @@ static struct pickup_desc : public object_desc
     {
     }
 
-    virtual Object* Create( ObjectManager* om, collision_mgr*, ResourceManager* rm ) { return new pickup(om); }
+    virtual Object* Create( ObjectManager* om, collision_mgr*, ResourceManager* rm ) { return new pickup(om, rm); }
 
 } s_PickupDesc;
 
@@ -137,7 +137,7 @@ pickup* pickup::CreatePickup( ObjectManager* om,
 
 //==============================================================================
 
-pickup::pickup( ObjectManager* om ) : Object(om),
+pickup::pickup( ObjectManager* om, ResourceManager* rm ) : net_proj(om),
     m_Item              ( INVEN_NULL ),
     m_Amount            ( 0 ),
     m_State             ( pickup::STATE_WAIT_RESPAWN ),
@@ -153,7 +153,8 @@ pickup::pickup( ObjectManager* om ) : Object(om),
     m_MinPlayers        ( 0     ),
     m_MaxPlayers        ( 32    ),
     m_bSpins            ( true  ),
-    m_Rotation          ( R_0   )
+    m_Rotation          ( R_0   ),
+    m_Inst(rm)
 {
     // IJB m_bIsLargeProjectile = true;
 
@@ -191,7 +192,7 @@ void pickup::OnEnumProp( prop_enum&  rPropList )
 
     rPropList.PropEnumBool	( "Pickup\\HasBeenPickedup" , "Has this item been picked up? (resets to false after respawn)", PROP_TYPE_EXPOSE | PROP_TYPE_READ_ONLY | PROP_TYPE_DONT_SHOW );
 
-    rPropList.PropEnumEnum  ( "Pickup\\Item"  , inventory2::GetEnumString(), "The type of this pickup.", 0 );
+    rPropList.PropEnumEnum  ( "Pickup\\Item"  , inventory2::GetEnumString().c_str(), "The type of this pickup.", 0 );
     rPropList.PropEnumFloat ( "Pickup\\Amount", "The amount in this pickup.", 0 );
 
     rPropList.PropEnumExternal( "Pickup\\FxFile" ,       "Resource\0fxo",     "File of particle type" , PROP_TYPE_MUST_ENUM);
@@ -276,7 +277,7 @@ bool pickup::OnProperty( prop_query& rPropQuery )
     {
         if( rPropQuery.IsRead() )
         {
-            rPropQuery.SetVarExternal( m_hParticleEffect.getName(), RESOURCE_NAME_SIZE );
+            rPropQuery.SetVarExternal( m_hParticleEffect.getName() );
         }
         else
         {
@@ -640,9 +641,6 @@ void pickup::ProcessTake( actor& Actor )
         // Setup to respawn
         m_State = STATE_WAIT_RESPAWN;
         m_Timer = m_RespawnTime;
-        #ifndef X_EDITOR
-        m_NetDirtyBits |= DIRTY_STATE;
-        #endif
 
         // Hide the pickup
         m_Inst.StartFade( -1, FADEOUT_TIME );
@@ -653,11 +651,6 @@ void pickup::ProcessTake( actor& Actor )
     {
         m_State = STATE_FADE_OUT;
         m_Timer = FADEOUT_TIME + 0.5f;
-
-        #ifndef X_EDITOR
-        m_NetDirtyBits |= DIRTY_STATE;
-        #endif
-
     }
 }
 

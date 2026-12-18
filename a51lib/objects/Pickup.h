@@ -4,11 +4,12 @@
 #include "../VectorMath.h"
 #include "../resourceManager/ResourceManager.h"
 #include "../inventory/Inventory.h"
+#include "NetProjectile.h"
+#include "render/RigidInst.h"
 
 class actor;
 
-// TODO: It's really a net projectile
-class pickup : public Object
+class pickup : public net_proj
 {
 protected:
     enum state
@@ -31,7 +32,7 @@ protected:
     };
 
 public:
-    pickup(ObjectManager* om);
+    pickup(ObjectManager* om, ResourceManager* rm);
     ~pickup();
 
     static pickup* CreatePickup(ObjectManager* om,
@@ -54,12 +55,12 @@ public:
 
     virtual void OnRender();
     virtual void OnColCheck();
-    //               rigid_inst&     GetRigidInst        () { return( m_Inst ); }
+                rigid_inst&     GetRigidInst        () { return( m_Inst ); }
 
     virtual void OnMove(const Vector3& NewPos);
     virtual void OnTransform(const Matrix4& L2W);
 
-    //virtual         render_inst*    GetRenderInstPtr    () { return &m_Inst; }
+    virtual         render_inst*    GetRenderInstPtr    () { return &m_Inst; }
 
     virtual const object_desc& GetTypeDesc() const;
     static const object_desc&  GetObjectType();
@@ -92,7 +93,7 @@ protected:
     float m_RespawnTime;             // Time it takes for pickup to respawn
     float m_DecayTime;               // Time until pickup decays
     float m_Timer;                   // Timer for next respawn
-                                     //               rigid_inst      m_Inst;                 // Render Instance
+    rigid_inst      m_Inst;                 // Render Instance
     ResourceHandle<char> m_hAudioPackage;   // Audio resource
     ResourceHandle<char> m_hParticleEffect; // Effect resource
     guid          m_FXGuid;          // FX
