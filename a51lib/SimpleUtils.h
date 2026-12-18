@@ -1,5 +1,8 @@
 #pragma once
 
+#include "objectManager/ObjectManager.h"
+#include "PropertyEnum.h"
+
 //=========================================================================
 // enum_type is the enumeration type you want to pass in, it is the same type the table uses
 // data_type is the data type of the Enum which may or may not be the same as the enum_Type
@@ -56,10 +59,10 @@ bool SMP_UTIL_IsExternalVar(prop_query& rPropQuery, const char* pLabel, string_t
 }
 
 class God;
-God* SMP_UTIL_Get_God();
+God* SMP_UTIL_Get_God(ObjectManager* om);
 
 class player;
-player* SMP_UTIL_GetActivePlayer();
+player* SMP_UTIL_GetActivePlayer(ObjectManager* om);
 
 inline bool SMP_UTIL_IsGuidOfType(ObjectManager* om, Object** ppObject, const guid& rGuid, const rtti& rRunTimeInfo)
 {

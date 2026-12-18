@@ -7,6 +7,7 @@
 
 class actor;
 
+// TODO: It's really a net projectile
 class pickup : public Object
 {
 protected:
@@ -30,10 +31,11 @@ protected:
     };
 
 public:
-    pickup();
+    pickup(ObjectManager* om);
     ~pickup();
 
-    static pickup* CreatePickup(guid           OriginGuid,
+    static pickup* CreatePickup(ObjectManager* om,
+                                guid           OriginGuid,
                                 int            OriginNetSlot,
                                 inven_item     Item,
                                 float          Amount,

@@ -11,6 +11,7 @@ public:
     std::vector<std::string> theVector;
     std::map<std::string, int> dict;
 
+    int Add(const std::string& s);
     int Add(const char* s);
 
     std::string GetString(int);

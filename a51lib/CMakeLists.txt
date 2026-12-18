@@ -85,6 +85,8 @@ set(OBJECTS_SOURCES
         objects/sound/EventSoundEmitter.h
         objects/triggerEx/actions/action_ai_base.cpp
         objects/triggerEx/actions/action_ai_base.h
+        objects/triggerEx/actions/action_ai_dialog_line.cpp
+        objects/triggerEx/actions/action_ai_dialog_line.h
         objects/triggerEx/actions/action_door_logic.cpp
         objects/triggerEx/actions/action_door_logic.h
         objects/triggerEx/actions/action_object_activation.cpp
@@ -121,6 +123,7 @@ set(OBJECTS_SOURCES
         objects/triggerEx/TriggerExObject.h
         objects/Actor.cpp
         objects/Actor.h
+        objects/AnimSurface.cpp
         objects/AnimSurface.h
         objects/Circuit.cpp
         objects/Circuit.h
@@ -143,6 +146,7 @@ set(OBJECTS_SOURCES
         objects/ObjectRegistrar.h
         objects/ParticleEventEmitter.cpp
         objects/ParticleEventEmitter.h
+        objects/Pickup.cpp
         objects/Pickup.h
         objects/Player.h
         objects/PlayerCombat.cpp
@@ -191,13 +195,20 @@ target_sources(a51lib PRIVATE
         characters/ActorEffects.h
         characters/ActorEffects.cpp
         characters/AlertPackage.h
+        characters/AStar.cpp
+        characters/AStar.h
+        characters/AStarNode.cpp
+        characters/AStarNode.h
+        characters/baseStates/CharacterTriggerState.cpp
         characters/baseStates/CharacterTriggerState.h
+        characters/baseStates/CharacterFollowState.cpp
         characters/baseStates/CharacterFollowState.h
         characters/Character.cpp
         characters/Character.h
         characters/CharacterState.cpp
         characters/CharacterState.h
         characters/ConversationPacket.h
+        characters/factions.cpp
         characters/factions.h
         characters/FloorProperties.cpp
         characters/FloorProperties.h
@@ -205,7 +216,9 @@ target_sources(a51lib PRIVATE
         characters/God.h
         characters/ResponseList.cpp
         characters/ResponseList.h
+        characters/taskSystem/CharacterTask.cpp
         characters/taskSystem/CharacterTask.h
+        characters/taskSystem/CharacterTaskSet.cpp
         characters/taskSystem/CharacterTaskSet.h
         collisionMgr/CollisionMgr_Private.h
         collisionMgr/CollisionMgr.cpp
@@ -271,9 +284,13 @@ target_sources(a51lib PRIVATE
         loco/LocoMaskController.h
         loco/LocoMotionController.cpp
         loco/LocoMotionController.h
+        loco/LocoUtil.cpp
+        loco/LocoUtil.h
         math/BoundingBox.cpp
         math/BoundingBox.h
         math/CommonMath.h
+        math/MathMisc.cpp
+        math/MathMisc.h
         math/Matrix4.cpp
         math/Matrix4.h
         math/Quaternion.cpp
@@ -284,8 +301,12 @@ target_sources(a51lib PRIVATE
         math/Sphere.h
         math/Vector3.cpp
         math/Vector3.h
+        navigation/navMap.cpp
+        navigation/navMap.h
+        navigation/navTypes.h
         navigation/ngConnection2.cpp
         navigation/ngConnection2.h
+        navigation/ngNode2.cpp
         navigation/ngNode2.h
         painManager/Pain.cpp
         painManager/Pain.h
@@ -305,6 +326,7 @@ target_sources(a51lib PRIVATE
         physics/PhysicsMgr.cpp
         physics/RigidBody.cpp
         physics/RigidBody.h
+        PriorityQueue.h
         PlaysurfaceMgr.h
         PlaysurfaceMgr.cpp
         PlaysurfaceDB.h
@@ -329,6 +351,7 @@ target_sources(a51lib PRIVATE
         render/RigidGeom.h
         render/SkinGeom.cpp
         render/SkinGeom.h
+        SimpleUtils.cpp
         SimpleUtils.h
         spatialDBase/SpatialDBase.cpp
         spatialDBase/SpatialDBase.h

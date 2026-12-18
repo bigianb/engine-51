@@ -5,6 +5,11 @@
 dictionary g_StringMgr;
 // std::vector<std::string> g_TemplateStringMgr;
 
+int dictionary::Add(const std::string& s)
+{
+    return Add(s.c_str());
+}
+
 int dictionary::Add(const char* s)
 {
     if (dict.contains(s)){

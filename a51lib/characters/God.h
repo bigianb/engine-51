@@ -4,7 +4,7 @@
 #include "../objectManager/ObjectManager.h"
 #include "../xfiles/x_time.h"
 #include "../navigation/ngConnection2.h"
-//#include "AStar.hpp"
+#include "AStar.h"
 //#include "Characters\AlertPackage.hpp"
 
 //#include "TriggerEX\Actions\action_music_intensity.hpp"
@@ -78,7 +78,7 @@ public:
 
 
 
-//    astar_path_finder   m_AStarPathFinder;          // pathfinder
+    astar_path_finder   m_AStarPathFinder;          // pathfinder
 protected:    
     TargettingData      m_CurrentTargettingData[k_NumTargettingData];
     TargettingData      m_LastTickTargettingData[k_NumTargettingData];

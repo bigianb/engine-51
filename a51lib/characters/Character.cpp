@@ -16,6 +16,7 @@
 #include "taskSystem/CharacterTaskSet.h"
 #include "../SimpleUtils.h"
 #include "../GlobalDictionary.h"
+#include "../PriorityQueue.h"
 
 // #include "Navigation\CoverNode.hpp"
 // #include "Navigation\AlarmNode.hpp"
@@ -549,13 +550,6 @@ character::character(ObjectManager* pObjectManager, ResourceManager* rm)
     m_NPCName = NPC_GENERIC;
     m_ScannerVOIndex = 1; // they all start at 1
     m_StunTimer = 0.0f;
-
-#ifdef X_EDITOR
-    m_nPreviousRequestedLines = 0;
-    m_nScreenBlockMaxLines = 0;
-    m_iScreenBlockLine = 0;
-    m_ScreenBlockCursor.set(0, 0);
-#endif // X_EDITOR
 }
 
 //=========================================================================
@@ -1382,7 +1376,7 @@ void character::OnAdvanceLogic(float DeltaTime)
     } else {
         m_NoTargetTimer = 0.0f;
         // tell god of our target
-        God*                pGod = SMP_UTIL_Get_God();
+        God*                pGod = SMP_UTIL_Get_God(objectManager);
         God::TargettingData tempTargetData(GetGuid(), GetTargetGuid(), GetToTarget().LengthSquared());
         pGod->AddTargettingData(tempTargetData);
     }
@@ -4634,7 +4628,7 @@ bool character::GetIsKungFuTime()
 
     Object* targetObject = objectManager->GetObjectByGuid(GetTargetGuid());
 
-    God* pGod = SMP_UTIL_Get_God();
+    God* pGod = SMP_UTIL_Get_God(objectManager);
     if (targetObject &&
         targetObject->IsKindOf(player::GetRTTI()) &&
         !pGod->GetCanMeleePlayer(GetGuid())) {
@@ -5685,7 +5679,7 @@ void character::UpdateHasAllies()
     for (count = 0; count < k_MaxAllies; count++) {
         m_AllyGuids[count] = 0;
     }
-    /* IJB
+
         priority_queue<Object *,float,k_MaxAllies> allyQueue;
         actor* pActor = actor::m_pFirstActive;
         int contactCount = 0;
@@ -5716,7 +5710,7 @@ void character::UpdateHasAllies()
                 count++;
             }
         }
-    */
+
 }
 
 //=============================================================================
@@ -7494,7 +7488,7 @@ bool character::PlayDialog(eDialogType dialogType, const char* dialogName, bool 
             */
 
         // if there is a cinema going on, don't play.
-        player* pPlayer = SMP_UTIL_GetActivePlayer();
+        player* pPlayer = SMP_UTIL_GetActivePlayer(objectManager);
         if (pPlayer->IsCinemaRunning()) {
             return false;
         }
@@ -10156,7 +10150,7 @@ bool character::GetIsInCover()
 bool character::CanPathTo(const Vector3& vDestination)
 {
     // clear loco up.
-    God* pGod = SMP_UTIL_Get_God();
+    God* pGod = SMP_UTIL_Get_God(objectManager);
     assert(pGod);
     path_find_struct tempStruct;
 
@@ -10171,7 +10165,7 @@ bool character::GetNewPath(const Vector3& vDestination)
     // clear loco up.
     GetLocoPointer()->ClearMoveFlags();
 
-    God* pGod = SMP_UTIL_Get_God();
+    God* pGod = SMP_UTIL_Get_God(objectManager);
     assert(pGod);
     m_SinceLastGetPath = 0.0f;
 
@@ -10194,7 +10188,7 @@ nav_connection_slot_id character::GetNewRetreatPath(const Vector3& vRetreatFrom,
     GetLocoPointer()->ClearMoveFlags();
 
     (void)DistToAchieve;
-    God* pGod = SMP_UTIL_Get_God();
+    God* pGod = SMP_UTIL_Get_God(objectManager);
     assert(pGod);
     m_SinceLastGetPath = 0.0f;
     m_RethinkRetreatTimer = 0.0f;

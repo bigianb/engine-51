@@ -8,6 +8,8 @@
 //#include "MusicStateMgr\MusicStateMgr.hpp"
 #include "../objectManager/ObjectManager.h"
 #include "../objectManager/ObjectPtr.h"
+#include "../navigation/navMap.h"
+#include "../navigation/ngNode2.h"
 
 static const float  s_KeepActiveAfterRendering      =    2.0f;
 static const int    k_MaxNumPlayers                 =    5;
@@ -66,25 +68,6 @@ bool god_desc::OnProperty( prop_query& I )
     if ( object_desc::OnProperty( I ) )
         return true ;
 
-#if 0
-//#ifndef X_RETAIL
-    // Character debug render
-    if ( I.VarBool( "CharacterDebug\\Loco",   character::s_bDebugLoco ) )
-        return true ;
-    
-    // Character debug render
-    if ( I.VarBool( "CharacterDebug\\AI",     character::s_bDebugAI ) )
-        return true ;
-    
-    // Character debug render
-    if ( I.VarBool( "CharacterDebug\\Path",   character::s_bDebugPath ) )
-        return true ;
-    
-    // Character mesh,vert,face,bone counts etc
-    if ( I.VarBool( "CharacterDebug\\Stats",  character::s_bDebugStats ) )
-        return true ;
-#endif // X_RETAIL
-
     return false ;
 }
 
@@ -131,10 +114,7 @@ void God::OnActivate( bool bActive )
 {
 
     m_ActiveThinkID = -1 ;  // Current ID of character that can think
-
-    // IJB:
-    //m_AStarPathFinder.ResetNumNodes() ;
-
+    m_AStarPathFinder.ResetNumNodes() ;
 }
 
 //=============================================================================
@@ -452,61 +432,6 @@ int God::GetNumTargettingCloser( TargettingData newTargetData )
     return numCloser;
 }
 
-
-//=========================================================================
-/*
-bool   God::RequestPath( const int SourceNodeIndex, const int DestNodeIndex, const guid RequestorGuid , int* PathList , int PathCount )
-{ 
-    CONTEXT("God::RequestPath1") ;
-
-    //get the references to the nodes.
-    ng_node2& SourceNode = g_NavMap.GetNodeByID( SourceNodeIndex );
-    ng_node2& DestNode   = g_NavMap.GetNodeByID( DestNodeIndex );
-
-    bool RetVal;
-    if ( SourceNode.GetGridID() != DestNode.GetGridID() )
-    {
-        RetVal = false;
-    }
-    else
-    if ( SourceNodeIndex == DestNodeIndex )
-    {
-        RetVal = false;
-    }
-    else
-    {
-        //generate the path.
-        RetVal = m_AStarPathFinder.GeneratePath( &SourceNode, &DestNode, RequestorGuid, PathList, PathCount );
-    }
-
-    return RetVal;
-}
-
-//=========================================================================
-
-bool   God::RequestPath( Vector3 SourcePos ,Vector3 DestPos ,guid RequestorGuid, int* PathList , int PathCount )
-{
-    CONTEXT("God::RequestPath2") ;
-
-    //get the nearest node to SourcePos and to DestPos
-    int SourceID = g_NavMap.GetNearestNode( SourcePos );
-    int DestID   = g_NavMap.GetNearestNode( DestPos );
-    return RequestPath( SourceID , DestID , RequestorGuid, PathList, PathCount );
-}
-
-//=========================================================================
-
-bool   God::RequestPath( int SourceID ,Vector3 DestPos ,guid RequestorGuid, int* PathList , int PathCount )
-{
-    CONTEXT("God::RequestPath3") ;
-
-    //get the nearest node to SourcePos and to DestPos
-    int DestID   = g_NavMap.GetNearestNode( DestPos );
-    return RequestPath( SourceID , DestID , RequestorGuid, PathList, PathCount );
-}
-*/
-//=========================================================================
-
 int God::PlayAlertSound( const char* pObjectName, const char* pAction, int State, guid ObjGuid, short ZoneID, Vector3& Pos )
 {
     int iId = 0;
@@ -595,7 +520,7 @@ bool God::IsActiveZone( unsigned short ZoneID )
 //===========================================================================
 static int      g_pPathList[ 50 ];
 static int      g_PathCount = 50;
-/*
+
 bool God::RequestPathWithEdges( Object*                pRequestObject, 
                                  const Vector3&         vDestination, 
                                  path_find_struct&      rPathStruct, 
@@ -603,8 +528,6 @@ bool God::RequestPathWithEdges( Object*                pRequestObject,
                                  const pathing_hints*   pPathingHints,
                                  bool                  bDestInSameGrid )                                 
 {
-    (void)nMaxEdgeListSize;
-
     pathing_hints   DefaultHints;
     if ( NULL == pPathingHints )
         pPathingHints = &DefaultHints;
@@ -688,7 +611,7 @@ bool God::RequestPathWithEdges( Object*                pRequestObject,
 
     // Let's get a path from the pathfinder.    
     int nStepsInPath = 0;
-    if ( !m_AStarPathFinder.GeneratePath( &StartConnection, 
+    if ( !m_AStarPathFinder.GeneratePath( objectManager, &StartConnection, 
                                           &EndConnection,
                                           vDestination,
                                           pRequestObject->GetGuid(),
@@ -723,7 +646,6 @@ bool God::RequestPathWithEdges( Object*                pRequestObject,
     
     return true;
 }
-*/
 
 //===========================================================================
 //

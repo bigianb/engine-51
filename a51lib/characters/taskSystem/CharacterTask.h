@@ -42,7 +42,7 @@ public:
     };
     
 
-                                    character_task          (  );
+                                    character_task          ( ObjectManager* om );
                                     ~character_task         (  );
                             
 	virtual			void	        OnEnumProp		        ( prop_enum& rList );
@@ -60,15 +60,16 @@ public:
     
 	virtual		    bool           ExecuteTask		        ( float DeltaTime );
 	virtual		    void            OnTaskItemCompleted     (  );
-                    void            OnTaskFailure           (  );
+                    void            OnTaskFailure           (   );
                     bool           OnTaskInterrupt         (  ); //return true if we should continue task after interrupt
                     
     virtual         void            OnRender                ( int TaskId );
                     
 public:
 
-    static      character_task*     CreateTask              ( guid SetGuid );
+    static      character_task*     CreateTask              ( guid SetGuid, ObjectManager* om );
 
+    ObjectManager*  objectManager;
     handle_commands                      m_OnInterrupt;
     handle_commands                      m_OnFailure;
     actions_ex_base::action_ex_types     m_SubTasksChooser;

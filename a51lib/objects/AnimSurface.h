@@ -33,8 +33,7 @@ public:
     bool         GetAttachPointData(int      iAttachPt,
                                     Matrix4& L2W,
                                     uint32_t Flags = 0) override;
-    virtual void OnAttachedMove(int      iAttachPt,
-                                Matrix4& L2W);
+    void OnAttachedMove(int      iAttachPt, const Matrix4& L2W) override;
 
     simple_anim_player* GetSimpleAnimPlayer() override { return &m_AnimPlayer; }
     AnimGroup::handle*  GetAnimGroupHandlePtr() override { return &m_hAnimGroup; }

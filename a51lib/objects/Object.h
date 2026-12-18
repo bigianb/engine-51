@@ -216,6 +216,7 @@ public:
         TYPE_ALL_TYPES = 0xFFFFFFFF
     };
 
+#undef BIT
 #define BIT(x) (1 << (x))
 
     enum object_attr

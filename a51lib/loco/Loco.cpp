@@ -2669,8 +2669,6 @@ loco_motion_controller& loco::GetMotionController(uint32_t AnimFlags)
     return m_Player.GetCurrAnim();
 }
 
-//=========================================================================
-/*
 loco_additive_controller& loco::GetAdditiveController(uint32_t AnimFlags)
 {
     // Lookup controller index
@@ -2685,11 +2683,9 @@ loco_additive_controller& loco::GetAdditiveController(uint32_t AnimFlags)
     // Lookup controller to use
     assert(iController >= 0);
     assert(iController < 2);
-    loco_additive_controller& Controller = m_AdditiveController[iController];
-    // IJB now uses m_AdditiveController 1 and 2
-    return Controller;
+    return iController == 1 ? m_AdditiveController1 : m_AdditiveController2;
 }
-*/
+
 bool loco::IsAtPosition(const Vector3& Pos, float ArriveDistSqr)
 {
     // Waiting on getting to move at?
