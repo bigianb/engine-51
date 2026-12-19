@@ -7,8 +7,8 @@
 
 static const Colour s_LogicColor(200, 200, 0);
 
-action_door_logic::action_door_logic(guid ParentGuid, ObjectManager* om)
-    : actions_ex_base(ParentGuid, om)
+action_door_logic::action_door_logic(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : actions_ex_base(ParentGuid, om, rm)
     , m_State(door::CLOSED)
     , m_Logic(true)
 {

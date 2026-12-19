@@ -214,7 +214,7 @@ action_create_function* actions_base::m_CreateHead = nullptr;
 
 //Using the automatic registeration, walk through the action list..
 
-actions_base* actions_base::CreateAction(const action_types& rType, const guid& rParentGuid, ObjectManager* om)
+actions_base* actions_base::CreateAction(const action_types& rType, const guid& rParentGuid, ObjectManager* om,  ResourceManager* rm)
 {
     if (rType == actions_base::INVALID_ACTION_TYPES) {
         return nullptr;

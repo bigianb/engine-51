@@ -6,7 +6,7 @@
 class action_ai_dialog_line : public action_ai_base
 {
 public:
-                    action_ai_dialog_line               ( guid ParentGuid, ObjectManager* om );
+                    action_ai_dialog_line               ( guid ParentGuid, ObjectManager* om,  ResourceManager* rm );
 
     virtual         action_ex_types     GetType         ()    { return GetTypeStatic();}
     static          action_ex_types     GetTypeStatic   ()    { return TYPE_ACTION_AI_DIALOG_LINE;}

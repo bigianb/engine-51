@@ -83,7 +83,7 @@ public:
     void SetElse(bool ElseFalg) { m_ElseFlag = ElseFalg; }
 
 public:
-    static actions_base* CreateAction(const action_types& rType, const guid& rParentGuid, ObjectManager* om);
+    static actions_base* CreateAction(const action_types& rType, const guid& rParentGuid, ObjectManager* om, ResourceManager* rm);
 
 public:
     static enum_table<action_types> m_ActionsAllEnum;       // Enumeration of the action types..

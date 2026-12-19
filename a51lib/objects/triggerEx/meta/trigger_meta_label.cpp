@@ -1,7 +1,7 @@
 #include "trigger_meta_label.h"
 #include <format>
 
-trigger_meta_label::trigger_meta_label ( guid ParentGuid, ObjectManager* om ) : trigger_meta_base( ParentGuid, om ),
+trigger_meta_label::trigger_meta_label ( guid ParentGuid, ObjectManager* om, ResourceManager* rm ) : trigger_meta_base( ParentGuid, om, rm ),
 m_Label(-1)
 {
 }

@@ -1,7 +1,7 @@
 #include "trigger_meta_cinema_block.h"
 // IJB #include "..\..\Objects\Cinema.hpp"
 
-trigger_meta_cinema_block::trigger_meta_cinema_block ( guid ParentGuid, ObjectManager* om ) : trigger_meta_base( ParentGuid, om ),
+trigger_meta_cinema_block::trigger_meta_cinema_block ( guid ParentGuid, ObjectManager* om, ResourceManager* rm ) : trigger_meta_base( ParentGuid, om, rm ),
 m_CinemaGUID(0)
 {
     m_BlockingMarker[0] = 0;

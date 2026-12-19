@@ -7,7 +7,7 @@
 class action_door_logic : public actions_ex_base
 {
 public:
-    action_door_logic(guid ParentGuid, ObjectManager* om);
+    action_door_logic(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
 
     virtual action_ex_types GetType() { return GetTypeStatic(); }
     static action_ex_types  GetTypeStatic() { return TYPE_ACTION_DOOR_LOGIC; }

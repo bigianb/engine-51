@@ -25,7 +25,7 @@ public:
 
     CREATE_RTTI(action_ai_base, actions_ex_base, actions_ex_base)
 
-    action_ai_base(guid ParentGuid, ObjectManager* om);
+    action_ai_base(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
 
     virtual bool Execute(float DeltaTime) override;
 

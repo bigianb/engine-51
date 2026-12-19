@@ -6,7 +6,7 @@ class trigger_meta_delay : public trigger_meta_base
 public:
     CREATE_RTTI(trigger_meta_delay, trigger_meta_base, actions_ex_base)
 
-    trigger_meta_delay(guid ParentGuid, ObjectManager*);
+    trigger_meta_delay(guid ParentGuid, ObjectManager*, ResourceManager*);
 
     virtual action_ex_types GetType() override { return GetTypeStatic(); }
     static action_ex_types  GetTypeStatic() { return TYPE_META_DELAY; }

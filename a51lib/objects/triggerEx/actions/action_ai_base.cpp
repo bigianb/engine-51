@@ -6,8 +6,8 @@
 //#include "..\Support\Characters\Character.hpp"
 //#include "Objects\group.hpp"
 
-action_ai_base::action_ai_base(guid ParentGuid, ObjectManager* om)
-    : actions_ex_base(ParentGuid, om)
+action_ai_base::action_ai_base(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : actions_ex_base(ParentGuid, om, rm)
     , m_bBlockUntilComplete(false)
     , m_bIsRunningAction(false)
     , m_bIsBlockingAction(false)

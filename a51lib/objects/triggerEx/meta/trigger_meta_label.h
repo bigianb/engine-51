@@ -7,7 +7,7 @@ class trigger_meta_label : public trigger_meta_base
 public:
     CREATE_RTTI(trigger_meta_label, trigger_meta_base, actions_ex_base)
 
-    trigger_meta_label(guid ParentGuid, ObjectManager*);
+    trigger_meta_label(guid ParentGuid, ObjectManager*, ResourceManager*);
 
     virtual action_ex_types GetType() override { return GetTypeStatic(); }
     static action_ex_types  GetTypeStatic() { return TYPE_META_LABEL; }

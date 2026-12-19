@@ -85,7 +85,7 @@ public:
         ACTION_TYPES_END
     };
 
-    actions_ex_base(guid ParentGuid, ObjectManager* om);
+    actions_ex_base(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
     virtual ~actions_ex_base();
 
     virtual action_ex_types GetType() { return INVALID_ACTION_TYPES; }
@@ -108,7 +108,7 @@ public:
     bool               RetryOnError();
 
 public:
-    static actions_ex_base* CreateAction(const action_ex_types& rType, const guid& rParentGuid, ObjectManager* om);
+    static actions_ex_base* CreateAction(const action_ex_types& rType, const guid& rParentGuid, ObjectManager* om, ResourceManager* rm);
 
 public:
     static enum_table<action_ex_types> m_ActionsAllEnum;       // Enumeration of the action types..
@@ -141,7 +141,7 @@ protected:
 // ACTION_CREATE_FUNCTION : used for automatic registeration of creation function for actions..
 //=========================================================================
 
-typedef actions_ex_base* create_action_ex_fn(guid ParentGuid, ObjectManager* om);
+typedef actions_ex_base* create_action_ex_fn(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
 
 struct action_ex_create_function
 {
@@ -167,5 +167,5 @@ struct automatic_action_ex_registeration
         actions_ex_base::RegisterCreationFunction(&m_CreationObject);
     }
 
-    static actions_ex_base* Create(guid ParentGuid, ObjectManager* om) { return new ActionExClass(ParentGuid, om); }
+    static actions_ex_base* Create(guid ParentGuid, ObjectManager* om, ResourceManager* rm) { return new ActionExClass(ParentGuid, om, rm); }
 };

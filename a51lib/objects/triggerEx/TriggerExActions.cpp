@@ -226,7 +226,7 @@ automatic_action_ex_registeration<trigger_meta_cinema_block> Register_trigger_me
 
 //Using the automatic registeration, walk through the action list..
 
-actions_ex_base* actions_ex_base::CreateAction(const action_ex_types& rType, const guid& rParentGuid, ObjectManager* om)
+actions_ex_base* actions_ex_base::CreateAction(const action_ex_types& rType, const guid& rParentGuid, ObjectManager* om, ResourceManager* rm)
 {
     if (rType == actions_ex_base::INVALID_ACTION_TYPES) {
         return nullptr;
@@ -256,7 +256,7 @@ actions_ex_base* actions_ex_base::CreateAction(const action_ex_types& rType, con
         return nullptr;
     }
 
-    pNewAction = pMatched->m_pCreateAction(rParentGuid, om);
+    pNewAction = pMatched->m_pCreateAction(rParentGuid, om, rm);
 
     return pNewAction;
 }
@@ -265,7 +265,7 @@ actions_ex_base* actions_ex_base::CreateAction(const action_ex_types& rType, con
 // ACTIONS_BASE
 //=========================================================================
 
-actions_ex_base::actions_ex_base(guid ParentGuid, ObjectManager* om)
+actions_ex_base::actions_ex_base(guid ParentGuid, ObjectManager* om, ResourceManager*)
     : m_TriggerGuid(ParentGuid)
     , m_pTaskOwner(nullptr)
     , m_ElseFlag(false)

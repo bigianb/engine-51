@@ -43,7 +43,7 @@ static struct character_task_set_desc : public object_desc
     {
     }
 
-    virtual Object* Create(ObjectManager* om, collision_mgr*, ResourceManager* rm) { return new character_task_set(om); }
+    virtual Object* Create(ObjectManager* om, collision_mgr*, ResourceManager* rm) { return new character_task_set(om, rm); }
 
 } s_character_task_set_Desc;
 
@@ -57,7 +57,7 @@ const object_desc& character_task_set::GetObjectType()
     return s_character_task_set_Desc;
 }
 
-character_task_set::character_task_set(ObjectManager* om) : Object(om)
+character_task_set::character_task_set(ObjectManager* om, ResourceManager* rm) : Object(om), resourceManager(rm)
 {
     m_OnSuccess = character_task::HANDLE_COMMAND_DELETE_TASK;
 
@@ -232,7 +232,7 @@ void character_task_set::AddTasks(int nCount)
 {
     for (int i = 0; i < nCount; i++) {
         if (m_TaskCount < MAX_TASK_ARRAY_SIZE) {
-            m_Task[m_TaskCount] = character_task::CreateTask(GetGuid(), objectManager);
+            m_Task[m_TaskCount] = character_task::CreateTask(GetGuid(), objectManager, resourceManager);
             m_TaskCount++;
         } else {
             //we don't support that many tasks

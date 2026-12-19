@@ -15,7 +15,7 @@ class trigger_ex_object : public Object
 {
 public:
     CREATE_RTTI(trigger_ex_object, Object, Object)
-    trigger_ex_object(ObjectManager* om, collision_mgr* cm);
+    trigger_ex_object(ObjectManager* om, collision_mgr* cm, ResourceManager* rm);
     virtual ~trigger_ex_object();
 
     BBox GetLocalBBox() const override;
@@ -347,6 +347,7 @@ private:
     bool m_bQuitRecovery;
 
     collision_mgr* collisionManager;
+    ResourceManager* m_ResourceManager;
 
     //////////////////////////////////////////////////////////////////////////////////////////////
     // FRIEND CLASSES

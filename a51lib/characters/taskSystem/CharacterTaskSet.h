@@ -21,7 +21,7 @@ public:
 
     CREATE_RTTI(character_task_set, Object, Object)
 
-    character_task_set(ObjectManager* om);
+    character_task_set(ObjectManager* om, ResourceManager* rm);
     ~character_task_set();
 
     virtual BBox               GetLocalBBox() const override;
@@ -60,6 +60,7 @@ public:
     static enum_table<character_task::handle_commands> m_HandleOnSuccess;
     static enum_table<char_states_to_transition_to>    m_CharStatesToTransitionTo;
 
+    ResourceManager* resourceManager;
     object_affecter m_TaskAffecter;
     guid            m_TaskApplyToGuid;
 

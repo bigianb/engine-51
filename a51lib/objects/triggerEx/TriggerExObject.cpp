@@ -134,7 +134,7 @@ struct trigger_ex_object_desc : public object_desc
         return false;
     }
 
-    Object* Create(ObjectManager* om, collision_mgr* cm, ResourceManager* rm) { return new trigger_ex_object(om, cm); }
+    Object* Create(ObjectManager* om, collision_mgr* cm, ResourceManager* rm) { return new trigger_ex_object(om, cm, rm); }
 
     bool m_bRenderSpatial;
     bool m_bBreakOnError;
@@ -157,9 +157,10 @@ const object_desc& trigger_ex_object::GetObjectType()
     return s_TriggerExObjectDesc;
 }
 
-trigger_ex_object::trigger_ex_object(ObjectManager* om, collision_mgr* cm)
+trigger_ex_object::trigger_ex_object(ObjectManager* om, collision_mgr* cm, ResourceManager* rm)
     : Object(om)
     , collisionManager(cm)
+    , m_ResourceManager(rm)
     , m_DrawActivationIcon(0)
     , m_DrawError(false)
     , m_CurrentColor(s_TriggerColor_Sleep)
@@ -1343,7 +1344,7 @@ bool trigger_ex_object::AddAction(actions_ex_base::action_ex_types ActionType, i
                 m_IfActions[Number] = nullptr;
             }
 
-            m_IfActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager);
+            m_IfActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager, m_ResourceManager);
             assert(m_IfActions[Number]);
             m_IfActions[Number]->SetElse(false);
         } else {
@@ -1352,7 +1353,7 @@ bool trigger_ex_object::AddAction(actions_ex_base::action_ex_types ActionType, i
                 m_ElseActions[Number] = nullptr;
             }
 
-            m_ElseActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager);
+            m_ElseActions[Number] = actions_ex_base::CreateAction(ActionType, GetGuid(), objectManager, m_ResourceManager);
             assert(m_ElseActions[Number]);
             m_ElseActions[Number]->SetElse(true);
         }

@@ -6,8 +6,8 @@
 static const Colour s_ActivateColor(0, 255, 0);
 static const Colour s_DeactivateColor(255, 0, 0);
 
-action_object_activation::action_object_activation(guid ParentGuid, ObjectManager* om)
-    : actions_ex_base(ParentGuid, om)
+action_object_activation::action_object_activation(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : actions_ex_base(ParentGuid, om, rm)
     , m_ActivateCode(CODE_ACTIVATE)
 {
 }

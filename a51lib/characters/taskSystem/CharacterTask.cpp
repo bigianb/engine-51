@@ -5,9 +5,9 @@
 
 static const int MAX_STRING_TASK_DESC_LEN = 255;
 
-character_task* character_task::CreateTask(guid SetGuid, ObjectManager* om)
+character_task* character_task::CreateTask(guid SetGuid, ObjectManager* om, ResourceManager* rm)
 {
-    character_task* pTask = new character_task(om);
+    character_task* pTask = new character_task(om, rm);
     pTask->m_SetGuid = SetGuid;
     return pTask;
 }
@@ -34,8 +34,8 @@ static handle_commands_enum_pair s_HandleOnFailure[] =
 enum_table<character_task::handle_commands> character_task::m_HandleOnInterrupt(s_HandleOnInterrupt);
 enum_table<character_task::handle_commands> character_task::m_HandleOnFailure(s_HandleOnFailure);
 
-character_task::character_task(ObjectManager* om)
-    : objectManager(om)
+character_task::character_task(ObjectManager* om, ResourceManager* rm)
+    : objectManager(om), resourceManager(rm)
 {
     m_OnInterrupt = HANDLE_COMMAND_DELETE_TASK;
     m_OnFailure = HANDLE_COMMAND_DELETE_TASK;
@@ -291,7 +291,7 @@ bool character_task::OnProperty(prop_query& I)
 void character_task::AddSubtask(actions_ex_base::action_ex_types Type)
 {
     if (m_SubTaskCount < MAX_SUB_TASK_ARRAY_SIZE) {
-        m_SubTask[m_SubTaskCount] = (action_ai_base*)actions_ex_base::CreateAction(Type, 0, objectManager);
+        m_SubTask[m_SubTaskCount] = (action_ai_base*)actions_ex_base::CreateAction(Type, 0, objectManager, resourceManager);
         m_SubTask[m_SubTaskCount]->SetTaskOwner(this);
         if (m_SubTask[m_SubTaskCount]->IsKindOf(action_ai_base::GetRTTI())) {
             action_ai_base& actionAIBase = action_ai_base::GetSafeType(*m_SubTask[m_SubTaskCount]);

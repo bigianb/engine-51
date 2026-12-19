@@ -7,8 +7,8 @@
 #include "../../../xfiles/xfs.h"
 #include "../../../Guid.h"
 
-action_set_property::action_set_property(guid ParentGuid, ObjectManager* om)
-    : actions_ex_base(ParentGuid, om)
+action_set_property::action_set_property(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : actions_ex_base(ParentGuid, om, rm)
     , m_RawString(-1)
     , m_Code(PMOD_CODE_SET)
     , m_PropertyName(-1)

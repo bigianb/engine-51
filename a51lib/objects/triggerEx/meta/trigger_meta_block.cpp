@@ -1,6 +1,6 @@
 #include "trigger_meta_block.h"
 
-trigger_meta_block::trigger_meta_block ( guid ParentGuid, ObjectManager* om ) : trigger_meta_base( ParentGuid, om ),
+trigger_meta_block::trigger_meta_block ( guid ParentGuid, ObjectManager* om, ResourceManager* rm ) : trigger_meta_base( ParentGuid, om, rm ),
 m_ConditionAffecter(om, false, 2)
 {
 }

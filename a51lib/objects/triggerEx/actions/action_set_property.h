@@ -6,7 +6,7 @@
 class action_set_property : public actions_ex_base
 {
 public:
-    action_set_property(guid ParentGuid, ObjectManager* om);
+    action_set_property(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
 
     virtual action_ex_types GetType() { return GetTypeStatic(); }
     static action_ex_types  GetTypeStatic() { return TYPE_ACTION_AFFECT_PROPERTY; }

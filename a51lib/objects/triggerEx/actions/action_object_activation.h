@@ -6,7 +6,7 @@
 class action_object_activation : public actions_ex_base
 {
 public:
-    action_object_activation(guid ParentGuid, ObjectManager* om);
+    action_object_activation(guid ParentGuid, ObjectManager* om, ResourceManager* rm);
 
     virtual action_ex_types GetType() override { return GetTypeStatic(); }
     static action_ex_types  GetTypeStatic() { return TYPE_ACTION_OBJECT_ACTIVATION; }

@@ -3,8 +3,8 @@
 #include "../../../GlobalDictionary.h"
 #include "../../../SimpleUtils.h"
 
-trigger_meta_goto::trigger_meta_goto(guid ParentGuid, ObjectManager* om)
-    : trigger_meta_base(ParentGuid, om)
+trigger_meta_goto::trigger_meta_goto(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : trigger_meta_base(ParentGuid, om, rm)
     , m_ConditionAffecter(om, false, 2)
     , m_Label(-1)
 {

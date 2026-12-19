@@ -3,8 +3,9 @@
 #include "../../../loco/LocoUtil.h"
 #include "../../../xfiles/xfs.h"
 
-action_ai_dialog_line::action_ai_dialog_line ( guid ParentGuid, ObjectManager* om ) 
-:   action_ai_base( ParentGuid, om ),
+action_ai_dialog_line::action_ai_dialog_line ( guid ParentGuid, ObjectManager* om, ResourceManager* rm ) 
+:   action_ai_base( ParentGuid, om, rm ),
+    m_hAudioPackage(rm),
     m_AnimGroupName(-1),
     m_AnimName(-1),
     m_AnimFlags(0),

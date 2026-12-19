@@ -1,8 +1,8 @@
 #include "trigger_meta_delay.h"
 #include <format>
 
-trigger_meta_delay::trigger_meta_delay(guid ParentGuid, ObjectManager* om)
-    : trigger_meta_base(ParentGuid, om)
+trigger_meta_delay::trigger_meta_delay(guid ParentGuid, ObjectManager* om, ResourceManager* rm)
+    : trigger_meta_base(ParentGuid, om, rm)
     , m_DelayTime(1.0f)
     , m_TimeDelayingSoFar(0.0f)
 {

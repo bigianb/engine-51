@@ -42,7 +42,7 @@ public:
     };
     
 
-                                    character_task          ( ObjectManager* om );
+                                    character_task          ( ObjectManager* om, ResourceManager* rm );
                                     ~character_task         (  );
                             
 	virtual			void	        OnEnumProp		        ( prop_enum& rList );
@@ -67,9 +67,10 @@ public:
                     
 public:
 
-    static      character_task*     CreateTask              ( guid SetGuid, ObjectManager* om );
+    static      character_task*     CreateTask              ( guid SetGuid, ObjectManager* om, ResourceManager* rm );
 
     ObjectManager*  objectManager;
+    ResourceManager* resourceManager;
     handle_commands                      m_OnInterrupt;
     handle_commands                      m_OnFailure;
     actions_ex_base::action_ex_types     m_SubTasksChooser;
