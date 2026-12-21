@@ -83,14 +83,32 @@ set(OBJECTS_SOURCES
         objects/render/VirtualTextureMask.h
         objects/sound/EventSoundEmitter.cpp
         objects/sound/EventSoundEmitter.h
+        objects/triggerEx/actions/action_affect_global.cpp
+        objects/triggerEx/actions/action_affect_global.h
         objects/triggerEx/actions/action_ai_base.cpp
         objects/triggerEx/actions/action_ai_base.h
         objects/triggerEx/actions/action_ai_dialog_line.cpp
         objects/triggerEx/actions/action_ai_dialog_line.h
+        objects/triggerEx/actions/action_ai_lookat_guid.cpp
+        objects/triggerEx/actions/action_ai_lookat_guid.h
+        objects/triggerEx/actions/action_ai_pathto_guid.cpp
+        objects/triggerEx/actions/action_ai_pathto_guid.h
+        objects/triggerEx/actions/action_ai_play_anim.cpp
+        objects/triggerEx/actions/action_ai_play_anim.h
+        objects/triggerEx/actions/action_display_text.cpp
+        objects/triggerEx/actions/action_display_text.h
         objects/triggerEx/actions/action_door_logic.cpp
         objects/triggerEx/actions/action_door_logic.h
         objects/triggerEx/actions/action_object_activation.cpp
         objects/triggerEx/actions/action_object_activation.h
+        objects/triggerEx/actions/action_object_destroy.cpp
+        objects/triggerEx/actions/action_object_destroy.h
+        objects/triggerEx/actions/action_object_move.cpp
+        objects/triggerEx/actions/action_object_move.h
+        objects/triggerEx/actions/action_player_inventory.cpp
+        objects/triggerEx/actions/action_player_inventory.h
+        objects/triggerEx/actions/action_screen_fade.cpp
+        objects/triggerEx/actions/action_screen_fade.h
         objects/triggerEx/actions/action_set_property.cpp
         objects/triggerEx/actions/action_set_property.h
         objects/triggerEx/affecters/ConditionalAffecter.cpp
@@ -99,6 +117,14 @@ set(OBJECTS_SOURCES
         objects/triggerEx/affecters/ObjectAffecter.h
         objects/triggerEx/conditions/ConditionObjectExists.cpp
         objects/triggerEx/conditions/ConditionObjectExists.h
+        objects/triggerEx/conditions/condition_check_global.cpp
+        objects/triggerEx/conditions/condition_check_global.h
+        objects/triggerEx/conditions/condition_check_property.cpp
+        objects/triggerEx/conditions/condition_check_property.h
+        objects/triggerEx/conditions/condition_random_chance.cpp
+        objects/triggerEx/conditions/condition_random_chance.h
+        objects/triggerEx/conditions/condition_within_range.cpp
+        objects/triggerEx/conditions/condition_within_range.h
         objects/triggerEx/meta/trigger_meta_base.cpp
         objects/triggerEx/meta/trigger_meta_base.h
         objects/triggerEx/meta/trigger_meta_block.cpp

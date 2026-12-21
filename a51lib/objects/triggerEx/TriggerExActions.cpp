@@ -2,9 +2,18 @@
 #include "TriggerExObject.h"
 #include "../../characters/taskSystem/CharacterTask.h"
 #include "../../objectManager/ObjectPtr.h"
+#include "actions/action_affect_global.h"
 #include "actions/action_ai_dialog_line.h"
+#include "actions/action_ai_lookat_guid.h"
+#include "actions/action_ai_pathto_guid.h"
+#include "actions/action_ai_play_anim.h"
+#include "actions/action_display_text.h"
 #include "actions/action_door_logic.h"
 #include "actions/action_object_activation.h"
+#include "actions/action_object_destroy.h"
+#include "actions/action_object_move.h"
+#include "actions/action_player_inventory.h"
+#include "actions/action_screen_fade.h"
 #include "actions/action_set_property.h"
 #include "meta/trigger_meta_block.h"
 #include "meta/trigger_meta_breakpoint.h"
@@ -167,14 +176,15 @@ action_ex_create_function* actions_ex_base::m_CreateHead = nullptr;
 //actions
 
 automatic_action_ex_registeration<action_set_property> Register_action_set_property;
-/* automatic_action_ex_registeration <action_object_destroy>        Register_action_object_destroy;
-automatic_action_ex_registeration <action_object_damage>         Register_action_object_damage;
+automatic_action_ex_registeration <action_object_destroy>        Register_action_object_destroy;
+/*automatic_action_ex_registeration <action_object_damage>         Register_action_object_damage;
 */
 automatic_action_ex_registeration<action_object_activation> Register_action_object_activation;
 /*
 automatic_action_ex_registeration <action_portal_activate>       Register_action_portal_activation;
+*/
 automatic_action_ex_registeration <action_object_move>           Register_action_object_move;
-automatic_action_ex_registeration <action_object_move_relative>  Register_action_object_move_relative;
+/*automatic_action_ex_registeration <action_object_move_relative>  Register_action_object_move_relative;
 */
 automatic_action_ex_registeration <action_door_logic>            Register_action_door_logic;
 
@@ -182,31 +192,36 @@ automatic_action_ex_registeration <action_door_logic>            Register_action
 automatic_action_ex_registeration <action_player_camera_shake>   Register_action_player_camera_shake;
 automatic_action_ex_registeration <action_man_turret>            Register_action_man_turret;
 automatic_action_ex_registeration <action_exit_turret>           Register_action_exit_turret;
+*/
 automatic_action_ex_registeration <action_player_inventory>      Register_action_player_inventory;
-automatic_action_ex_registeration <action_create_template>       Register_action_create_template;
+/*automatic_action_ex_registeration <action_create_template>       Register_action_create_template;
 automatic_action_ex_registeration <action_player_hud>            Register_action_player_hud;
 automatic_action_ex_registeration <action_mission_failed>        Register_action_mission_failed;
 
 automatic_action_ex_registeration <action_music_intensity>       Register_action_music_intensity;
+*/
 automatic_action_ex_registeration <action_display_text>          Register_action_display_text;
+/*
 automatic_action_ex_registeration <action_load_level>            Register_action_load_level;
 automatic_action_ex_registeration <action_save_game>             Register_action_save_game;
 automatic_action_ex_registeration <action_fade_geometry>         Register_action_fade_geometry;
+*/
 automatic_action_ex_registeration <action_screen_fade>           Register_action_screen_fade;
+/*
 automatic_action_ex_registeration <action_checkpoint>            Register_action_checkpoint;
+*/
 automatic_action_ex_registeration <action_affect_global>         Register_action_affect_global;
-
+/*
 automatic_action_ex_registeration <action_play_2d_sound>         Register_action_play_2d_sound;
 automatic_action_ex_registeration <action_change_perception>     Register_action_change_perception;
 
 automatic_action_ex_registeration <action_ai_attack_guid>        Register_action_ai_attack_guid;
+*/
 automatic_action_ex_registeration <action_ai_lookat_guid>        Register_action_ai_lookat_guid;
 automatic_action_ex_registeration <action_ai_pathto_guid>        Register_action_ai_pathto_guid;
-*/
 automatic_action_ex_registeration <action_ai_dialog_line>        Register_action_ai_dialog_line;
-/*
 automatic_action_ex_registeration <action_ai_play_anim>          Register_action_ai_play_anim;
-automatic_action_ex_registeration <action_ai_searchto_guid>      Register_action_ai_searchto_guid;
+/*automatic_action_ex_registeration <action_ai_searchto_guid>      Register_action_ai_searchto_guid;
 automatic_action_ex_registeration <action_ai_inventory>          Register_action_ai_inventory;
 automatic_action_ex_registeration <action_ai_nav_activation>     Register_action_ai_nav_activation;
 automatic_action_ex_registeration <action_ai_death>              Register_action_ai_death;

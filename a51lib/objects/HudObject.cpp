@@ -237,6 +237,39 @@ bool HudObject::OnProperty(prop_query& rPropQuery)
     return false;
 }
 
+void HudObject::GetBinaryResourceName( std::string& String )
+{
+    for( int i = 0; i < MAX_BIN_TXT_RSC; i++ )
+    {
+        /* IJB 
+        if( strlen( m_hBinaryTextRsc[i].GetName() ) )
+        {
+            std::string tStr( m_hBinaryTextRsc[i].GetName() );
+
+            // Get rid of the the extension.
+            int DotIndex = tStr.Find('.');
+            if( DotIndex != -1 )
+                tStr = tStr.Left( DotIndex );
+
+            String += tStr;
+            String += '\0';
+        }
+            */
+    }
+
+    String += '\0';
+}
+
+// Start or stop a HUD element pulsing 
+void HudObject::SetElementPulseState( int ElementID, bool DoPulse )
+{
+    //ASSERTS( IN_RANGE( 0, ElementID, HUD_ELEMENT_NUM_ELEMENTS - 1), "Element ID out of range" );
+
+    // This can only be used on the first HUD.
+    // IJB m_PlayerHuds[ 0 ].m_HudComponents[ ElementID ]->m_bPulsing = DoPulse;
+}                   
+
+
 void HudObject::OnAdvanceLogic(float DeltaTime)
 {
     // Currently, the HUD needs to initialize before it can do the logic,
@@ -599,4 +632,22 @@ void HudObject::SetupLetterBox(bool On, float SlideTime)
     m_LetterBoxCurrTime = SlideTime * CurrPercentage;
     m_LetterBoxTotalTime = SlideTime;
     m_bLetterBoxOn = On;
+}
+
+void HudObject::SetObjectiveText(int TableNameIndex, int TitleStringIndex)
+{
+    m_ObjectiveTableNameIndex = TableNameIndex;
+    m_ObjectiveTitleStringIndex = TitleStringIndex;
+}
+
+void HudObject::RenderObjectiveText()
+{
+    if (m_ObjectiveTime > 0.0f) {
+        return;
+    }
+
+    if (m_ObjectiveTableNameIndex != -1 && m_ObjectiveTitleStringIndex != -1) {
+        // IJB g_GameTextMgr.DisplayMessage(g_StringMgr.GetString(m_ObjectiveTableNameIndex), g_StringMgr.GetString(m_ObjectiveTitleStringIndex));
+        m_ObjectiveTime = 6.0f;
+    }
 }
