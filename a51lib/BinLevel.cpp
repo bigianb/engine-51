@@ -88,16 +88,16 @@ void BinLevel::loadLevel(ObjectManager* objectManager, const uint8_t* binLevelDa
             const std::string& pTypeName = dictionary[object.typeIndex];
             const object_desc* pDesc = objectManager->GetDescFromName(pTypeName.c_str());
             if (!pDesc) {
-                std::cout << "Don't know type " << pTypeName << std::endl;
+                std::cout << "***** Don't know type " << pTypeName << std::endl;
             } else {
-                std::cout << "Creating object " << pTypeName << std::endl;
+                //std::cout << "Creating object " << pTypeName << std::endl;
                 objectManager->CreateObject(*pDesc, ObjGuid);
             }
         }
         Object* pObject = objectManager->GetObjectByGuid(ObjGuid);
         if (pObject) {
-            std::cout << "Loading properties from cursor " << bs.getCursor() << std::endl;
-            std::cout << "iProperty: " << object.iProperty << " nProperty: " << object.nProperty << std::endl;
+            //std::cout << "Loading properties from cursor " << bs.getCursor() << std::endl;
+            //std::cout << "iProperty: " << object.iProperty << " nProperty: " << object.nProperty << std::endl;
             pObject->LoadStart();
             //set all the objects properties
             for (int k = object.iProperty; k < (object.iProperty + object.nProperty); k++) {

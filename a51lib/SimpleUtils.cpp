@@ -33,3 +33,35 @@ player* SMP_UTIL_GetActivePlayer(ObjectManager* om)
 
     return nullptr;
 }
+
+BBox SMP_UTIL_GetUntransformedBBox( const Matrix4& M, const BBox& TransBBox )
+{
+    Matrix4 InverseM(M);
+
+    InverseM.InvertSRT();
+
+    BBox UnTransformedBBox = TransBBox;
+
+    UnTransformedBBox.Transform( InverseM );
+
+    return UnTransformedBBox;
+}
+
+
+void SMP_UTIL_PointObjectAt( 
+                                 Object*            pObject, 
+                                 const Vector3&     rDir, 
+                                 const Vector3&     rPos, 
+                                 const float          Roll )
+{
+    assert( pObject != nullptr );
+    
+    Radian  Pitch,Yaw;
+    Matrix4 M;
+    
+    rDir.GetPitchYaw( Pitch,Yaw );
+    
+    M.Setup( Vector3(1.0f,1.0f,1.0f), Radian3(Pitch,Yaw,Roll), rPos );
+    
+    pObject->OnTransform( M );
+}

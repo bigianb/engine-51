@@ -517,7 +517,7 @@ bool door::OnProperty(prop_query& rPropQuery)
         if (rPropQuery.IsVar("RenderInst\\Anim")) {
             if (rPropQuery.IsRead() == false) {
                 // Set the intial state.
-                // IJB assume loaded if (m_hAnimGroup.IsLoaded()) {
+                if (m_hAnimGroup.isLoaded()) {
                     // We don't always get an animation for the state to we can use the last state index since it leads up
                     // to the current animation.
                     int State = m_InitialState;
@@ -541,7 +541,7 @@ bool door::OnProperty(prop_query& rPropQuery)
                     m_RenderBBox = m_hAnimGroup.getPointer()->GetBBox();
 
                     SetAnimIndex();
-                // IJB }
+                }
             }
         }
 

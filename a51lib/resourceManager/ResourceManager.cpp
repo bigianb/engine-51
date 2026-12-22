@@ -175,7 +175,7 @@ void ResourceManager::load(std::string resourceName)
         if (fileData != nullptr) {
             void* resolved = loader->resolve(fileData, len, resourceName);
             if (resolved != nullptr) {
-                std::cout << "Successfully loaded " << resourceName << std::endl;
+                //std::cout << "Successfully loaded " << resourceName << std::endl;
                 res.data = resolved;
                 res.state = State::LOADED;
             }

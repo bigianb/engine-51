@@ -47,8 +47,6 @@ public:
     bool UsesProxBox() { return m_bUseProximityBox; }
 
 protected:
-    //=========================================================================
-
     virtual void OnRender() override;
     virtual void OnColNotify(Object& Object) override;
     virtual void OnAdvanceLogic(float DelaTime) override;
@@ -71,9 +69,9 @@ protected:
     int  m_AnimIndex[MAX_STATE]; // Anim group index for all the states.
 
     ResourceHandle<char> m_hAudioPackage;     // Audio resource associated with this object.
-    char          m_DoorClosedSfx[64]; // When the door is closed.
-    float         m_PreCloseWaitTime;  // Time to wait before shutting down the emitter.
-    uint32_t      m_Flags;             // Flags for the door.
+    char                 m_DoorClosedSfx[64]; // When the door is closed.
+    float                m_PreCloseWaitTime;  // Time to wait before shutting down the emitter.
+    uint32_t             m_Flags;             // Flags for the door.
 
     int   m_DoorSoundID;    // Sound ID currently playing..
     float m_SoundOcclusion; // The sound occlusion factor for this door.

@@ -59,7 +59,7 @@ const object_desc& anim_surface::GetObjectType()
 }
 
 anim_surface::anim_surface(ObjectManager* om, ResourceManager* rm)
-    : play_surface(om, rm), m_AnimPlayer(rm)
+    : play_surface(om, rm), m_AnimPlayer(rm), m_hAudioPackage(rm), m_hAnimGroup(rm)
 {
     m_iBackupAnimString = g_StringMgr.Add("None");
 }

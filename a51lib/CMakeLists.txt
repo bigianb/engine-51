@@ -180,6 +180,10 @@ set(OBJECTS_SOURCES
         objects/Group.h
         objects/HudObject.cpp
         objects/HudObject.h
+        objects/InputSetting.cpp
+        objects/InputSetting.h
+        objects/LevelSettings.cpp
+        objects/LevelSettings.h
         objects/NetProjectile.cpp
         objects/NetProjectile.h
         objects/NewWeapon.cpp
@@ -188,6 +192,8 @@ set(OBJECTS_SOURCES
         objects/Object.h
         objects/ObjectRegistrar.cpp
         objects/ObjectRegistrar.h
+        objects/ParticleEmiter.cpp
+        objects/ParticleEmiter.h
         objects/ParticleEventEmitter.cpp
         objects/ParticleEventEmitter.h
         objects/Pickup.cpp

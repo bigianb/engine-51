@@ -78,3 +78,6 @@ inline bool SMP_UTIL_IsGuidOfType(ObjectManager* om, Object** ppObject, const gu
 
     return true;
 }
+
+BBox SMP_UTIL_GetUntransformedBBox( const Matrix4& M, const BBox& TransBBox );
+void SMP_UTIL_PointObjectAt       ( Object*  pObject, const Vector3& rDir,const Vector3& rPos, const float Roll );
