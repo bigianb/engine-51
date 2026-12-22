@@ -18,4 +18,4 @@ public:
 };
 
 extern dictionary g_StringMgr;
-// extern dictionary g_TemplateStringMgr;
+extern dictionary g_TemplateStringMgr;

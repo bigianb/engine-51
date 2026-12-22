@@ -9,7 +9,7 @@
 #include "conditions/condition_check_property.h"
 #include "conditions/ConditionObjectExists.h"
 // #include "conditions/condition_player_button_state.h"
-// #include "conditions/condition_player_has_item.h"
+#include "conditions/condition_player_has_item.h"
 #include "conditions/condition_random_chance.h"
 #include "conditions/condition_check_global.h"
 #include "conditions/condition_within_range.h"
@@ -71,7 +71,7 @@ condition_ex_create_function* conditional_ex_base::m_CreateHead = nullptr;
 
 automatic_condition_ex_registeration <condition_check_property>         Register_condition_check_property;
 automatic_condition_ex_registeration<condition_object_exists> Register_condition_object_exists;
-// automatic_condition_ex_registeration <condition_player_has_item>        Register_condition_player_has_item;
+automatic_condition_ex_registeration <condition_player_has_item>        Register_condition_player_has_item;
 // automatic_condition_ex_registeration <condition_player_button_state>    Register_condition_player_button_state;
 automatic_condition_ex_registeration <condition_random_chance>          Register_condition_random_chance;
 automatic_condition_ex_registeration <condition_check_global>           Register_condition_check_global;

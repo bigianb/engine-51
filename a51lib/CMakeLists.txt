@@ -85,8 +85,12 @@ set(OBJECTS_SOURCES
         objects/sound/EventSoundEmitter.h
         objects/triggerEx/actions/action_affect_global.cpp
         objects/triggerEx/actions/action_affect_global.h
+        objects/triggerEx/actions/action_ai_attack_guid.cpp
+        objects/triggerEx/actions/action_ai_attack_guid.h
         objects/triggerEx/actions/action_ai_base.cpp
         objects/triggerEx/actions/action_ai_base.h
+        objects/triggerEx/actions/action_ai_death.cpp
+        objects/triggerEx/actions/action_ai_death.h
         objects/triggerEx/actions/action_ai_dialog_line.cpp
         objects/triggerEx/actions/action_ai_dialog_line.h
         objects/triggerEx/actions/action_ai_lookat_guid.cpp
@@ -95,16 +99,26 @@ set(OBJECTS_SOURCES
         objects/triggerEx/actions/action_ai_pathto_guid.h
         objects/triggerEx/actions/action_ai_play_anim.cpp
         objects/triggerEx/actions/action_ai_play_anim.h
+        objects/triggerEx/actions/action_checkpoint.cpp
+        objects/triggerEx/actions/action_checkpoint.h
+        objects/triggerEx/actions/action_create_template.cpp
+        objects/triggerEx/actions/action_create_template.h
         objects/triggerEx/actions/action_display_text.cpp
         objects/triggerEx/actions/action_display_text.h
         objects/triggerEx/actions/action_door_logic.cpp
         objects/triggerEx/actions/action_door_logic.h
+        objects/triggerEx/actions/action_load_level.cpp
+        objects/triggerEx/actions/action_load_level.h
+        objects/triggerEx/actions/action_music_intensity.cpp
+        objects/triggerEx/actions/action_music_intensity.h
         objects/triggerEx/actions/action_object_activation.cpp
         objects/triggerEx/actions/action_object_activation.h
         objects/triggerEx/actions/action_object_destroy.cpp
         objects/triggerEx/actions/action_object_destroy.h
         objects/triggerEx/actions/action_object_move.cpp
         objects/triggerEx/actions/action_object_move.h
+        objects/triggerEx/actions/action_player_camera_shake.cpp
+        objects/triggerEx/actions/action_player_camera_shake.h
         objects/triggerEx/actions/action_player_inventory.cpp
         objects/triggerEx/actions/action_player_inventory.h
         objects/triggerEx/actions/action_screen_fade.cpp
@@ -121,6 +135,8 @@ set(OBJECTS_SOURCES
         objects/triggerEx/conditions/condition_check_global.h
         objects/triggerEx/conditions/condition_check_property.cpp
         objects/triggerEx/conditions/condition_check_property.h
+        objects/triggerEx/conditions/condition_player_has_item.cpp
+        objects/triggerEx/conditions/condition_player_has_item.h
         objects/triggerEx/conditions/condition_random_chance.cpp
         objects/triggerEx/conditions/condition_random_chance.h
         objects/triggerEx/conditions/condition_within_range.cpp

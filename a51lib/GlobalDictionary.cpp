@@ -3,7 +3,7 @@
 #include <assert.h>
 
 dictionary g_StringMgr;
-// std::vector<std::string> g_TemplateStringMgr;
+dictionary g_TemplateStringMgr;
 
 int dictionary::Add(const std::string& s)
 {
