@@ -74,6 +74,11 @@ public:
         return (*this * V);
     }
 
+    float Difference( const Quaternion& Q ) const
+    {
+        return (x-Q.x)*(x-Q.x) + (y-Q.y)*(y-Q.y) + (z-Q.z)*(z-Q.z) + (w-Q.w)*(w-Q.w);
+    };
+
     Vector3     operator*(const Vector3& V) const;
     Quaternion& operator*=(const Quaternion& R);
 

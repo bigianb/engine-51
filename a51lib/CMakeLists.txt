@@ -196,6 +196,8 @@ set(OBJECTS_SOURCES
         objects/ParticleEmiter.h
         objects/ParticleEventEmitter.cpp
         objects/ParticleEventEmitter.h
+        objects/Path.cpp
+        objects/Path.h
         objects/Pickup.cpp
         objects/Pickup.h
         objects/Player.h
@@ -345,6 +347,7 @@ target_sources(a51lib PRIVATE
         math/Matrix4.h
         math/Quaternion.cpp
         math/Quaternion.h
+        math/Radian3.cpp
         math/Radian3.h
         math/Random.cpp
         math/Random.h

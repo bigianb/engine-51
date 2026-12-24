@@ -2,6 +2,8 @@
 
 #include "CommonMath.h"
 
+class Quaternion;
+
 struct Radian3
 {
     Radian3()
@@ -16,6 +18,8 @@ struct Radian3
         , roll(r)
     {
     }
+
+    Radian3(const Quaternion& q);
 
     void Set(Radian p, Radian y, Radian r)
     {
