@@ -29,9 +29,9 @@ void trigger_meta_block::OnEnumProp	( prop_enum& rPropList )
 
 //=============================================================================
 
-bool trigger_meta_block::OnProperty	( prop_query& rPropQuery )
+bool trigger_meta_block::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if( trigger_meta_base::OnProperty( rPropQuery ) )
+    if( trigger_meta_base::OnProperty(objectManager, rPropQuery) )
         return true;
   
 

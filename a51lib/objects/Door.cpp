@@ -510,9 +510,9 @@ void door::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool door::OnProperty(prop_query& rPropQuery)
+bool door::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (anim_surface::OnProperty(rPropQuery)) {
+    if (anim_surface::OnProperty(objectManager, rPropQuery)) {
         // Add extra data for this type
         if (rPropQuery.IsVar("RenderInst\\Anim")) {
             if (rPropQuery.IsRead() == false) {
@@ -548,7 +548,7 @@ bool door::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (m_Circuit.OnProperty(rPropQuery)) {
+    if (m_Circuit.OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

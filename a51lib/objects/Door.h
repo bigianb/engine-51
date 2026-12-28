@@ -28,7 +28,7 @@ public:
     door(ObjectManager* om, ResourceManager* rm);
 
     void OnEnumProp(prop_enum& rList) override;
-    bool OnProperty(prop_query& rPropQuery) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     virtual BBox GetLocalBBox() const override;
     BBox         GetDoorBBox() const;

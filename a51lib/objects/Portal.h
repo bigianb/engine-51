@@ -12,7 +12,7 @@ public:
     virtual BBox GetLocalBBox() const override;
     virtual int  GetMaterial() const override { return MAT_TYPE_NULL; }
     virtual void OnEnumProp(prop_enum& List) override;
-    virtual bool OnProperty(prop_query& I) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     uint8_t GetZone1() { return m_Zone1; }
     uint8_t GetZone2() { return m_Zone2; }

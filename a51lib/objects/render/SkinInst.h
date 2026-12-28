@@ -11,7 +11,7 @@ public:
     ~skin_inst();
 
     void        OnEnumProp(prop_enum& List) override;
-    bool        OnProperty(prop_query& I) override;
+    bool        OnProperty(ObjectManager* objectManager, prop_query& I) override;
     Geom*       GetGeom() const override;
     std::string GetGeomName() const override;
 

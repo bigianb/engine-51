@@ -66,9 +66,9 @@ void level_settings::OnEnumProp( prop_enum& List )
 
 //==============================================================================
 
-bool level_settings::OnProperty( prop_query& I )
+bool level_settings::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if( Object::OnProperty( I ) )
+    if( Object::OnProperty(objectManager, I) )
     {
     }
     else if( I.VarFloat( "LevelSettings\\NearPlane", m_NearPlane, 1.0f, 100000.0f ) )

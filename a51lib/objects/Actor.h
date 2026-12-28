@@ -269,7 +269,7 @@ public:
 
     // Property functions
     void OnEnumProp(prop_enum& List) override;
-    bool OnProperty(prop_query& I) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     // Object virtual functions
     void OnInit() override;

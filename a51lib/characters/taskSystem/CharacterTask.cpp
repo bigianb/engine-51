@@ -104,9 +104,9 @@ void character_task::OnEnumProp(prop_enum& List)
     }
 }
 
-bool character_task::OnProperty(prop_query& I)
+bool character_task::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (m_ResponseList.OnProperty(I)) {
+    if (m_ResponseList.OnProperty(objectManager, I)) {
         return true;
     }
 
@@ -240,7 +240,7 @@ bool character_task::OnProperty(prop_query& I)
         if (m_SubTask[iIndex]) {
             int iHeader = I.PushPath("SubTask[]\\");
 
-            if (m_SubTask[iIndex]->OnProperty(I)) {
+            if (m_SubTask[iIndex]->OnProperty(objectManager, I)) {
                 I.PopPath(iHeader);
                 return true;
             }

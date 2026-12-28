@@ -49,14 +49,14 @@ void condition_object_exists::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool condition_object_exists::OnProperty(prop_query& rPropQuery)
+bool condition_object_exists::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_Affecter.OnProperty(rPropQuery, "Object")) {
         return true;
     }
 
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

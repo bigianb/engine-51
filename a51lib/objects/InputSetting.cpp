@@ -56,15 +56,15 @@ void input_setting::OnEnumProp(prop_enum& List)
     */
 }
 
-bool input_setting::OnProperty(prop_query& I)
+bool input_setting::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
         return true;
     }
 
     int iPath = I.PushPath("Player 1\\");
     /*
-        if( g_IngamePad[0].OnProperty( I ) )
+        if( g_IngamePad[0].OnProperty(objectManager, I) )
         {
             g_IngamePad[1].SetAllLogical( g_IngamePad[0].GetLogical() );
 

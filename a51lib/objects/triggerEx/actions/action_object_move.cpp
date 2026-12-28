@@ -86,7 +86,7 @@ void action_object_move::OnEnumProp	( prop_enum& rPropList )
     actions_ex_base::OnEnumProp( rPropList );
 }
 
-bool action_object_move::OnProperty	( prop_query& rPropQuery )
+bool action_object_move::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if( m_ObjectAffecter.OnProperty( rPropQuery, "Object" ) )
@@ -98,7 +98,7 @@ bool action_object_move::OnProperty	( prop_query& rPropQuery )
     if ( rPropQuery.VarBool ( "AlignToMarker", m_bAlignToMarker ) )
         return true;
 
-    if( actions_ex_base::OnProperty( rPropQuery ) )
+    if( actions_ex_base::OnProperty(objectManager, rPropQuery) )
         return true;
   
     return false;

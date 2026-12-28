@@ -160,7 +160,7 @@ void render_inst::OnEnumProp(prop_enum& List)
 
 //=============================================================================
 
-bool render_inst::OnProperty(prop_query& I)
+bool render_inst::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     Geom* pGeom = GetGeom();
 

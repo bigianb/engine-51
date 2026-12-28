@@ -26,7 +26,7 @@ static struct path_desc : public object_desc
     virtual Object* Create(ObjectManager* om, collision_mgr*, ResourceManager* rm) { return new path(om, rm); }
 
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
 
     int GetSegmentDensityMultiplier() const
     {
@@ -61,9 +61,9 @@ void path_desc::OnEnumProp(prop_enum& List)
     List.PropEnumInt("Path\\Segment Density", "Larger number shows more detail on the path in editor", 0);
 }
 
-bool path_desc::OnProperty(prop_query& I)
+bool path_desc::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (object_desc::OnProperty(I)) {
+    if (object_desc::OnProperty(objectManager, I)) {
     } else if (I.VarInt("Path\\Segment Density", m_SegmentDensityMultiplier)) {
         return true;
     } else {
@@ -568,10 +568,10 @@ void path::OnEnumProp(prop_enum& List)
     }
 }
 
-bool path::OnProperty(prop_query& I)
+bool path::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Call base class
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
         // Reading from UI/File?
         if (I.IsRead() == false) {
             // Updating transform?

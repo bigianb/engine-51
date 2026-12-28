@@ -115,7 +115,7 @@ public:
     virtual int  GetMaterial() const  override { return MAT_TYPE_NULL; }
 
     virtual void OnEnumProp(prop_enum& rList) override;
-    virtual bool OnProperty(prop_query& rPropQuery) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     virtual void OnMove(const Vector3& NewPos) override;
     virtual void OnTransform(const Matrix4& L2W) override;

@@ -17,7 +17,7 @@ public:
     int  GetMaterial() const override { return MAT_TYPE_NULL; }
 
     void OnEnumProp(prop_enum& List) override;
-    bool OnProperty(prop_query& I) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
     void OnTransform(const Matrix4& L2W) override;
 
     bool           GetColDetails(int Key, detail_tri& Tri) override;

@@ -435,10 +435,10 @@ void actor::OnEnumProp(prop_enum& List)
 
 //=========================================================================
 
-bool actor::OnProperty(prop_query& rPropQuery)
+bool actor::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     // Call base class
-    if (Object::OnProperty(rPropQuery)) {
+    if (Object::OnProperty(objectManager, rPropQuery)) {
         // Initialize zone tracker?
         if (rPropQuery.IsVar("Base\\Position")) {
             g_ZoneMgr.InitZoneTracking(*this, m_ZoneTracker);
@@ -465,7 +465,7 @@ bool actor::OnProperty(prop_query& rPropQuery)
     // Skin?
     /*
     skin_inst& SkinInst = GetSkinInst();
-    if (SkinInst.OnProperty(rPropQuery)) {
+    if (SkinInst.OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 
@@ -491,7 +491,7 @@ bool actor::OnProperty(prop_query& rPropQuery)
     }
 */
     // Loco?
-    if ((m_pLoco) && (m_pLoco->OnProperty(rPropQuery))) {
+    if ((m_pLoco) && (m_pLoco->OnProperty(objectManager, rPropQuery))) {
         return true;
     }
 

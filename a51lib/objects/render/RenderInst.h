@@ -12,7 +12,7 @@ public:
     ~render_inst();
 
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
 
     void                StartFade(int8_t Direction, float TimeToFade);
     void                OnAdvanceLogic(float DeltaTime);

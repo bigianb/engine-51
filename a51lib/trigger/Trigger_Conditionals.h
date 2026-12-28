@@ -67,7 +67,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Base condition class, null funtionality"; }
     virtual bool              Execute(trigger_object* pParent) = 0;
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     conditional_flags         GetFlag() { return m_Flag; }
     bool                      GetElse() { return m_ElseFlag; }
     void                      SetElse(bool ElseFalg) { m_ElseFlag = ElseFalg; }
@@ -125,7 +125,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the player health against a value."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -172,7 +172,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the objects health against a value."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -220,7 +220,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks if the player has an item."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -257,7 +257,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks if player is or is not a certain strain."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -294,7 +294,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the existance state of an object."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -332,7 +332,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks a global variable state."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -385,7 +385,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the return value of an executed script."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -421,7 +421,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the return value of an executed trigger."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -457,7 +457,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Rolls a dice to see if this comes out TRUE."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -493,7 +493,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks if the triggering object is this NPC."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -529,7 +529,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks if the triggering actor has a particular item."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -565,7 +565,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Count various things in the world, NPC, or Player."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -631,7 +631,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks the current time of a global timer."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -680,7 +680,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks a internal counter of the number of times this condition has been executed."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:
@@ -729,7 +729,7 @@ public:
     virtual const char*       GetTypeInfo() { return "Checks if a certain button has been pressed."; }
     virtual bool              Execute(trigger_object* pParent);
     virtual void              OnEnumProp(prop_enum& rList);
-    virtual bool              OnProperty(prop_query& rPropQuery);
+    virtual bool              OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual const char*       GetInfo();
 
 protected:

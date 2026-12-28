@@ -58,7 +58,7 @@ void action_player_inventory::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool action_player_inventory::OnProperty(prop_query& rPropQuery)
+bool action_player_inventory::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.IsVar("Item")) {
         if (rPropQuery.IsRead()) {
@@ -101,7 +101,7 @@ bool action_player_inventory::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

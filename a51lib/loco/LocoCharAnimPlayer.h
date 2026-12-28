@@ -1,17 +1,10 @@
 #pragma once
 
-//#include "Animation\SMemMatrixCache.hpp"
 #include "LocoMotionController.h"
 #include "../animation/BasePlayer.h"
 
-//=========================================================================
-// DEFINES
-//=========================================================================
 #define LOCO_MAX_CHAR_ANIM_PLAYER_TRACKS 9
 
-//=========================================================================
-// FORWARD DELCLARATIONS
-//=========================================================================
 class loco;
 class loco_ik_solver;
 
@@ -21,9 +14,6 @@ class loco_ik_solver;
 class loco_char_anim_player : public base_player
 {
 
-    //=====================================================================
-    // PUBLIC FUNCTIONS
-    //=====================================================================
 public:
     // Constructor/destructor
     loco_char_anim_player(ResourceManager* rm);
@@ -59,16 +49,16 @@ public:
     void SetCurrAnimCycle(int Cycle);   // Sets current animation cycle
 
     // Gives access to animation tracks for reading individual yaws etc
-    loco_motion_controller&       GetCurrAnim(void);
-    loco_motion_controller&       GetBlendAnim(void);
-    const loco_motion_controller& GetCurrAnim(void) const;
-    const loco_motion_controller& GetBlendAnim(void) const;
+    loco_motion_controller&       GetCurrAnim();
+    loco_motion_controller&       GetBlendAnim();
+    const loco_motion_controller& GetCurrAnim() const;
+    const loco_motion_controller& GetBlendAnim() const;
 
     // Yaw functions
-    Radian GetFacingYaw(void) const;                // Facing yaw (blended)
-    Radian GetCurrAnimYaw(void) const;              // Current animation yaw
+    Radian GetFacingYaw() const;                // Facing yaw (blended)
+    Radian GetCurrAnimYaw() const;              // Current animation yaw
     void   SetCurrAnimYaw(Radian Yaw);              // Set current animation yaw
-    Radian GetBlendAnimYaw(void) const;             // Blend animation yaw
+    Radian GetBlendAnimYaw() const;             // Blend animation yaw
     void   SetBlendAnimYaw(Radian Yaw);             // Set blend animation yaw
     void   ApplyCurrAnimDeltaYaw(Radian DeltaYaw);  // CurrAnimYaw  += DeltaYaw
     void   ApplyBlendAnimDeltaYaw(Radian DeltaYaw); // BlendAnimYaw += DeltaYaw
@@ -78,9 +68,9 @@ public:
     void Advance(float nSeconds, Vector3& DeltaPos);
 
     // Position/speed functions
-    const Vector3& GetPosition(void) const;         // Returns world position
+    const Vector3& GetPosition() const;         // Returns world position
     void           SetPosition(const Vector3& Pos); // Sets world position
-    float          GetMovementSpeed(void);
+    float          GetMovementSpeed();
 
     // Prop functions
 
@@ -89,38 +79,38 @@ public:
     bool GetPropL2W(const char* pPropName, Matrix4& L2W);
 
     // Animation playback query functions
-    bool            IsBlending(void) const;                                 // TRUE if blending between animations
-    float           GetBlendAmount(void) const;                             // 0 = All blend track, 1 = All current track
-    bool            IsAtEnd(void) const;                                    // TRUE if anim has played or looped
-    float           GetFrame(void) const;                                   // Current frame of current track
-    int             GetCycle(void) const;                                   // Cycle count of current track
-    float           GetPrevFrame(void) const;                               // Previous frame of current track
-    int             GetPrevCycle(void) const;                               // Previous cylce count of current track
-    int             GetNFrames(void) const;                                 // # of frames in current animation
-    int             GetAnimIndex(void) const;                               // Index of current animation
-    int             GetAnimTypeIndex(void) const;                           // Index passed to "SetAnim" (may differ from actual playing index!)
-    const AnimInfo& GetAnimInfo(void) const;                                // Info for current animation
+    bool            IsBlending() const;                                 // TRUE if blending between animations
+    float           GetBlendAmount() const;                             // 0 = All blend track, 1 = All current track
+    bool            IsAtEnd() const;                                    // TRUE if anim has played or looped
+    float           GetFrame() const;                                   // Current frame of current track
+    int             GetCycle() const;                                   // Cycle count of current track
+    float           GetPrevFrame() const;                               // Previous frame of current track
+    int             GetPrevCycle() const;                               // Previous cylce count of current track
+    int             GetNFrames() const;                                 // # of frames in current animation
+    int             GetAnimIndex() const;                               // Index of current animation
+    int             GetAnimTypeIndex() const;                           // Index passed to "SetAnim" (may differ from actual playing index!)
+    const AnimInfo& GetAnimInfo() const;                                // Info for current animation
     bool            IsPlaying(const char* pAnimName, int iTrack = 0) const; // TRUE if anim is playing on track
 
     // Animation group query functions
-    const AnimGroup*  GetAnimGroup(void) const;                  // Anim group assigned to player (this may return NULL, so check it!)
-    AnimGroup::handle GetAnimGroupHandle(void);                  // Anim group handle assigned to player
-    bool              HasAnimGroup(void) const;                  // TRUE if anim group has been assigned
-    int               GetNAnims(void) const;                     // # of anims in assigned anim group
+    const AnimGroup*  GetAnimGroup() const;                  // Anim group assigned to player (this may return NULL, so check it!)
+    AnimGroup::handle GetAnimGroupHandle();                  // Anim group handle assigned to player
+    bool              HasAnimGroup() const;                  // TRUE if anim group has been assigned
+    int               GetNAnims() const;                     // # of anims in assigned anim group
     int               GetAnimIndex(const char* pAnimName) const; // Index of anim or -1 if not found
 
     // Bone query functions
-    int             GetNBones(void) const;                     // # of bones in assigned anim group
-    int             GetNActiveBones(void) const;               // # of bones to compute (LOD)
+    int             GetNBones() const;                     // # of bones in assigned anim group
+    int             GetNActiveBones() const;               // # of bones to compute (LOD)
     int             GetBoneIndex(const char* pBoneName) const; // Index of bone, or -1 if not found
     const AnimBone& GetBone(int iBone) const;                  // Info for bone
-    const Matrix4*  GetBoneL2Ws(void);                         // All bone L2W matrices
+    const Matrix4*  GetBoneL2Ws();                         // All bone L2W matrices
     const Matrix4&  GetBoneL2W(int iBone);                     // Bone L2W matrix
     Vector3         GetBonePosition(int iBone);                // Bone position
     const Vector3&  GetBoneBindPosition(int iBone) const;      // Bone bind position
 
     // Event functions
-    virtual int               GetNEvents(void);             // # of event in current animation
+    virtual int               GetNEvents();             // # of event in current animation
     virtual const anim_event& GetEvent(int iEvent);         // Animation event
     virtual bool              IsEventActive(int iEvent);    // TRUE if event should be fired
     bool                      IsEventTypeActive(int Type);  // TRUE if any event of type is active
@@ -132,7 +122,7 @@ public:
     void GetEventPositionAndRotation(int iEvent, Vector3& Position, Radian3& Rotation);
 
     // Track functions
-    void                  ClearTracks(void);                                            // Remove tracks
+    void                  ClearTracks();                                            // Remove tracks
     void                  ClearTrack(int iTrack);                                       // Remove track
     loco_anim_controller* GetTrack(int iTrack);                                         // Assigned track
     void                  SetTrack(int iTrack, loco_anim_controller* pTrackController); // Assign track
@@ -148,10 +138,10 @@ public:
     void SetYawDelta(const Radian& YawDelta);
 
     // Returns the combined bbox of all the current playing animations
-    BBox ComputeBBox(void);
+    BBox ComputeBBox();
 
     // Forces matrices to be re-computed the next time any bone query function is called
-    void DirtyCachedL2Ws(void);
+    void DirtyCachedL2Ws();
 
     //=====================================================================
     // PRIVATE FUNCTIONS
@@ -225,16 +215,10 @@ private:
     float  m_YawEndFrame;
 };
 
-//=========================================================================
-// INLINES
-//=========================================================================
-
-inline const Vector3& loco_char_anim_player::GetPosition(void) const
+inline const Vector3& loco_char_anim_player::GetPosition() const
 {
     return m_WorldPos;
 }
-
-//=========================================================================
 
 // Tells animation player about loco owner
 inline void loco_char_anim_player::SetLoco(loco* pLoco)
@@ -242,56 +226,40 @@ inline void loco_char_anim_player::SetLoco(loco* pLoco)
     m_pLoco = pLoco;
 }
 
-//=========================================================================
-
 inline void loco_char_anim_player::SetAnim(const AnimGroup::handle& hAnimGroup, const char* pAnim, float BlendTime, float Rate, uint32_t Flags)
 {
     SetAnim(hAnimGroup, GetAnimIndex(pAnim), BlendTime, Rate, Flags);
 }
 
-//=========================================================================
-
-inline loco_motion_controller& loco_char_anim_player::GetCurrAnim(void)
+inline loco_motion_controller& loco_char_anim_player::GetCurrAnim()
 {
     return m_AnimCurrTrack;
 }
 
-//=========================================================================
-
-inline loco_motion_controller& loco_char_anim_player::GetBlendAnim(void)
+inline loco_motion_controller& loco_char_anim_player::GetBlendAnim()
 {
     return m_AnimBlendTrack;
 }
 
-//=========================================================================
-
-inline const loco_motion_controller& loco_char_anim_player::GetCurrAnim(void) const
+inline const loco_motion_controller& loco_char_anim_player::GetCurrAnim() const
 {
     return m_AnimCurrTrack;
 }
 
-//=========================================================================
-
-inline const loco_motion_controller& loco_char_anim_player::GetBlendAnim(void) const
+inline const loco_motion_controller& loco_char_anim_player::GetBlendAnim() const
 {
     return m_AnimBlendTrack;
 }
 
-//=========================================================================
-
-inline Radian loco_char_anim_player::GetCurrAnimYaw(void) const
+inline Radian loco_char_anim_player::GetCurrAnimYaw() const
 {
     return m_AnimCurrTrack.GetYaw();
 }
 
-//=========================================================================
-
-inline Radian loco_char_anim_player::GetBlendAnimYaw(void) const
+inline Radian loco_char_anim_player::GetBlendAnimYaw() const
 {
     return m_AnimBlendTrack.GetYaw();
 }
-
-//=========================================================================
 
 inline void loco_char_anim_player::Advance(float nSeconds, Vector3& DeltaPos)
 {
@@ -299,16 +267,14 @@ inline void loco_char_anim_player::Advance(float nSeconds, Vector3& DeltaPos)
     Advance(nSeconds, DeltaPos, DeltaYaw);
 }
 
-//=========================================================================
-
 // Returns TRUE if anims are being blended
-inline bool loco_char_anim_player::IsBlending(void) const
+inline bool loco_char_anim_player::IsBlending() const
 {
     return (m_AnimBlendLength > 0);
 }
 
 // Returns blend amount (0 = all blend, 1=all current)
-inline float loco_char_anim_player::GetBlendAmount(void) const
+inline float loco_char_anim_player::GetBlendAmount() const
 {
     if (m_AnimBlendLength > 0) {
         return m_AnimBlendFrame / m_AnimBlendLength;
@@ -317,9 +283,7 @@ inline float loco_char_anim_player::GetBlendAmount(void) const
     }
 }
 
-//=========================================================================
-
-inline bool loco_char_anim_player::IsAtEnd(void) const
+inline bool loco_char_anim_player::IsAtEnd() const
 {
     // Keep logic happy if waiting for a request
     if (m_bRequest) {
@@ -329,44 +293,32 @@ inline bool loco_char_anim_player::IsAtEnd(void) const
     return m_AnimCurrTrack.IsAtEnd();
 }
 
-//=========================================================================
-
-inline float loco_char_anim_player::GetFrame(void) const
+inline float loco_char_anim_player::GetFrame() const
 {
     return m_AnimCurrTrack.GetFrame();
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetCycle(void) const
+inline int loco_char_anim_player::GetCycle() const
 {
     return m_AnimCurrTrack.GetCycle();
 }
 
-//=========================================================================
-
-inline float loco_char_anim_player::GetPrevFrame(void) const
+inline float loco_char_anim_player::GetPrevFrame() const
 {
     return m_AnimCurrTrack.GetPrevFrame();
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetPrevCycle(void) const
+inline int loco_char_anim_player::GetPrevCycle() const
 {
     return m_AnimCurrTrack.GetPrevCycle();
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetNFrames(void) const
+inline int loco_char_anim_player::GetNFrames() const
 {
     return m_AnimCurrTrack.GetNFrames();
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetAnimIndex(void) const
+inline int loco_char_anim_player::GetAnimIndex() const
 {
     // Keep the logic happy if waiting for a request
     if (m_bRequest) {
@@ -376,9 +328,7 @@ inline int loco_char_anim_player::GetAnimIndex(void) const
     return m_AnimCurrTrack.GetAnimIndex();
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetAnimTypeIndex(void) const
+inline int loco_char_anim_player::GetAnimTypeIndex() const
 {
     // Keep the logic happy if waiting for a request
     if (m_bRequest) {
@@ -388,14 +338,10 @@ inline int loco_char_anim_player::GetAnimTypeIndex(void) const
     return m_AnimCurrTrack.GetAnimTypeIndex();
 }
 
-//=========================================================================
-
-inline const AnimInfo& loco_char_anim_player::GetAnimInfo(void) const
+inline const AnimInfo& loco_char_anim_player::GetAnimInfo() const
 {
     return m_AnimCurrTrack.GetAnimInfo();
 }
-
-//=========================================================================
 
 inline bool loco_char_anim_player::IsPlaying(const char* pAnimName, int iTrack) const
 {
@@ -403,38 +349,28 @@ inline bool loco_char_anim_player::IsPlaying(const char* pAnimName, int iTrack) 
     return ((loco_anim_controller*)m_Track[iTrack])->IsPlaying(pAnimName);
 }
 
-//=========================================================================
-
-inline const AnimGroup* loco_char_anim_player::GetAnimGroup(void) const
+inline const AnimGroup* loco_char_anim_player::GetAnimGroup() const
 {
     AnimGroup* pGroup = (AnimGroup*)m_hAnimGroup.getPointer();
     assert(pGroup);
     return pGroup;
 }
 
-//=========================================================================
-
-inline AnimGroup::handle loco_char_anim_player::GetAnimGroupHandle(void)
+inline AnimGroup::handle loco_char_anim_player::GetAnimGroupHandle()
 {
     return m_hAnimGroup;
 }
 
-//=========================================================================
-
-inline bool loco_char_anim_player::HasAnimGroup(void) const
+inline bool loco_char_anim_player::HasAnimGroup() const
 {
     return (m_hAnimGroup.getPointer() != nullptr);
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetNAnims(void) const
+inline int loco_char_anim_player::GetNAnims() const
 {
     const AnimGroup* pAnimGroup = GetAnimGroup();
     return pAnimGroup ? pAnimGroup->GetNAnims() : 0;
 }
-
-//=========================================================================
 
 inline int loco_char_anim_player::GetAnimIndex(const char* pAnimName) const
 {
@@ -443,38 +379,30 @@ inline int loco_char_anim_player::GetAnimIndex(const char* pAnimName) const
     return Index;
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetNBones(void) const
+inline int loco_char_anim_player::GetNBones() const
 {
     const AnimGroup* pAnimGroup = GetAnimGroup();
     return pAnimGroup ? pAnimGroup->GetNBones() : 0;
 }
 
-//=========================================================================
-
-inline int loco_char_anim_player::GetNActiveBones(void) const
+inline int loco_char_anim_player::GetNActiveBones() const
 {
     return m_nActiveBones;
 }
-
-//=========================================================================
 
 inline int loco_char_anim_player::GetBoneIndex(const char* pBoneName) const
 {
     return GetAnimGroup()->GetBoneIndex(pBoneName);
 }
 
-//=========================================================================
 
 inline const AnimBone& loco_char_anim_player::GetBone(int iBone) const
 {
     return GetAnimGroup()->GetBone(iBone);
 }
 
-//=========================================================================
 
-inline const Matrix4* loco_char_anim_player::GetBoneL2Ws(void)
+inline const Matrix4* loco_char_anim_player::GetBoneL2Ws()
 {
     return GetCachedL2Ws();
 }

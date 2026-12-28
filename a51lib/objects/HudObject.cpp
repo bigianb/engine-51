@@ -149,12 +149,12 @@ void HudObject::OnEnumProp(prop_enum& List)
     List.PropEnumBool("Hud\\Timer\\Timer In Critical State", "Set Timer to a Warning State. Flash Timer Text and render it RED", PROP_TYPE_EXPOSE);
 }
 
-bool HudObject::OnProperty(prop_query& rPropQuery)
+bool HudObject::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //----------------------------------------------------------------------
     // Base Object.
     //----------------------------------------------------------------------
-    if (Object::OnProperty(rPropQuery)) {
+    if (Object::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 
@@ -162,7 +162,7 @@ bool HudObject::OnProperty(prop_query& rPropQuery)
     /*
     for( int i = 0; i < HUD_ELEMENT_NUM_ELEMENTS; i++ )
     {
-        if( m_PlayerHuds[ 0 ].m_HudComponents[ i ]->OnProperty( rPropQuery ) )
+        if( m_PlayerHuds[ 0 ].m_HudComponents[ i ]->OnProperty(objectManager, rPropQuery) )
         {
             return true;
         }

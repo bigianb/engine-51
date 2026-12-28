@@ -163,9 +163,9 @@ void action_affect_global::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool action_affect_global::OnProperty(prop_query& rPropQuery)
+bool action_affect_global::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

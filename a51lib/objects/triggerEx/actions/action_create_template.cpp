@@ -95,7 +95,7 @@ void action_create_template::OnEnumProp	( prop_enum& rPropList )
     actions_ex_base::OnEnumProp( rPropList );
 }
 
-bool action_create_template::OnProperty	( prop_query& rPropQuery )
+bool action_create_template::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 { 
     if ( rPropQuery.IsVar( "TemplateBPX" ) )
     {
@@ -153,7 +153,7 @@ bool action_create_template::OnProperty	( prop_query& rPropQuery )
         return true;
     }
     
-    if( actions_ex_base::OnProperty( rPropQuery ) )
+    if( actions_ex_base::OnProperty(objectManager, rPropQuery) )
         return true;
   
     return false;

@@ -92,7 +92,7 @@ public:
     virtual int  GetMaterial() const override{ return MAT_TYPE_FLESH; }
 
     virtual void OnEnumProp(prop_enum& List) override;
-    virtual bool OnProperty(prop_query& I) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
     void         ValidatePosition();
 
     virtual void OnLoad(text_in& TextIn) override;

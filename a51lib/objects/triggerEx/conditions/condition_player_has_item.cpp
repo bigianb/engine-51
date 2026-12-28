@@ -57,7 +57,7 @@ void condition_player_has_item::OnEnumProp(prop_enum& rPropList)
     conditional_ex_base::OnEnumProp(rPropList);
 }
 
-bool condition_player_has_item::OnProperty(prop_query& rPropQuery)
+bool condition_player_has_item::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarInt("Code", m_Code)) {
         return true;
@@ -97,7 +97,7 @@ bool condition_player_has_item::OnProperty(prop_query& rPropQuery)
         }
     }
 
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

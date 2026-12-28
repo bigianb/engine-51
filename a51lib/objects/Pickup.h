@@ -51,7 +51,7 @@ public:
     virtual void OnActivate(bool Flag);
     virtual BBox GetLocalBBox() const;
     virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
     virtual void OnRender();
     virtual void OnColCheck();

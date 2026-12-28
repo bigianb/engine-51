@@ -474,12 +474,14 @@ void prop_query::SetVarString(const char* pData, int MaxStrLen)
     strsavecpy((char*)m_pData, pData, MaxStrLen);
     m_MaxStringLength = MaxStrLen;
 }
+
 void prop_query::SetVarString(const std::string& pData, int MaxStrLen)
 {
     assert(PROP_TYPE_STRING == GetQueryType());
     strsavecpy((char*)m_pData, pData.c_str(), MaxStrLen);
     m_MaxStringLength = MaxStrLen;
 }
+
 void prop_query::SetVarButton(const char* pData)
 {
     assert(PROP_TYPE_BUTTON == GetQueryType());

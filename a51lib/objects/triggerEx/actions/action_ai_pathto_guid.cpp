@@ -45,9 +45,9 @@ void action_ai_pathto_guid::OnEnumProp(prop_enum& rPropList)
     }
 }
 
-bool action_ai_pathto_guid::OnProperty(prop_query& rPropQuery)
+bool action_ai_pathto_guid::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (action_ai_base::OnProperty(rPropQuery)) {
+    if (action_ai_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

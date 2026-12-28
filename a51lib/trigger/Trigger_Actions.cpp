@@ -278,7 +278,7 @@ void actions_base::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool actions_base::OnProperty(prop_query& rPropQuery)
+bool actions_base::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarBool("Else", m_ElseFlag)) {
         return true;

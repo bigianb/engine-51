@@ -101,7 +101,7 @@ public:
     //Property system implementation for saving and loading ...
 
     virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
     virtual void OnEnumPropInternal(prop_enum& rList);
     virtual bool OnPropertyInternal(prop_query& rPropQuery);

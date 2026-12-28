@@ -123,7 +123,7 @@ public:
     virtual bool   CanReload       ( void )            { return true; }
 //    virtual void    OnEntityProximity ( guid* EntityGuids , int EntityCount ) { (void)EntityGuids; (void)EntityCount; }    
     virtual void    OnEnumProp      ( prop_enum&    List )          {          }
-    virtual bool   OnProperty      ( prop_query&   I    )          { return false; }
+    virtual bool   OnProperty(ObjectManager* objectManager, prop_query&   I)          { return false; }
     virtual void            OnGrenadeAlert  ( alert_package& Package );
     virtual void    OnRequestCoverFire( alert_package& Package )    { }
     

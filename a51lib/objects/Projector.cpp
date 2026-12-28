@@ -122,9 +122,9 @@ void projector_obj::OnEnumProp(prop_enum& List)
     List.PropEnumExternal("Projector\\Texture", "Resource\0xbmp\0", "Resource File", PROP_TYPE_MUST_ENUM);
 }
 
-bool projector_obj::OnProperty(prop_query& I)
+bool projector_obj::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
     } else if (I.IsVar("Projector\\Texture")) {
         // External
         if (I.IsRead()) {

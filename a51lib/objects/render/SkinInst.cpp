@@ -155,9 +155,9 @@ void skin_inst::OnEnumProp( prop_enum& List )
 
 //=============================================================================
 
-bool skin_inst::OnProperty( prop_query& I )
+bool skin_inst::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if( render_inst::OnProperty( I ) )
+    if( render_inst::OnProperty(objectManager, I) )
         return( true );
 
      // External

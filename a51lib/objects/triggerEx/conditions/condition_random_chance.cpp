@@ -21,9 +21,9 @@ void condition_random_chance::OnEnumProp(prop_enum& rPropList)
     conditional_ex_base::OnEnumProp(rPropList);
 }
 
-bool condition_random_chance::OnProperty(prop_query& rPropQuery)
+bool condition_random_chance::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

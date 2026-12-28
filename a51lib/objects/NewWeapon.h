@@ -202,7 +202,7 @@ public:
     //=========================================================================
 
     void OnEnumProp(prop_enum& list) override;
-    bool OnProperty(prop_query& rPropQuery) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     //These fire weapon functions are dispatch functions...
     void SetTarget(guid TargetGuid) { m_TargetGuid = TargetGuid; }
@@ -422,7 +422,7 @@ public:
         ammo(ResourceManager* = nullptr);
 
         void OnEnumProp(prop_enum& List);
-        bool OnProperty(prop_query& rPropQuery);
+        bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
         int m_AmmoAmount;        //Amount of ammo.
         int m_AmmoMax;           //Maximum amount of ammo.

@@ -35,7 +35,7 @@ void response_list::OnEnumProp(prop_enum& List)
     List.PropEnumBool("ResponseList\\Invincible", "Ignore all pain and damage and stick to tasks. (use with caution)", 0);
 }
 
-bool response_list::OnProperty(prop_query& I)
+bool response_list::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     if (I.IsVar("ResponseList\\IgnoreAttacks")) {
         if (I.IsRead()) {

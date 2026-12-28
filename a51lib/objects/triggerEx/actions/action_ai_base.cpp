@@ -103,7 +103,7 @@ void action_ai_base::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool action_ai_base::OnProperty(prop_query& rPropQuery)
+bool action_ai_base::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (m_TriggerGuid) {
         //guid specific fields
@@ -117,12 +117,12 @@ bool action_ai_base::OnProperty(prop_query& rPropQuery)
         if (rPropQuery.VarBool("Must Succeed", m_bMustSucceed)) {
             return true;
         }
-        if (m_ResponseFlags.OnProperty(rPropQuery)) {
+        if (m_ResponseFlags.OnProperty(objectManager, rPropQuery)) {
             return true;
         }
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
     return false;

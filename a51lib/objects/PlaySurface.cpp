@@ -189,16 +189,16 @@ void play_surface::OnEnumProp(prop_enum& List)
 
 //=============================================================================
 
-bool play_surface::OnProperty(prop_query& I)
+bool play_surface::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // HACK: fix this later!
     SetFlagBits(GetFlagBits() | FLAG_DIRTY_TRANSLATION);
 
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
         return (true);
     }
 
-    if (m_Inst.OnProperty(I)) {
+    if (m_Inst.OnProperty(objectManager, I)) {
         return (true);
     }
 

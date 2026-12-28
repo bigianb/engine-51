@@ -1029,7 +1029,7 @@ protected:
     
 public:
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
 
     
     // Public static data

@@ -51,7 +51,7 @@ bool condition_check_property::Execute(guid TriggerGuid)
                 prop_query pqRead;
                 Radian     RadianVal = 0.0f;
                 pqRead.RQueryAngle(g_StringMgr.GetString(m_PropertyName).c_str(), RadianVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(m_pParent->objectManager, pqRead)) {
                     Radian& RadianCheck = *((float*)&m_VarRaw);
 
                     switch (m_Code) {
@@ -75,7 +75,7 @@ bool condition_check_property::Execute(guid TriggerGuid)
                 prop_query pqRead;
                 float      FloatVal = 0.0f;
                 pqRead.RQueryFloat(g_StringMgr.GetString(m_PropertyName).c_str(), FloatVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(m_pParent->objectManager, pqRead)) {
                     float& FloatCheck = *((float*)&m_VarRaw);
 
                     switch (m_Code) {
@@ -99,7 +99,7 @@ bool condition_check_property::Execute(guid TriggerGuid)
                 prop_query pqRead;
                 int        IntVal = 0;
                 pqRead.RQueryInt(g_StringMgr.GetString(m_PropertyName).c_str(), IntVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(m_pParent->objectManager, pqRead)) {
                     int& IntCheck = *((int*)&m_VarRaw);
 
                     switch (m_Code) {
@@ -123,7 +123,7 @@ bool condition_check_property::Execute(guid TriggerGuid)
                 prop_query pqRead;
                 bool       BoolVal = false;
                 pqRead.RQueryBool(g_StringMgr.GetString(m_PropertyName).c_str(), BoolVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(m_pParent->objectManager, pqRead)) {
                     bool& BoolCheck = *((bool*)&m_VarRaw);
 
                     switch (m_Code) {
@@ -140,7 +140,7 @@ bool condition_check_property::Execute(guid TriggerGuid)
                     prop_query pqRead;
                     char       strData[64]; // IJB fixme
                     pqRead.RQueryEnum(g_StringMgr.GetString(m_PropertyName).c_str(), strData);
-                    if (pObject->OnProperty(pqRead)) {
+                    if (pObject->OnProperty(m_pParent->objectManager, pqRead)) {
                         switch (m_Code) {
                         case PCOMP_CODE_EQUAL:
                             return (strcmp(g_StringMgr.GetString(m_RawString).c_str(), strData) == 0);
@@ -212,14 +212,14 @@ void condition_check_property::OnEnumProp(prop_enum& rPropList)
     conditional_ex_base::OnEnumProp(rPropList);
 }
 
-bool condition_check_property::OnProperty(prop_query& rPropQuery)
+bool condition_check_property::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_ObjectAffecter.OnProperty(rPropQuery, "Object")) {
         return true;
     }
 
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

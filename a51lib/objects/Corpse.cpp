@@ -985,10 +985,10 @@ void corpse::OnEnumProp(prop_enum& List)
 
 //===============================================================================
 
-bool corpse::OnProperty(prop_query& I)
+bool corpse::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Call base class
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
         // Initialize zone tracker?
         if (I.IsVar("Base\\Position")) {
             g_ZoneMgr.InitZoneTracking(*this, m_ZoneTracker);
@@ -1114,7 +1114,7 @@ bool corpse::OnProperty(prop_query& I)
 
     // Geometry
     /* IJB
-    if (GetSkinInst().OnProperty(I)) {
+    if (GetSkinInst().OnProperty(objectManager, I)) {
         return true;
     }
 */

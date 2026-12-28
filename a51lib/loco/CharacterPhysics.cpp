@@ -921,7 +921,7 @@ void character_physics::OnEnumProp(prop_enum& List)
 
 //=========================================================================
 
-bool character_physics::OnProperty(prop_query& I)
+bool character_physics::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     if (I.VarBool("CharacterPhysics\\IsCollided", m_bNavCollided)) {
     } else if (I.VarBool("CharacterPhysics\\IsFalling", m_bFallMode)) {

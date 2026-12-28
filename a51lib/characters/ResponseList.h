@@ -19,7 +19,7 @@ struct response_list
 
     response_list() { m_ResponseFlags = RF_IGNORE_ATTACKS | RF_IGNORE_SIGHT | RF_IGNORE_SOUND | RF_IGNORE_ALERTS; }
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
     void         AddFlags(uint32_t newFlags);
     void         RemoveFlags(uint32_t newFlags);
     bool         HasFlags(uint32_t newFlags);

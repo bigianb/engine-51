@@ -46,9 +46,9 @@ void trigger_meta_goto::OnEnumProp(prop_enum& rPropList)
     trigger_meta_base::OnEnumProp(rPropList);
 }
 
-bool trigger_meta_goto::OnProperty(prop_query& rPropQuery)
+bool trigger_meta_goto::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (trigger_meta_base::OnProperty(rPropQuery)) {
+    if (trigger_meta_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

@@ -30,7 +30,7 @@ public:
     virtual bool Execute(float DeltaTime) override;
 
     virtual void OnEnumProp(prop_enum& rList) override;
-    virtual bool OnProperty(prop_query& rPropQuery) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
     virtual void OnActivate(bool Flag) override;
 
     virtual ai_action_types GetAIActionType() = 0;

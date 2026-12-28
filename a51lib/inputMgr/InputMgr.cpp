@@ -252,7 +252,7 @@ void input_pad::OnEnumProp(prop_enum& List)
     }
 }
 
-bool input_pad::OnProperty(prop_query& I)
+bool input_pad::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     bool Boolean;
 

@@ -14,7 +14,7 @@ public:
 
     virtual bool Execute(guid TriggerGuid);
     virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
 protected:
     float m_RandomPercent; // Random Chance of a True event...

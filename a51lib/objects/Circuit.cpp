@@ -54,7 +54,7 @@ void circuit::OnEnumProp( prop_enum& List )
     List.PropEnumInt( "Circuit\\Init(1)", "Startup values.", Flags );
 }
 
-bool circuit::OnProperty( prop_query& Query )
+bool circuit::OnProperty(ObjectManager* objectManager, prop_query& Query)
 {
     if( Query.VarInt( "Circuit\\Init(0)", m_CircuitInit[0] ) ||
         Query.VarInt( "Circuit\\Init(1)", m_CircuitInit[1] ) )

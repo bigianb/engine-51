@@ -56,7 +56,7 @@ void object_desc::OnEnumProp(prop_enum& List)
 
 //==============================================================================
 
-bool object_desc::OnProperty(prop_query& I)
+bool object_desc::OnProperty(ObjectManager*, prop_query& I)
 {
     int Type = (int)m_Type;
     if (I.VarString("ObjectDesc\\TypeName", (char*)m_pTypeName, 256)) {

@@ -93,10 +93,10 @@ void action_music_intensity::OnEnumProp(prop_enum& rPropList)
     actions_ex_base::OnEnumProp(rPropList);
 }
 
-bool action_music_intensity::OnProperty(prop_query& rPropQuery)
+bool action_music_intensity::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

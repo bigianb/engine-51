@@ -25,7 +25,7 @@ public:
     virtual const char* GetTypeInfo(void) { return "Takes control of the players viewpoint."; }
     virtual void        Execute(trigger_object* pParent);
     virtual void        OnEnumProp(prop_enum& rList);
-    virtual bool        OnProperty(prop_query& rPropQuery);
+    virtual bool        OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
     virtual void OnRender(void);
 

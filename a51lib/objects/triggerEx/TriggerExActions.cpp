@@ -306,7 +306,7 @@ void actions_ex_base::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool actions_ex_base::OnProperty(prop_query& rPropQuery)
+bool actions_ex_base::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (m_TriggerGuid) {
         if (rPropQuery.VarBool("ElseFlag", m_ElseFlag)) {

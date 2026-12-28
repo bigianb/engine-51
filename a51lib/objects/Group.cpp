@@ -105,10 +105,10 @@ void group::OnEnumProp(prop_enum& List)
 
 //=============================================================================
 
-bool group::OnProperty(prop_query& I)
+bool group::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Call base class
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
         return true;
     } else if (I.IsVar("Group\\Child Count")) {
         if (I.IsRead()) {

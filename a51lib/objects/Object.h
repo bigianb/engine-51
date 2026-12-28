@@ -347,7 +347,7 @@ public:
     virtual void OnTransform(const Matrix4& L2W);
     virtual void OnTriggerTransform(const Matrix4& L2W);
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
     virtual void OnLoad(text_in& TextIn);
     virtual void OnPaste(const std::vector<prop_container>& Container);
 

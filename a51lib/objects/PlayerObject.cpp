@@ -3496,7 +3496,7 @@ bool player::OnStrainControlProperty(prop_query& I)
 
 //===========================================================================
 
-bool player::OnProperty(prop_query& rPropQuery)
+bool player::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarBool("Player\\Can Die", m_bCanDie)) {
         return true;
@@ -3648,7 +3648,7 @@ bool player::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (Object::OnProperty(rPropQuery)) {
+    if (Object::OnProperty(objectManager, rPropQuery)) {
         if (rPropQuery.IsVar("Base\\Position")) {
             if (rPropQuery.IsRead()) {
                 m_PositionOfLastSafeSpot = GetPosition();
@@ -3775,7 +3775,7 @@ bool player::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (actor::OnProperty(rPropQuery)) {
+    if (actor::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 
@@ -3798,11 +3798,11 @@ bool player::OnProperty(prop_query& rPropQuery)
 
 bool player::OnStrainProperty(prop_query& rPropQuery)
 {
-    if (m_Skin.OnProperty(rPropQuery)) {
+    if (m_Skin.OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 
-    if (m_Physics.OnProperty(rPropQuery)) {
+    if (m_Physics.OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

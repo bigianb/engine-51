@@ -436,7 +436,7 @@ void var_mngr::OnEnumProp ( prop_enum&   rPropList )
 
 //=========================================================================
 
-bool var_mngr::OnProperty ( prop_query&  rPropQuery )
+bool var_mngr::OnProperty(ObjectManager* objectManager, prop_query&  rPropQuery)
 {
     int iHeader = rPropQuery.PushPath( "Global Variables\\Variables\\" );        
     

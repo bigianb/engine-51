@@ -125,7 +125,7 @@ bool Object::HandleAttribute(prop_query& I, const char* PropName, uint32_t AttrB
 
 //==============================================================================
 
-bool Object::OnProperty(prop_query& I)
+bool Object::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     //
     // All properties should begin with Base!

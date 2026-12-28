@@ -135,11 +135,11 @@ void rigid_inst::OnEnumProp(prop_enum& List)
     List.PropEnumInt("RenderInst\\nColors", "nColors", PROP_TYPE_INT | PROP_TYPE_DONT_SHOW);
 }
 
-bool rigid_inst::OnProperty(prop_query& I)
+bool rigid_inst::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     static uint32_t Count = 0;
     Count++;
-    if (render_inst::OnProperty(I)) {
+    if (render_inst::OnProperty(objectManager, I)) {
         return true;
     }
 

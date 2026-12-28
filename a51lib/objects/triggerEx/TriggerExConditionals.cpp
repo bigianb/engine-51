@@ -161,7 +161,7 @@ void conditional_ex_base::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool conditional_ex_base::OnProperty(prop_query& rPropQuery)
+bool conditional_ex_base::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.IsVar("OrderOptions\\Index")) {
         assert(m_pParent);

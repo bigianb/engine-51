@@ -803,15 +803,15 @@ void lore_object::OnEnumProp(prop_enum& List)
 
 //=========================================================================
 
-xbool lore_object::OnProperty(prop_query& rPropQuery)
+xbool lore_object::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (object::OnProperty(rPropQuery)) {
+    if (object::OnProperty(objectManager, rPropQuery)) {
         return TRUE;
     }
 
     // Rigid inst?
     if (rPropQuery.IsSimilarPath("RenderInst")) {
-        if (m_RigidInst.OnProperty(rPropQuery)) {
+        if (m_RigidInst.OnProperty(objectManager, rPropQuery)) {
             if (rPropQuery.IsVar("RenderInst\\File")) {
                 if (!rPropQuery.IsRead()) {
                     OnTransform(GetL2W());

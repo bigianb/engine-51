@@ -111,7 +111,7 @@ public:
     virtual void        OnRender            ( void );
    
     virtual void        OnEnumProp          ( prop_enum&    List ) ;
-    virtual bool       OnProperty          ( prop_query&   rPropQuery ) ;
+    virtual bool       OnProperty(ObjectManager* objectManager, prop_query&   rPropQuery) ;
 
     virtual bool       IgnorePain          ( const pain& Pain )        { return m_TriggerData.m_ResponseList.HasFlags(response_list::RF_INVINCIBLE); }
     virtual bool       IgnoreAlerts        ( void )                    { return m_TriggerData.m_ResponseList.HasFlags(response_list::RF_IGNORE_ALERTS); }    

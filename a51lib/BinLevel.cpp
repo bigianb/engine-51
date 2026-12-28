@@ -71,7 +71,7 @@ void BinLevel::loadLevel(ObjectManager* objectManager, const uint8_t* binLevelDa
                     //set all the objects properties
                     for (int k = object.iProperty; k < (object.iProperty + object.nProperty); k++) {
                         auto& property = properties[k];
-                        AddPropertyToObject(bs, property, playerObject);
+                        AddPropertyToObject(objectManager, bs, property, playerObject);
                     }
                     playerObject->LoadEnd();
 
@@ -109,7 +109,7 @@ void BinLevel::loadLevel(ObjectManager* objectManager, const uint8_t* binLevelDa
                 int endCursor = bs.getCursor();
                 bs.setCursor(saveCursor);
 */                
-                AddPropertyToObject(bs, property, pObject);
+                AddPropertyToObject(objectManager, bs, property, pObject);
 //                assert(bs.getCursor() == endCursor);
 
             }
@@ -157,7 +157,7 @@ void BinLevel::ClearData(bool clearDictionary)
     bitstreamData = nullptr;
 }
 
-void BinLevel::AddPropertyToObject(Bitstream& bs, PropertyEntry& pe, Object* pObject)
+void BinLevel::AddPropertyToObject(ObjectManager* objectManager, Bitstream& bs, PropertyEntry& pe, Object* pObject)
 {
     prop_query pq;
     char       cData[256];
@@ -167,72 +167,72 @@ void BinLevel::AddPropertyToObject(Bitstream& bs, PropertyEntry& pe, Object* pOb
     {
         bs.readString(cData, 255);
         pq.WQueryExternal(dictionary[pe.nameIndex].c_str(), cData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_BUTTON:
     {
         bs.readString(cData, 255);
         pq.WQueryButton(dictionary[pe.nameIndex].c_str(), cData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_FILENAME:
     {
         bs.readString(cData, 255);
         pq.WQueryFileName(dictionary[pe.nameIndex].c_str(), cData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_ENUM:
     {
         bs.readString(cData, 255);
         pq.WQueryEnum(dictionary[pe.nameIndex].c_str(), cData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_STRING:
     {
         bs.readString(cData, 255);
         pq.WQueryString(dictionary[pe.nameIndex].c_str(), cData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_FLOAT:
     {
         float fData;
         bs.readF32(fData);
         pq.WQueryFloat(dictionary[pe.nameIndex].c_str(), fData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_INT:
     {
         int32_t nData;
         bs.readS32(nData);
         pq.WQueryInt(dictionary[pe.nameIndex].c_str(), nData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_BOOL:
     {
         bool bData = bs.readFlag();
         pq.WQueryBool(dictionary[pe.nameIndex].c_str(), bData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_VECTOR3:
     {
         Vector3 v3Data;
         bs.readVector(v3Data);
         pq.WQueryVector3(dictionary[pe.nameIndex].c_str(), v3Data);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_ANGLE:
     {
         Radian rData;
         bs.readF32(rData);
         pq.WQueryAngle(dictionary[pe.nameIndex].c_str(), rData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_ROTATION:
     {
         Radian3 r3Data;
         bs.readRadian3(r3Data);
         pq.WQueryRotation(dictionary[pe.nameIndex].c_str(), r3Data);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_BBOX:
     {
@@ -240,21 +240,21 @@ void BinLevel::AddPropertyToObject(Bitstream& bs, PropertyEntry& pe, Object* pOb
         bs.readVector(bbData.min);
         bs.readVector(bbData.max);
         pq.WQueryBBox(dictionary[pe.nameIndex].c_str(), bbData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_COLOR:
     {
         Colour xcData;
         bs.readColor(xcData);
         pq.WQueryColor(dictionary[pe.nameIndex].c_str(), xcData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     case PROP_TYPE_GUID:
     {
         uint64_t gData;
         bs.readU64(gData);
         pq.WQueryGUID(dictionary[pe.nameIndex].c_str(), gData);
-        pObject->OnProperty(pq);
+        pObject->OnProperty(objectManager, pq);
     } break;
     default:
         std::cerr << "Unknown property type: " << pe.type << std::endl;

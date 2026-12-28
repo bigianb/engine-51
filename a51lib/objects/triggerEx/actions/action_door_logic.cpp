@@ -43,7 +43,7 @@ void action_door_logic::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool action_door_logic::OnProperty(prop_query& rPropQuery)
+bool action_door_logic::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_ObjectAffecter.OnProperty(rPropQuery, "Door")) {
@@ -85,7 +85,7 @@ bool action_door_logic::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

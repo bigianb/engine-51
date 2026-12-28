@@ -35,5 +35,12 @@ struct Radian3
         roll = 0.0f;
     }
 
+    float Difference(const Radian3& R) const
+    {
+        return (pitch - R.pitch) * (pitch - R.pitch) +
+               (yaw - R.yaw) * (yaw - R.yaw) +
+               (roll - R.roll) * (roll - R.roll);
+    }
+
     Radian pitch, yaw, roll;
 };

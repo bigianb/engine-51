@@ -55,7 +55,7 @@ bool action_set_property::Execute(float DeltaTime)
                 prop_query pqRead;
                 Radian     RadianVal = 0.0f;
                 pqRead.RQueryAngle(g_StringMgr.GetString(m_PropertyName).c_str(), RadianVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(objectManager, pqRead)) {
                     Radian& RadianMod = m_VarRaw.m_Float;
 
                     switch (m_Code) {
@@ -76,7 +76,7 @@ bool action_set_property::Execute(float DeltaTime)
 
                     prop_query pqWrite;
                     pqWrite.WQueryAngle(g_StringMgr.GetString(m_PropertyName).c_str(), RadianVal);
-                    if (pObject->OnProperty(pqWrite)) {
+                    if (pObject->OnProperty(objectManager, pqWrite)) {
                         return true;
                     }
                 }
@@ -86,7 +86,7 @@ bool action_set_property::Execute(float DeltaTime)
                 prop_query pqRead;
                 float      FloatVal = 0.0f;
                 pqRead.RQueryFloat(g_StringMgr.GetString(m_PropertyName).c_str(), FloatVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(objectManager, pqRead)) {
                     float& FloatMod = m_VarRaw.m_Float;
 
                     switch (m_Code) {
@@ -107,7 +107,7 @@ bool action_set_property::Execute(float DeltaTime)
 
                     prop_query pqWrite;
                     pqWrite.WQueryFloat(g_StringMgr.GetString(m_PropertyName).c_str(), FloatVal);
-                    if (pObject->OnProperty(pqWrite)) {
+                    if (pObject->OnProperty(objectManager, pqWrite)) {
                         bRet = true;
                         continue;
                     }
@@ -118,7 +118,7 @@ bool action_set_property::Execute(float DeltaTime)
                 prop_query pqRead;
                 int        IntVal = 0;
                 pqRead.RQueryInt(g_StringMgr.GetString(m_PropertyName).c_str(), IntVal);
-                if (pObject->OnProperty(pqRead)) {
+                if (pObject->OnProperty(objectManager, pqRead)) {
                     int& IntMod = m_VarRaw.m_Integer;
 
                     switch (m_Code) {
@@ -139,7 +139,7 @@ bool action_set_property::Execute(float DeltaTime)
 
                     prop_query pqWrite;
                     pqWrite.WQueryInt(g_StringMgr.GetString(m_PropertyName).c_str(), IntVal);
-                    if (pObject->OnProperty(pqWrite)) {
+                    if (pObject->OnProperty(objectManager, pqWrite)) {
                         bRet = true;
                         continue;
                     }
@@ -150,7 +150,7 @@ bool action_set_property::Execute(float DeltaTime)
                 bool&      BoolValue = m_VarRaw.m_Bool;
                 prop_query pqWrite;
                 pqWrite.WQueryBool(g_StringMgr.GetString(m_PropertyName).c_str(), BoolValue);
-                if (pObject->OnProperty(pqWrite)) {
+                if (pObject->OnProperty(objectManager, pqWrite)) {
                     bRet = true;
                     continue;
                 }
@@ -160,7 +160,7 @@ bool action_set_property::Execute(float DeltaTime)
                 guid       GuidValue = m_GuidVar.GetGuid();
                 prop_query pqWrite;
                 pqWrite.WQueryGUID(g_StringMgr.GetString(m_PropertyName).c_str(), GuidValue);
-                if (pObject->OnProperty(pqWrite)) {
+                if (pObject->OnProperty(objectManager, pqWrite)) {
                     bRet = true;
                     continue;
                 }
@@ -170,7 +170,7 @@ bool action_set_property::Execute(float DeltaTime)
                 if (m_RawString != -1) {
                     prop_query pqWrite;
                     pqWrite.WQueryEnum(g_StringMgr.GetString(m_PropertyName).c_str(), g_StringMgr.GetString(m_RawString).c_str());
-                    if (pObject->OnProperty(pqWrite)) {
+                    if (pObject->OnProperty(objectManager, pqWrite)) {
                         bRet = true;
                         continue;
                     }
@@ -180,7 +180,7 @@ bool action_set_property::Execute(float DeltaTime)
             {
                 prop_query pqWrite;
                 pqWrite.WQueryButton(g_StringMgr.GetString(m_PropertyName).c_str(), g_StringMgr.GetString(m_PropertyName).c_str());
-                if (pObject->OnProperty(pqWrite)) {
+                if (pObject->OnProperty(objectManager, pqWrite)) {
                     bRet = true;
                     continue;
                 }
@@ -261,14 +261,14 @@ void action_set_property::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool action_set_property::OnProperty(prop_query& rPropQuery)
+bool action_set_property::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_ObjectAffecter.OnProperty(rPropQuery, "Object")) {
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

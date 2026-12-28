@@ -76,7 +76,7 @@ public:
     virtual const char*  GetTypeInfo() { return "Base action class, null funtionality"; }
     virtual void         Execute(trigger_object* pParent) = 0;
     virtual void         OnEnumProp(prop_enum& rList);
-    virtual bool         OnProperty(prop_query& rPropQuery);
+    virtual bool         OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual void         OnRender() { /*no-op*/ }
 
     bool GetElse(void) { return m_ElseFlag; }
@@ -170,9 +170,9 @@ void	            example_class::OnEnumProp ( prop_enum& rPropList )
 
 //=========================================================================
 
-xbool	            example_class::OnProperty ( prop_query& rPropQuery )
+xbool	            example_class::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if( actions_base::OnProperty( rPropQuery ) )
+    if( actions_base::OnProperty(objectManager, rPropQuery) )
         return TRUE;
 
     return FALSE;

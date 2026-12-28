@@ -35,7 +35,7 @@ static struct god_desc : public object_desc
 
     Object* Create(ObjectManager* om, collision_mgr*, ResourceManager* rm) override { return new God(om, rm); }
     void OnEnumProp(prop_enum& List) override;
-    bool OnProperty(prop_query& I) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
 } s_god_Desc;
 
@@ -62,10 +62,10 @@ void god_desc::OnEnumProp( prop_enum&   List )
     List.PropEnumBool    ("CharacterDebug\\Stats", "Shows # of meshes, verts, faces, bones etc", 0 );
 }
 
-bool god_desc::OnProperty( prop_query& I )
+bool god_desc::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Call base class
-    if ( object_desc::OnProperty( I ) )
+    if ( object_desc::OnProperty(objectManager, I) )
         return true ;
 
     return false ;
@@ -376,7 +376,7 @@ void God::OnEnumProp( prop_enum& List )
 {
 }
 
-bool God::OnProperty( prop_query& I )
+bool God::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     return false ;
 }

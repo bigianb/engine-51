@@ -37,10 +37,10 @@ void trigger_meta_cinema_block::OnEnumProp( prop_enum& I )
     trigger_meta_base::OnEnumProp( I );
 }
 
-bool trigger_meta_cinema_block::OnProperty( prop_query& I )
+bool trigger_meta_cinema_block::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
 
-    if( trigger_meta_base::OnProperty( I ) )
+    if( trigger_meta_base::OnProperty(objectManager, I) )
         return true;
 
     if( I.VarGUID( "Cinema GUID", m_CinemaGUID ) )

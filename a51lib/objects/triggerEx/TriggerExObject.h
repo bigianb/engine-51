@@ -22,7 +22,7 @@ public:
     int  GetMaterial() const override { return MAT_TYPE_NULL; }
 
     void OnEnumProp(prop_enum& rList) override;
-    bool OnProperty(prop_query& rPropQuery) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     void OnColCheck() override;
     void OnColNotify(Object& Object) override;

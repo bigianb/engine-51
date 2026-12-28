@@ -204,15 +204,15 @@ void pickup::OnEnumProp( prop_enum&  rPropList )
     rPropList.PropEnumBool    ( "Pickup\\Spins", "Does this pickup spin in place?", 0 );
 }
 
-bool pickup::OnProperty( prop_query& rPropQuery )
+bool pickup::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
 
-    if( net_proj::OnProperty( rPropQuery ) )
+    if( net_proj::OnProperty(objectManager, rPropQuery) )
 	{
         return true;
 	}
 
-    else if( m_Inst.OnProperty( rPropQuery ) )
+    else if( m_Inst.OnProperty(objectManager, rPropQuery) )
 	{
         SetupRigidGeom();
         return true;

@@ -265,7 +265,7 @@ public:
     virtual BBox        GetLocalBBox            () const override;
     virtual void        OnEvent                 ( const event& Event ) override;
     virtual void        OnEnumProp              ( prop_enum&    List ) override;
-    virtual bool       OnProperty              ( prop_query&   I    ) override;
+    virtual bool       OnProperty(ObjectManager* objectManager, prop_query&   I) override;
     virtual float         GetYaw                  () override;
 
 inline virtual bool    IsCharacter             () override;

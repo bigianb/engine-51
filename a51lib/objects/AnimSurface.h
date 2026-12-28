@@ -14,7 +14,7 @@ public:
     ~anim_surface();
 
     void OnEnumProp(prop_enum& List) override;
-    bool OnProperty(prop_query& I) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     void                      OnMove(const Vector3& NewPos) override;
     void                      OnTransform(const Matrix4& L2W) override;

@@ -51,10 +51,10 @@ void action_ai_death::OnEnumProp	( prop_enum& rPropList )
 
 //=============================================================================
 
-bool action_ai_death::OnProperty	( prop_query& rPropQuery )
+bool action_ai_death::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     // Check base class
-    if( action_ai_base::OnProperty( rPropQuery ) )
+    if( action_ai_base::OnProperty(objectManager, rPropQuery) )
         return true;
 
     // Death type?

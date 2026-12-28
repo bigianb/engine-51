@@ -50,7 +50,7 @@ protected:
 public:
     input_pad();
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
     logical*     GetLogical(void) { return m_Logical; }
     map*         GetMap(int iPlatform) { return m_Map[iPlatform]; }
     int          GetNMaps(int iPlatform) { return m_nMaps[iPlatform]; }

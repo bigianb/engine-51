@@ -10,7 +10,7 @@ public:
     ~rigid_inst();
 
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
 
     bool SetUpRigidGeom(const char* pFileName);
 

@@ -10,7 +10,7 @@ public:
     ~circuit();
 
     void OnEnumProp(prop_enum& List);
-    bool OnProperty(prop_query& List);
+    bool OnProperty(ObjectManager* objectManager, prop_query& List);
 
     uint32_t GetTeamBits() const;
     int      GetCircuit() const;

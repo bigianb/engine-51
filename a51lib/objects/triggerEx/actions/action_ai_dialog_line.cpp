@@ -66,9 +66,9 @@ void action_ai_dialog_line::OnEnumProp	( prop_enum& rPropList )
     }
 }
 
-bool action_ai_dialog_line::OnProperty	( prop_query& rPropQuery )
+bool action_ai_dialog_line::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if( action_ai_base::OnProperty( rPropQuery ) )
+    if( action_ai_base::OnProperty(objectManager, rPropQuery) )
         return true;
 
     // Check for loco animation property

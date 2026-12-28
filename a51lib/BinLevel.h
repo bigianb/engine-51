@@ -42,7 +42,7 @@ public:
         uint64_t guid;
     };
 
-    void AddPropertyToObject(Bitstream& bs, PropertyEntry& pe, Object* pObject);
+    void AddPropertyToObject(ObjectManager* objectManager, Bitstream& bs, PropertyEntry& pe, Object* pObject);
     void ClearData(bool clearDictionary);
 
     std::vector<ObjectEntry>   objects;

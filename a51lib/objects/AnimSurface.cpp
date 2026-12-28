@@ -234,9 +234,9 @@ void anim_surface::OnEnumProp(prop_enum& List)
 
 //=============================================================================
 
-bool anim_surface::OnProperty(prop_query& I)
+bool anim_surface::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (play_surface::OnProperty(I)) {
+    if (play_surface::OnProperty(objectManager, I)) {
         // Iniitialize the tracker
         if (I.IsVar("Base\\Position")) {
             g_ZoneMgr.InitZoneTracking(*this, m_ZoneTracker);

@@ -19,7 +19,7 @@ public:
     BBox GetLocalBBox() const override;
 
     void OnEnumProp(prop_enum& list) override;
-    bool OnProperty(prop_query& rPropQuery) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     const object_desc&        GetTypeDesc() const override;
     static const object_desc& GetObjectType();

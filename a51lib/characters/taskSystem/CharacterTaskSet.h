@@ -30,7 +30,7 @@ public:
     virtual int                GetMaterial() const override { return MAT_TYPE_NULL; }
 
     virtual void OnEnumProp(prop_enum& rList) override;
-    virtual bool OnProperty(prop_query& rPropQuery) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
     void AddTasks(int nCount = 1);
     void RemoveTask(character_task* pTask);

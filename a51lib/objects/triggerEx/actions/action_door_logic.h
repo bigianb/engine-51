@@ -16,7 +16,7 @@ public:
 
     virtual bool Execute(float DeltaTime);
     virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
 protected:
     object_affecter m_ObjectAffecter;

@@ -24,7 +24,7 @@ public:
     void         SetVelocity(const Vector3& Velocity);
     void         ZeroVelocity();
     virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I);
     float        GetColHeight() const { return m_NavCollisionCurentHeight; }
     void         SetColHeight(float Height);
     float        GetColRadius() const { return m_NavCollisionRadius; }

@@ -93,7 +93,7 @@ public:
     virtual std::string     GetDescription() { return ""; }
     virtual bool            Execute(float DeltaTime) = 0;
     virtual void            OnEnumProp(prop_enum& rList);
-    virtual bool            OnProperty(prop_query& rPropQuery);
+    virtual bool            OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
     virtual void            OnActivate(bool Flag) { (void)Flag; }
 
     inline bool GetElse() { return m_ElseFlag; }

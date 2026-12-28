@@ -41,9 +41,9 @@ void action_ai_play_anim::OnEnumProp(prop_enum& rPropList)
     }
 }
 
-bool action_ai_play_anim::OnProperty(prop_query& rPropQuery)
+bool action_ai_play_anim::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (action_ai_base::OnProperty(rPropQuery)) {
+    if (action_ai_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

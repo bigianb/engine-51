@@ -14,9 +14,9 @@ void action_ai_attack_guid::OnEnumProp(prop_enum& rPropList)
     m_TargetAffecter.OnEnumProp(rPropList, "Target");
 }
 
-bool action_ai_attack_guid::OnProperty(prop_query& rPropQuery)
+bool action_ai_attack_guid::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (action_ai_base::OnProperty(rPropQuery)) {
+    if (action_ai_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

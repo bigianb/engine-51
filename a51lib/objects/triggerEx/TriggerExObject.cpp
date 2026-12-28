@@ -113,9 +113,9 @@ struct trigger_ex_object_desc : public object_desc
 
     //-------------------------------------------------------------------------
 
-    virtual bool OnProperty(prop_query& I)
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I)
     {
-        if (object_desc::OnProperty(I)) {
+        if (object_desc::OnProperty(objectManager, I)) {
             return true;
         }
 
@@ -574,11 +574,11 @@ void trigger_ex_object::OnEnumProp(prop_enum& rPropList)
 
 //===========================================================================
 
-bool trigger_ex_object::OnProperty(prop_query& rPropQuery)
+bool trigger_ex_object::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     SetFlagBits(GetFlagBits() | FLAG_DIRTY_TRANSLATION);
 
-    if (Object::OnProperty(rPropQuery)) {
+    if (Object::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 
@@ -1442,7 +1442,7 @@ bool trigger_ex_object::OnPropertyActions(prop_query& rPropQuery)
         if (m_IfActions[iIndex]) {
             int iHeader = rPropQuery.PushPath("Do\\Action[]\\");
 
-            if (m_IfActions[iIndex]->OnProperty(rPropQuery)) {
+            if (m_IfActions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                 rPropQuery.PopPath(iHeader);
                 return true;
             }
@@ -1468,7 +1468,7 @@ bool trigger_ex_object::OnPropertyActions(prop_query& rPropQuery)
         if (m_ElseActions[iIndex]) {
             int iHeader = rPropQuery.PushPath("Else Do\\Else Action[]\\");
 
-            if (m_ElseActions[iIndex]->OnProperty(rPropQuery)) {
+            if (m_ElseActions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                 rPropQuery.PopPath(iHeader);
                 return true;
             }
@@ -1493,7 +1493,7 @@ bool trigger_ex_object::OnPropertyActions(prop_query& rPropQuery)
         if (m_ElseActions[iIndex]) {
             int iHeader = rPropQuery.PushPath("Then Do\\Else Action[]\\");
 
-            if (m_ElseActions[iIndex]->OnProperty(rPropQuery)) {
+            if (m_ElseActions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                 rPropQuery.PopPath(iHeader);
                 return true;
             }

@@ -148,9 +148,9 @@ static struct particle_emitter_desc : public object_desc
         List.PropEnumBool("ParticleDesc\\DebugBBox", "This tell whether we render the particles bbox", 0);
     }
 
-    virtual bool OnProperty(prop_query& I)
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I)
     {
-        if (object_desc::OnProperty(I)) {
+        if (object_desc::OnProperty(objectManager, I)) {
             return true;
         }
 
@@ -509,11 +509,11 @@ void particle_emitter::OnEnumProp(prop_enum& rPropList)
     }
 }
 
-bool particle_emitter::OnProperty(prop_query& rPropQuery)
+bool particle_emitter::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     SetFlagBits(GetFlagBits() | FLAG_DIRTY_TRANSLATION);
 
-    if (Object::OnProperty(rPropQuery)) {
+    if (Object::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

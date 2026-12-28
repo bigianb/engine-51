@@ -217,9 +217,9 @@ void condition_check_global::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool condition_check_global::OnProperty(prop_query& rPropQuery)
+bool condition_check_global::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

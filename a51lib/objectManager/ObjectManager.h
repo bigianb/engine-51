@@ -49,8 +49,8 @@ protected:
     virtual bool    OnBeginLogic() const { return m_bLogic && m_CommonAttrBits & Object::ATTR_NEEDS_LOGIC_TIME; }
     virtual void    OnEndLogic() {}
 
-    virtual void OnEnumProp(prop_enum& List);
-    virtual bool OnProperty(prop_query& I);
+    virtual void OnEnumProp(prop_enum& List) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     object_desc(Object::type Type,
                 const char*  pTypeName,

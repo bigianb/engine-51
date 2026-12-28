@@ -55,7 +55,7 @@ void condition_within_range::OnEnumProp(prop_enum& rPropList)
     conditional_ex_base::OnEnumProp(rPropList);
 }
 
-bool condition_within_range::OnProperty(prop_query& rPropQuery)
+bool condition_within_range::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_Affecter1.OnProperty(rPropQuery, "Object")) {
@@ -66,7 +66,7 @@ bool condition_within_range::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (conditional_ex_base::OnProperty(rPropQuery)) {
+    if (conditional_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

@@ -39,7 +39,7 @@ void action_player_camera_shake::OnEnumProp(prop_enum& rPropList)
     actions_ex_base::OnEnumProp(rPropList);
 }
 
-bool action_player_camera_shake::OnProperty(prop_query& rPropQuery)
+bool action_player_camera_shake::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarFloat("Shake Time", m_ShakeTime)) {
         return true;
@@ -65,7 +65,7 @@ bool action_player_camera_shake::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

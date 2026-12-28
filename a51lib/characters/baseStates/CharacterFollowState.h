@@ -22,7 +22,7 @@ public:
     virtual void    OnEnter                 ( void );
     virtual void    OnThink                 ( void );
     virtual void    OnEnumProp              ( prop_enum&    List ) ;
-    virtual bool   OnProperty              ( prop_query&   rPropQuery ) ;
+    virtual bool   OnProperty(ObjectManager* objectManager, prop_query&   rPropQuery) ;
     virtual void    OnBeingShotAt           ( Object::type Type , guid ShooterID );
 
     virtual bool       IgnorePain          ( const pain& Pain )        { (void)Pain; return m_ResponseList.HasFlags(response_list::RF_INVINCIBLE); }

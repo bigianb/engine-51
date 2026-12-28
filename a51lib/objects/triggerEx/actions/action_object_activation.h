@@ -15,7 +15,7 @@ public:
 
     virtual bool Execute(float DeltaTime) override;
     virtual void OnEnumProp(prop_enum& rList) override;
-    virtual bool OnProperty(prop_query& rPropQuery) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
 
 protected:
     enum activate_codes

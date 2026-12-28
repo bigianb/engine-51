@@ -46,7 +46,7 @@ public:
                                     ~character_task         (  );
                             
 	virtual			void	        OnEnumProp		        ( prop_enum& rList );
-	virtual			bool	        OnProperty		        ( prop_query& rPropQuery );  
+	virtual			bool	        OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
                     void            AddSubtask              ( actions_ex_base::action_ex_types Type );
                     void            RemoveSubTask           ( action_ai_base* pSubTask );           

@@ -137,19 +137,19 @@ void character_follow_state::OnEnumProp(prop_enum& List)
 
 //=========================================================================
 
-bool character_follow_state::OnProperty(prop_query& rPropQuery)
+bool character_follow_state::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     int iHeader = rPropQuery.PushPath("FollowState\\");
     if (rPropQuery.VarFloat("Follow Radius", m_FollowDistance)) {
         return true;
     }
-    if (m_ResponseList.OnProperty(rPropQuery)) {
+    if (m_ResponseList.OnProperty(objectManager, rPropQuery)) {
         rPropQuery.PopPath(iHeader);
         return true;
     }
     rPropQuery.PopPath(iHeader);
 
-    return character_state::OnProperty(rPropQuery);
+    return character_state::OnProperty(objectManager, rPropQuery);
 }
 
 //=========================================================================

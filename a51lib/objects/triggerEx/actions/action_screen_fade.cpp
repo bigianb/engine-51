@@ -26,9 +26,9 @@ void action_screen_fade::OnEnumProp ( prop_enum& rPropList )
     rPropList.PropEnumBool ( "FadeAudio", "Fade the audio based on the alpha value", 0 );
 }
 
-bool action_screen_fade::OnProperty ( prop_query& rPropQuery )
+bool action_screen_fade::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
-    if( actions_ex_base::OnProperty( rPropQuery ) )
+    if( actions_ex_base::OnProperty(objectManager, rPropQuery) )
         return true;
 
     if( rPropQuery.VarFloat( "FadeTime", m_FadeTime, 0.0f, FLT_MAX ) )

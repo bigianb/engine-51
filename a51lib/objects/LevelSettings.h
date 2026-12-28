@@ -37,7 +37,7 @@ public:
     virtual int  GetMaterial() const override;
     virtual BBox GetLocalBBox() const override;
     virtual void OnEnumProp(prop_enum& List) override;
-    virtual bool OnProperty(prop_query& I) override;
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     virtual const object_desc& GetTypeDesc() const override;
     static const object_desc&  GetObjectType();

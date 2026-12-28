@@ -36,7 +36,7 @@ void conditional_affecter::condition_selector::OnEnumProp(prop_enum& rPropList)
 
 //=============================================================================
 
-bool conditional_affecter::condition_selector::OnProperty(prop_query& rPropQuery)
+bool conditional_affecter::condition_selector::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     /////////////////////////////////////////////////////////////////////////////////////////////////
     // Selector to add conditions and actions
@@ -332,7 +332,7 @@ bool conditional_affecter::OnPropertyConditions(prop_query& rPropQuery)
             if (m_IfConditions[iIndex]) {
                 int iHeader = rPropQuery.PushPath("If\\Condition[]\\");
 
-                if (m_IfConditions[iIndex]->OnProperty(rPropQuery)) {
+                if (m_IfConditions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                     rPropQuery.PopPath(iHeader);
                     return true;
                 }
@@ -361,7 +361,7 @@ bool conditional_affecter::OnPropertyConditions(prop_query& rPropQuery)
             if (m_ElseConditions[iIndex]) {
                 int iHeader = rPropQuery.PushPath("Else If\\Else Condition[]\\");
 
-                if (m_ElseConditions[iIndex]->OnProperty(rPropQuery)) {
+                if (m_ElseConditions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                     rPropQuery.PopPath(iHeader);
                     return true;
                 }
@@ -391,7 +391,7 @@ bool conditional_affecter::OnPropertyConditions(prop_query& rPropQuery)
             if (m_IfConditions[iIndex]) {
                 int iHeader = rPropQuery.PushPath("Conditional[]\\");
 
-                if (m_IfConditions[iIndex]->OnProperty(rPropQuery)) {
+                if (m_IfConditions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                     rPropQuery.PopPath(iHeader);
                     return true;
                 }
@@ -420,7 +420,7 @@ bool conditional_affecter::OnPropertyConditions(prop_query& rPropQuery)
             if (m_ElseConditions[iIndex]) {
                 int iHeader = rPropQuery.PushPath("Else Conditional[]\\");
 
-                if (m_ElseConditions[iIndex]->OnProperty(rPropQuery)) {
+                if (m_ElseConditions[iIndex]->OnProperty(objectManager, rPropQuery)) {
                     rPropQuery.PopPath(iHeader);
                     return true;
                 }

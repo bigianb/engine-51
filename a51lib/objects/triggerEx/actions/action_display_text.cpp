@@ -63,7 +63,7 @@ void action_display_text::OnEnumProp ( prop_enum& List )
     } catch (...){}
 }
 
-bool action_display_text::OnProperty ( prop_query& rPropQuery )
+bool action_display_text::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
 
     if( rPropQuery.IsVar( "Table Name" ) )
@@ -113,7 +113,7 @@ bool action_display_text::OnProperty ( prop_query& rPropQuery )
         return true;
 
 
-    if( actions_ex_base::OnProperty( rPropQuery ) )
+    if( actions_ex_base::OnProperty(objectManager, rPropQuery) )
         return true;
 
     return false;

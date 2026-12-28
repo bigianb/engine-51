@@ -51,14 +51,14 @@ void action_object_activation::OnEnumProp(prop_enum& rPropList)
     actions_ex_base::OnEnumProp(rPropList);
 }
 
-bool action_object_activation::OnProperty(prop_query& rPropQuery)
+bool action_object_activation::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     //guid specific fields
     if (m_ObjectAffecter.OnProperty(rPropQuery, "Object")) {
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

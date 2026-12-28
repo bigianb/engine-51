@@ -23,7 +23,7 @@ public:
     int  GetMaterial() const override { return MAT_TYPE_NULL; }
 
     void OnEnumProp(prop_enum& rList) override;
-    bool OnProperty(prop_query& rPropQuery) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery) override;
     void OnActivate(bool Flag) override;
 
     const object_desc&        GetTypeDesc() const override;
@@ -84,7 +84,7 @@ protected:
         trigger_selector();
         void         Init(trigger_object* pParent);
         virtual void OnEnumProp(prop_enum& rList);
-        virtual bool OnProperty(prop_query& rPropQuery);
+        virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
         conditional_base::conditional_types m_ConditionType; // Condtion type currently selected
         actions_base::action_types          m_ActionType;    // Action type currently selected

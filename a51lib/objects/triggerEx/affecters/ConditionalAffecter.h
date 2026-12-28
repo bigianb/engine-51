@@ -73,7 +73,7 @@ protected:
         condition_selector();
         void         Init(conditional_affecter* pParent);
         virtual void OnEnumProp(prop_enum& rList);
-        virtual bool OnProperty(prop_query& rPropQuery);
+        virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
         conditional_ex_base::conditional_ex_types m_ConditionType; // Condtion type currently selected
         bool                                      m_Active;        // State Flag to determine if the selector is active..

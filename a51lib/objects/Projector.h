@@ -13,7 +13,7 @@ public:
     BBox GetLocalBBox() const override;
     int  GetMaterial() const override { return MAT_TYPE_FLESH; }
     void OnEnumProp(prop_enum& List) override;
-    bool OnProperty(prop_query& I) override;
+    bool OnProperty(ObjectManager* objectManager, prop_query& I) override;
 
     bool                   IsDynamic() const;
     bool                   IsShadow() const;

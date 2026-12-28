@@ -87,9 +87,9 @@ void zone_portal::OnEnumProp(prop_enum& List)
 
 //=============================================================================
 
-bool zone_portal::OnProperty(prop_query& I)
+bool zone_portal::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
-    if (Object::OnProperty(I)) {
+    if (Object::OnProperty(objectManager, I)) {
     } else if (I.IsVar("Portal\\1st Zone")) {
     } else if (I.IsVar("Portal\\2nd Zone")) {
     } else if (I.IsVar("Portal\\Zone1")) {

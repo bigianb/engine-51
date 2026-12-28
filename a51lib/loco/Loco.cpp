@@ -3928,10 +3928,10 @@ void loco::OnEnumProp(prop_enum& List)
 
 //=========================================================================
 
-bool loco::OnProperty(prop_query& I)
+bool loco::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Physics
-    if (m_Physics.OnProperty(I)) {
+    if (m_Physics.OnProperty(objectManager, I)) {
         return true;
     }
 

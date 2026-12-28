@@ -33,7 +33,7 @@ public:
 
     virtual bool Execute(float DeltaTime);
     virtual void OnEnumProp(prop_enum& rList);
-    virtual bool OnProperty(prop_query& rPropQuery);
+    virtual bool OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
 protected:
     transition m_Transitions[NUM_MUSIC_STATES];

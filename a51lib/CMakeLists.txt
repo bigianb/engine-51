@@ -173,6 +173,8 @@ set(OBJECTS_SOURCES
         objects/Corpse.h
         objects/CorpsePain.cpp
         objects/CorpsePain.h
+        objects/Coupler.cpp
+        objects/Coupler.h
         objects/Door.cpp
         objects/Door.h
         objects/Event.h
@@ -217,6 +219,8 @@ set(OBJECTS_SOURCES
         objects/Projector.h
         objects/ThirdPersonCamera.cpp
         objects/ThirdPersonCamera.h
+        objects/Tracker.cpp
+        objects/Tracker.h
 )
 
 file(GLOB STATE_INCLUDES state/*.h)

@@ -1534,10 +1534,10 @@ void new_weapon::OnEnumProp(prop_enum& PropEnumList)
 
 //==============================================================================
 
-bool new_weapon::OnProperty(prop_query& PropQuery)
+bool new_weapon::OnProperty(ObjectManager* objectManager, prop_query& PropQuery)
 {
     // Base classes
-    if (Object::OnProperty(PropQuery)) {
+    if (Object::OnProperty(objectManager, PropQuery)) {
         return true;
     }
 
@@ -1671,7 +1671,7 @@ bool new_weapon::OnProperty(prop_query& PropQuery)
     //
     int ID = PropQuery.PushPath("Render\\High res Inst\\");
 
-    if (m_Skin[RENDER_STATE_PLAYER].OnProperty(PropQuery)) {
+    if (m_Skin[RENDER_STATE_PLAYER].OnProperty(objectManager, PropQuery)) {
         if (!PropQuery.IsRead() && PropQuery.IsVar("RenderInst\\File")) {
             InstallCustomScope();
         }
@@ -1703,7 +1703,7 @@ bool new_weapon::OnProperty(prop_query& PropQuery)
     //-------------------------------------------   -------------------------------
 
     ID = PropQuery.PushPath("Render\\Lo res Inst\\");
-    if (m_Skin[RENDER_STATE_NPC].OnProperty(PropQuery)) {
+    if (m_Skin[RENDER_STATE_NPC].OnProperty(objectManager, PropQuery)) {
         return true;
     }
     // Animation
@@ -1729,7 +1729,7 @@ bool new_weapon::OnProperty(prop_query& PropQuery)
 
     // Primary Ammo
     ID = PropQuery.PushPath("Ammunition\\Primary Ammo\\");
-    if (m_WeaponAmmo[AMMO_PRIMARY].OnProperty(PropQuery)) {
+    if (m_WeaponAmmo[AMMO_PRIMARY].OnProperty(objectManager, PropQuery)) {
         m_OriginalWeaponAmmo[AMMO_PRIMARY] = m_WeaponAmmo[AMMO_PRIMARY];
         return true;
     }
@@ -1737,7 +1737,7 @@ bool new_weapon::OnProperty(prop_query& PropQuery)
 
     // Secondary Ammo
     ID = PropQuery.PushPath("Ammunition\\Secondary Ammo\\");
-    if (m_WeaponAmmo[AMMO_SECONDARY].OnProperty(PropQuery)) {
+    if (m_WeaponAmmo[AMMO_SECONDARY].OnProperty(objectManager, PropQuery)) {
         m_OriginalWeaponAmmo[AMMO_SECONDARY] = m_WeaponAmmo[AMMO_SECONDARY];
         return true;
     }
@@ -1876,7 +1876,7 @@ void new_weapon::ammo::OnEnumProp(prop_enum& List)
 
 //===========================================================================
 
-bool new_weapon::ammo::OnProperty(prop_query& rPropQuery)
+bool new_weapon::ammo::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarInt("Max Ammunition", m_AmmoMax)) {
         return true;

@@ -48,7 +48,7 @@ void action_checkpoint::OnEnumProp(prop_enum& List)
     actions_ex_base::OnEnumProp(List);
 }
 
-bool action_checkpoint::OnProperty(prop_query& rPropQuery)
+bool action_checkpoint::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
     if (rPropQuery.VarGUID("Restore Trigger", m_TriggerGuidRestore)) {
         return true;
@@ -88,7 +88,7 @@ bool action_checkpoint::OnProperty(prop_query& rPropQuery)
         return true;
     }
 
-    if (actions_ex_base::OnProperty(rPropQuery)) {
+    if (actions_ex_base::OnProperty(objectManager, rPropQuery)) {
         return true;
     }
 

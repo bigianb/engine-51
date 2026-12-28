@@ -64,7 +64,7 @@ public:
     virtual std::string          GetDescription() { return ""; }
     virtual bool                 Execute(guid TriggerGuid) = 0;
     virtual void                 OnEnumProp(prop_enum& rList);
-    virtual bool                 OnProperty(prop_query& rPropQuery);
+    virtual bool                 OnProperty(ObjectManager* objectManager, prop_query& rPropQuery);
 
     inline conditional_ex_flags GetFlag() { return m_LogicFlag; }
     inline bool                 GetElse() { return m_ElseFlag; }

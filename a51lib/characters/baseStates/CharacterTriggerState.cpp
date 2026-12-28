@@ -279,7 +279,7 @@ void character_trigger_state::OnEnumProp(prop_enum& List)
 {
 }
 
-bool character_trigger_state::OnProperty(prop_query& rPropQuery)
+bool character_trigger_state::OnProperty(ObjectManager* objectManager, prop_query& rPropQuery)
 {
 
     return false;

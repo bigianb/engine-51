@@ -8654,10 +8654,10 @@ void character::SetAnimPackage(const char* animPackageName)
 
 //=============================================================================
 
-bool character::OnProperty(prop_query& I)
+bool character::OnProperty(ObjectManager* objectManager, prop_query& I)
 {
     // Call base class
-    if (actor::OnProperty(I)) {
+    if (actor::OnProperty(objectManager, I)) {
         // Initialize the current nav-node for the character.
         if (I.IsVar("Base\\Position")) {
             if (!I.IsRead()) {
@@ -8668,9 +8668,9 @@ bool character::OnProperty(prop_query& I)
         return true;
     }
     // Geometry
-    else if (m_SkinInst.OnProperty(I)) {
+    else if (m_SkinInst.OnProperty(objectManager, I)) {
         return true;
-    } else if (GetLocoPointer() && GetLocoPointer()->OnProperty(I)) {
+    } else if (GetLocoPointer() && GetLocoPointer()->OnProperty(objectManager, I)) {
         return true;
     } else if (GetLocoPointer() && I.IsVar("RenderInst\\Anim")) {
         if (I.IsRead()) {
@@ -9334,7 +9334,7 @@ bool character::OnProperty(prop_query& I)
             }
             return true;
         }
-    } else if (actor::OnProperty(I)) {
+    } else if (actor::OnProperty(objectManager, I)) {
         return true;
     }
 
@@ -9343,7 +9343,7 @@ bool character::OnProperty(prop_query& I)
     bool             found = false;
     while (pState) {
         // Found?
-        if (pState->GetStateType() != character_state::STATE_NULL && pState->OnProperty(I)) {
+        if (pState->GetStateType() != character_state::STATE_NULL && pState->OnProperty(objectManager, I)) {
             found = true;
         }
         // Do next
